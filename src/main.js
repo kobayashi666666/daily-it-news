@@ -15,7 +15,7 @@ import {
   computeWeeklyAnalytics,
 } from "./renderer.js";
 import { writePwaAssets } from "./pwa.js";
-import { sendDigestEmail } from "./mailer.js";
+import { sendDigestEmail, hasEmailCredentials } from "./mailer.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
@@ -78,17 +78,17 @@ async function runWeekly({ config, locale, dateInfo, docsDir, siteBaseUrl, isDry
     fs.writeFileSync(path.join(docsDir, "weekly-email-preview.html"), rendered.emailHtml, "utf8");
   }
 
-  if (!skipEmail) {
+  if (!skipEmail && hasEmailCredentials()) {
     const subject = `${locale.ui.weeklyEmailSubjectPrefix} ${weekSlug} ${locale.ui.weeklyEmailSubjectSuffix}`;
     const mailRes = await sendDigestEmail({
       subject,
       html: rendered.emailHtml,
       text: rendered.emailText,
     });
-    console.log(`[mailer] Weekly recap sent to ${mailRes.to} (id=${mailRes.messageId})`);
+    console.log(`[mailer] Weekly recap sent to ${mailRes.to} via ${mailRes.host} (id=${mailRes.messageId})`);
     recordDelivery(deliveryStatePath, deliveryKey, { messageId: mailRes.messageId, lang: locale.code });
   } else {
-    console.log("[mailer] Skipped sending weekly email (dry-run / --no-email mode).");
+    console.log("[mailer] Skipped sending weekly email (dry-run / --no-email / no SMTP credentials).");
   }
 }
 
@@ -188,18 +188,18 @@ async function runDaily({ config, locale, dateInfo, docsDir, siteBaseUrl, isDryR
     console.log(`[state] Recorded ${digest.items.length} URLs into data/seen_urls.json`);
   }
 
-  // 6. Send Gmail HTML digest
-  if (!skipEmail) {
+  // 6. Send HTML digest email (auto-skips cleanly if no SMTP/Gmail secrets configured)
+  if (!skipEmail && hasEmailCredentials()) {
     const subject = `${locale.ui.emailSubjectPrefix} ${dateInfo.dateLabel} ${locale.ui.emailSubjectSuffix}`;
     const mailRes = await sendDigestEmail({
       subject,
       html: rendered.emailHtml,
       text: rendered.emailText,
     });
-    console.log(`[mailer] Sent successfully to ${mailRes.to} (id=${mailRes.messageId})`);
+    console.log(`[mailer] Sent successfully to ${mailRes.to} via ${mailRes.host} (id=${mailRes.messageId})`);
     recordDelivery(deliveryStatePath, deliveryKey, { messageId: mailRes.messageId, lang: locale.code });
   } else {
-    console.log("[mailer] Skipped sending email (dry-run / --no-email mode).");
+    console.log("[mailer] Skipped sending email (dry-run / --no-email / no SMTP credentials).");
   }
 }
 

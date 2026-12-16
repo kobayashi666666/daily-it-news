@@ -18,6 +18,7 @@ import {
 } from "../src/fetcher.js";
 import { parseGitHubTrendingHtml } from "../src/trending.js";
 import { updateFeedHealth, hasAlreadyDelivered, recordDelivery } from "../src/health.js";
+import { resolveSmtpConfig, hasEmailCredentials } from "../src/mailer.js";
 import { writePwaAssets } from "../src/pwa.js";
 import {
   summarizeWithGemini,
@@ -425,4 +426,45 @@ test("v4.0: mute keywords, category quotas, status.json telemetry, and weekly an
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+test("mailer: resolves universal SMTP presets, custom hosts, legacy Gmail, and empty credentials", () => {
+  assert.equal(hasEmailCredentials({}), false);
+  assert.equal(hasEmailCredentials({ SMTP_USER: "12345@qq.com" }), true);
+
+  const qq = resolveSmtpConfig({ SMTP_USER: "12345@qq.com", SMTP_PASS: "authcode" });
+  assert.equal(qq.host, "smtp.qq.com");
+  assert.equal(qq.port, 465);
+  assert.equal(qq.secure, true);
+  assert.equal(qq.to, "12345@qq.com");
+
+  const outlook = resolveSmtpConfig({
+    SMTP_USER: "dev@outlook.com",
+    SMTP_PASS: "secret",
+    RECIPIENT_EMAIL: "a@example.com, b@example.com",
+  });
+  assert.equal(outlook.host, "smtp-mail.outlook.com");
+  assert.equal(outlook.port, 587);
+  assert.equal(outlook.secure, false);
+  assert.equal(outlook.to, "a@example.com, b@example.com");
+
+  const custom = resolveSmtpConfig({
+    SMTP_HOST: "smtp.resend.com",
+    SMTP_PORT: "587",
+    SMTP_USER: "resend",
+    SMTP_PASS: "re_123",
+    SMTP_FROM: "Digest <news@mydomain.com>",
+    RECIPIENT_EMAIL: "me@mydomain.com",
+  });
+  assert.equal(custom.host, "smtp.resend.com");
+  assert.equal(custom.port, 587);
+  assert.equal(custom.secure, false);
+  assert.equal(custom.from, "Digest <news@mydomain.com>");
+
+  const legacy = resolveSmtpConfig({
+    GMAIL_USER: "alice@gmail.com",
+    GMAIL_APP_PASSWORD: "abcd efgh ijkl mnop",
+  });
+  assert.equal(legacy.host, "smtp.gmail.com");
+  assert.equal(legacy.pass, "abcdefghijklmnop");
 });

@@ -1,0 +1,78 @@
+# Daily IT News Digest（日本語ドキュメント）
+
+<p align="center">
+  <a href="../README.md">English</a> | <strong>日本語</strong> | <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+**完全無料・全自動・多言語対応のグローバル＆国内 IT ニュース自動配信システム（v4.0）です。**  
+毎朝 8:00 頃（JST）に世界と日本の主要 IT 一次情報ソース 31 媒体＋GitHub Trending・MCP/Agent Skills レーダーを自動巡回し、Gemini API で厳選・翻訳・要約。**GitHub Pages（恒久 HTML アーカイブ）** へ公開すると同時に、**任意の SMTP メール（Gmail / Outlook / iCloud / Yahoo / 独自 SMTP 等）** へ読みやすい HTML ダイジェストを自動配信します。毎週日曜 8:30 にはカテゴリ別グラフ付きの**週間トレンド総括**も届きます。
+
+> 🔗 **最新号デモ**: https://kobayashi666666.github.io/daily-it-news/
+
+---
+
+## ✨ 主な機能
+
+- **完全 0 円クラウド運用**: GitHub Actions + GitHub Pages + Gemini API 無料枠 + 各種 SMTP でサーバー不要・維持費 0 円。
+- **31 媒体の一次情報ソース＋OSS レーダー**:
+  - **AI / LLM**、**Cloud / AWS**、**Infra / Linux**、**Security**、**Dev / OSS**、**Big Tech** の 6 カテゴリを網羅（OpenAI、DeepMind、Simon Willison、AWS News/Security、Cloudflare、Red Hat、Kubernetes、Phoronix、LWN、JPCERT、Publickey、Zenn、はてなブックマーク IT など）。
+  - **GitHub Trending（上位 12）**＋**MCP / Agent Skills** 注目リポジトリを毎日巡回し、概要が短い記事は本文先頭 1,500 文字をオンデマンド補完。
+- **ノイズ削減とパーソナライズ**:
+  - **Watchlist 注目ハイライト**: `AWS`、`Linux`、`RHEL`、`Kubernetes`、`LLM`、`MCP` などのキーワードに一致する記事を自動強調＆上位配置。
+  - **ミュートワード（`mute_keywords`）**: `[PR]`、`広告`、`Sponsored`、`Webinar` などの宣伝記事を自動除外。
+  - **カテゴリ配分制御（`category_quotas`）**: 特定カテゴリや GitHub リポジトリによる偏りを防止。
+- **快適な Web リーダー＆PWA**:
+  - **既読管理＆未読フィルター**: クリックした記事を `localStorage` に既読記録し、「未読のみ」表示に対応。
+  - **ブックマーク＆Markdown 出力**: 保存した記事をワンクリックで `.md` ファイル出力＆クリップボードコピー（Obsidian / Notion 向け）。
+  - **キーボードショートカット**: `j`/`k` 移動、`o`/`Enter` 開く、`b` 保存、`r` 既読切替、`/` 検索、`t` テーマ切替、`?` ヘルプ表示。
+  - **PWA オフライン閲覧・全履歴検索・RSS 2.0 配信**: スマホのホーム画面に追加して通勤中も閲覧可能。`archive.html` で過去全号を横断検索でき、`docs/feed.xml` も自動生成。
+- **週間グラフ＆ソース稼働監視**:
+  - 週間レポート（`docs/weekly-YYYY-Www.html`）にカテゴリ別シェアと注目キーワード頻度の棒グラフを表示（Web・メール両対応）。
+  - `archive.html` 下部に `docs/status.json` を用いた **RSS ソース稼働状況・貢献度パネル**（稼働率・取得件数・応答時間）を搭載。
+- **汎用 SMTP 対応**:
+  - Gmail に限らず、Outlook、iCloud、Yahoo!メール、Fastmail、QQ、163、社内 SMTP、Resend / AWS SES 等を幅広くサポート。メール設定を省略すれば **Web 公開＋RSS のみ** でも動作します。
+
+---
+
+## 🚀 5 分で始める Fork 導入ガイド
+
+### 1. Fork と Actions の有効化
+1. リポジトリ右上の **Fork** をクリック（GitHub Pages を無料で使うため **Public** のままで OK。API キー等は暗号化された Secrets に保存されます）。
+2. Fork 先の **Actions** タブを開き、**`I understand my workflows, go ahead and enable them`** をクリック。
+
+### 2. GitHub Pages の有効化
+**Settings → Pages** を開き：
+- **Source**: `Deploy from a branch`
+- **Branch**: **`main`**、フォルダ: **`/docs`** → **Save**。
+
+### 3. GitHub Secrets の設定
+**Settings → Secrets and variables → Actions → New repository secret** から登録します：
+
+| Secret 名 | 説明 | 必須 |
+| :--- | :--- | :---: |
+| `GEMINI_API_KEY` | [Google AI Studio](https://aistudio.google.com/apikey) で無料取得した API キー | 推奨 |
+| `SMTP_USER` | 送信元メールアドレス（例: `you@gmail.com` / `you@outlook.com`） | メール送信時 |
+| `SMTP_PASS` | アプリパスワード / SMTP 認証コード（通常のログインパスワードではありません） | メール送信時 |
+| `RECIPIENT_EMAIL` | 宛先メールアドレス（カンマ区切りで複数指定可・省略時は `SMTP_USER` 宛） | 任意 |
+| `SMTP_HOST` | 独自 SMTP サーバーを使う場合のみ指定（Gmail / Outlook / iCloud / Yahoo 等は自動判別） | 任意 |
+| `SMTP_PORT` | SMTP ポート（省略時は自動設定: `465` または `587`） | 任意 |
+| `DIGEST_LANGUAGE` | 出力言語: `ja` / `zh` / `zh-TW` / `en` / `ko`（デフォルト: `ja`） | 任意 |
+| `DIGEST_TIMEZONE` | タイムゾーン（デフォルト: `Asia/Tokyo`） | 任意 |
+
+> ※ 従来の `GMAIL_USER` / `GMAIL_APP_PASSWORD` もそのまま互換動作します。メール設定をすべて未入力にすると、メール送信をスキップして GitHub Pages と RSS のみ更新します。
+
+### 4. 初回テスト実行
+**Actions → Daily IT News Digest → Run workflow** をクリックして実行し、緑チェック ✅ になれば完了です。
+
+---
+
+## 🛠️ カスタマイズ・ローカル実行
+
+- **媒体・Watchlist・ミュートワードの変更**: [`config/feeds.yaml`](../config/feeds.yaml) を編集してください。
+- **ローカルテスト**:
+  ```bash
+  npm install
+  npm test
+  npm run dry-run
+  npm run weekly:dry-run
+  ```
