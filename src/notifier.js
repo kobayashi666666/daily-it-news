@@ -134,6 +134,26 @@ function escapeTgHtml(str) {
     .replace(/>/g, "&gt;");
 }
 
+function checkWebhookBusinessError(platform, rawText) {
+  if (!rawText) return;
+  let data;
+  try {
+    data = JSON.parse(rawText);
+  } catch {
+    return;
+  }
+  if (!data || typeof data !== "object") return;
+  if (typeof data.errcode === "number" && data.errcode !== 0) {
+    throw new Error(`${platform} error ${data.errcode}: ${data.errmsg || "unknown"}`);
+  }
+  if (typeof data.code === "number" && data.code !== 0) {
+    throw new Error(`${platform} error ${data.code}: ${data.msg || data.message || "unknown"}`);
+  }
+  if (data.ok === false) {
+    throw new Error(`${platform} error: ${data.description || data.error || "unknown"}`);
+  }
+}
+
 /**
  * Send digest notifications to all configured webhooks (WEBHOOK_URL) and/or Telegram Bot.
  * Soft-fails per channel so a single webhook outage never fails the digest pipeline.
@@ -158,10 +178,11 @@ export async function sendWebhookNotifications(payload, env = process.env) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
+      const txt = await res.text().catch(() => "");
       if (!res.ok) {
-        const txt = await res.text().catch(() => "");
         throw new Error(`HTTP ${res.status}: ${txt.slice(0, 120)}`);
       }
+      checkWebhookBusinessError(platform, txt);
       results.push({ channel: platform, ok: true });
     } catch (err) {
       console.warn(`[notifier] Webhook (${platform}) failed: ${err.message}`);
@@ -196,10 +217,11 @@ export async function sendWebhookNotifications(payload, env = process.env) {
           disable_web_page_preview: true,
         }),
       });
+      const txt = await res.text().catch(() => "");
       if (!res.ok) {
-        const txt = await res.text().catch(() => "");
         throw new Error(`HTTP ${res.status}: ${txt.slice(0, 120)}`);
       }
+      checkWebhookBusinessError("telegram", txt);
       results.push({ channel: "telegram", ok: true });
     } catch (err) {
       console.warn(`[notifier] Telegram failed: ${err.message}`);

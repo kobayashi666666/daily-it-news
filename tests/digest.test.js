@@ -306,6 +306,20 @@ test("renderer & pwa: escapes XSS, builds daily, weekly, search-index, feed.xml,
     assert.ok(dailyHtml.includes("shortcutsPopover"));
     assert.ok(dailyHtml.includes("copy-md-btn"));
     assert.ok(dailyHtml.includes("fontSizeToggle"));
+
+    // Compile-check every inline <script> across daily, archive, and weekly HTML to guarantee zero JS syntax errors
+    const weeklyHtmlForCheck = fs.readFileSync(weeklyOut.weeklyFilePath, "utf8");
+    for (const [label, htmlDoc] of [
+      ["daily", dailyHtml],
+      ["archive", archiveHtml],
+      ["weekly", weeklyHtmlForCheck],
+    ]) {
+      const scripts = [...htmlDoc.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
+      assert.ok(scripts.length > 0, `${label} HTML should contain inline script`);
+      for (const code of scripts) {
+        assert.doesNotThrow(() => new Function(code), `${label} inline <script> has JS syntax error`);
+      }
+    }
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
@@ -472,6 +486,13 @@ test("mailer: resolves universal SMTP presets, custom hosts, legacy Gmail, and e
   });
   assert.equal(legacy.host, "smtp.gmail.com");
   assert.equal(legacy.pass, "abcdefghijklmnop");
+
+  const gmailViaSmtpPass = resolveSmtpConfig({
+    SMTP_USER: "bob@gmail.com",
+    SMTP_PASS: "1111 2222 3333 4444",
+  });
+  assert.equal(gmailViaSmtpPass.host, "smtp.gmail.com");
+  assert.equal(gmailViaSmtpPass.pass, "1111222233334444");
 });
 
 test("llm, notifier & doctor: resolves OpenAI/Gemini failover, detects webhooks, and runs diagnostics", async () => {

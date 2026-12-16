@@ -86,8 +86,10 @@ export function resolveSmtpConfig(env = process.env) {
   }
 
   const from = (env.SMTP_FROM || "").trim() || `"Daily IT News" <${user}>`;
+  // Google App Passwords are often pasted with spaces ("xxxx xxxx xxxx xxxx"); strip them for Gmail SMTP
+  const normalizedPass = host === "smtp.gmail.com" ? pass.replace(/\s+/g, "") : pass;
 
-  return { host, port, secure, user, pass, from, to };
+  return { host, port, secure, user, pass: normalizedPass, from, to };
 }
 
 /**

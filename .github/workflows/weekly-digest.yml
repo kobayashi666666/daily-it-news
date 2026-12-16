@@ -26,6 +26,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: digest-publish
+  cancel-in-progress: false
+
 jobs:
   weekly-recap:
     runs-on: ubuntu-latest
@@ -87,5 +91,6 @@ jobs:
           else
             WEEK_JST=$(TZ=Asia/Tokyo date +'%G-W%V')
             git commit -m "chore(weekly): publish weekly IT trend recap for ${WEEK_JST}"
+            git pull --rebase origin main
             git push
           fi

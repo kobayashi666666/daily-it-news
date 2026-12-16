@@ -39,8 +39,14 @@ export function resolveLlmProviders(env = process.env) {
 
 function stripJsonFence(raw) {
   const trimmed = String(raw || "").trim();
-  const match = trimmed.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
-  return match ? match[1].trim() : trimmed;
+  const match = trimmed.match(/```(?:json)?\s*([\s\S]*?)\s*```/i);
+  const candidate = match ? match[1].trim() : trimmed;
+  const firstBrace = candidate.indexOf("{");
+  const lastBrace = candidate.lastIndexOf("}");
+  if (firstBrace >= 0 && lastBrace > firstBrace) {
+    return candidate.slice(firstBrace, lastBrace + 1);
+  }
+  return candidate;
 }
 
 function withTimeout(promise, ms, label) {
@@ -329,26 +335,38 @@ async function callOpenAiCompatibleJson({
   const t0 = Date.now();
   const schemaPrompt = `${systemInstruction}\n\nRespond ONLY with valid JSON strictly matching this JSON Schema:\n${JSON.stringify(schema)}`;
 
-  const res = await withTimeout(
-    fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model,
-        temperature: 0.2,
-        response_format: { type: "json_object" },
-        messages: [
-          { role: "system", content: schemaPrompt },
-          { role: "user", content: userPrompt },
-        ],
+  const postOnce = (useResponseFormat) => {
+    const payload = {
+      model,
+      temperature: 0.2,
+      messages: [
+        { role: "system", content: schemaPrompt },
+        { role: "user", content: userPrompt },
+      ],
+    };
+    if (useResponseFormat) {
+      payload.response_format = { type: "json_object" };
+    }
+    return withTimeout(
+      fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify(payload),
       }),
-    }),
-    API_TIMEOUT_MS,
-    `OpenAI-compatible API (${model})`
-  );
+      API_TIMEOUT_MS,
+      `OpenAI-compatible API (${model})`
+    );
+  };
+
+  let res = await postOnce(true);
+  // Some OpenAI-compatible models reject response_format with HTTP 400; retry cleanly without it
+  if (res.status === 400) {
+    console.warn(`[summarizer] ${model} rejected response_format (HTTP 400); retrying without it...`);
+    res = await postOnce(false);
+  }
 
   if (!res.ok) {
     const errBody = await res.text().catch(() => "");

@@ -8,7 +8,7 @@ const APP_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 5
 </svg>
 `;
 
-const SERVICE_WORKER_JS = `const CACHE_NAME = "daily-it-news-v3";
+const SERVICE_WORKER_JS = `const CACHE_NAME = "daily-it-news-v4";
 const CORE_ASSETS = ["./", "./index.html", "./archive.html", "./archive.json", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (event) => {

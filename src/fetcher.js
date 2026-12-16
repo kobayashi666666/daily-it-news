@@ -323,8 +323,10 @@ export async function enrichSparseSnippets(items, maxToEnrich = 10) {
       if (!res.ok) return;
       const contentType = res.headers.get("content-type") || "";
       if (!contentType.includes("text/html")) return;
+      const contentLength = Number(res.headers.get("content-length") || 0);
+      if (contentLength > 1_500_000) return;
 
-      const html = await res.text();
+      const html = (await res.text()).slice(0, 300_000);
       // Prefer <article> or <main> content if present
       const mainBlock =
         html.match(/<article[\s\S]*?<\/article>/i)?.[0] ||

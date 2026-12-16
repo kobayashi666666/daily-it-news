@@ -30,8 +30,15 @@ function parseCliArgs(argv) {
   return { isDryRun, isWeekly, skipEmail, langArg, lookbackArg };
 }
 
-function getIsoWeekSlug(date = new Date()) {
-  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+function getIsoWeekSlug(dateSlugOrDate = new Date()) {
+  let d;
+  if (typeof dateSlugOrDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(dateSlugOrDate)) {
+    const [y, m, day] = dateSlugOrDate.split("-").map(Number);
+    d = new Date(Date.UTC(y, m - 1, day));
+  } else {
+    const src = dateSlugOrDate instanceof Date ? dateSlugOrDate : new Date();
+    d = new Date(Date.UTC(src.getFullYear(), src.getMonth(), src.getDate()));
+  }
   const dayNum = d.getUTCDay() || 7;
   d.setUTCDate(d.getUTCDate() + 4 - dayNum);
   const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
@@ -40,7 +47,7 @@ function getIsoWeekSlug(date = new Date()) {
 }
 
 async function runWeekly({ config, locale, dateInfo, docsDir, siteBaseUrl, isDryRun, skipEmail }) {
-  const weekSlug = getIsoWeekSlug();
+  const weekSlug = getIsoWeekSlug(dateInfo?.dateSlug);
   const deliveryStatePath = path.join(ROOT_DIR, "data", "delivery_state.json");
   const deliveryKey = `weekly:${weekSlug}`;
   const isScheduled = process.env.GITHUB_EVENT_NAME === "schedule";
