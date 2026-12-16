@@ -4,200 +4,176 @@
     <title>Daily IT News — グローバル IT・テクノロジー デイリーダイジェスト</title>
     <link>https://kobayashi666666.github.io/daily-it-news/</link>
     <atom:link href="https://kobayashi666666.github.io/daily-it-news/feed.xml" rel="self" type="application/rss+xml" />
-    <description>本日はグローバルおよび国内の主要ITメディアから自動収集した最新ニュースをお届けします。（AI要約を一時スキップし、一次情報ソースをそのまま整理しています）</description>
+    <description>本日のIT業界およびテクノロジー市場では、AIモデルの進化やインフラストラクチャの最適化、セキュリティの脆弱性に関する重要な発表が相次いでいます。特にAIエージェントの実用化や新規格の標準化、システム保守に関する課題がエンジニアの注目を集めています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 16 Dec 2026 09:48:42 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 09:58:11 GMT</lastBuildDate>
     <item>
-      <title>[GitHub MCP Radar] ClickHouse/loom (★ 333)</title>
-      <link>https://github.com/ClickHouse/loom</link>
-      <guid isPermaLink="true">https://github.com/ClickHouse/loom</guid>
-      <pubDate>Wed, 16 Dec 2026 09:46:36 GMT</pubDate>
-      <category>ai</category>
-      <description>The context plane for coding agents: memory, code and docs linked on one self-hosted server. Lessons follow your code and get flagged when it changes. — ★ 333 | Language: Python | Topics: agent-memory, agentic-memory, ai-memory, claude-code</description>
-    </item>
-    <item>
-      <title>[GitHub Skills Radar] langgenius/dify (★ 163,146)</title>
-      <link>https://github.com/langgenius/dify</link>
-      <guid isPermaLink="true">https://github.com/langgenius/dify</guid>
-      <pubDate>Wed, 16 Dec 2026 09:46:36 GMT</pubDate>
-      <category>ai</category>
-      <description>Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. — ★ 163,146 | Language: Python | Topics: agent, agentic-ai, agentic-framework, ag</description>
-    </item>
-    <item>
-      <title>[GitHub MCP Radar] hproxy-com/free-proxy-list (★ 114)</title>
-      <link>https://github.com/hproxy-com/free-proxy-list</link>
-      <guid isPermaLink="true">https://github.com/hproxy-com/free-proxy-list</guid>
-      <pubDate>Wed, 16 Dec 2026 09:46:18 GMT</pubDate>
-      <category>ai</category>
-      <description>Free proxy list, verified around the clock: HTTP, HTTPS, SOCKS4 and SOCKS5 proxies with country, anonymity, latency and uptime on every row, updated several times a day. Live list, proxy checker, keyless API and MCP server at hproxy.com. — ★ 114 | Topics: ai-agents, anonymous-proxy, free-proxies, fr</description>
-    </item>
-    <item>
-      <title>[GitHub Skills Radar] langfuse/langfuse (★ 38,686)</title>
-      <link>https://github.com/langfuse/langfuse</link>
-      <guid isPermaLink="true">https://github.com/langfuse/langfuse</guid>
-      <pubDate>Wed, 16 Dec 2026 09:43:16 GMT</pubDate>
-      <category>ai</category>
-      <description>🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud. — ★ 38,686 | Language: TypeScript | Topics: ai-gateway, analytics, evaluation, ga</description>
-    </item>
-    <item>
-      <title>[AWS What&apos;s New] Amazon Connect Customer now provides an event stream for agent time-off events</title>
-      <link>https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-time-off-event-stream/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-time-off-event-stream/</guid>
-      <pubDate>Tue, 15 Dec 2026 19:04:00 GMT</pubDate>
-      <category>cloud</category>
-      <description>Amazon Connect Customer now provides an event stream for agent time-off events, enabling you to keep your human resource (HR) systems in sync with time-off request activity in Connect Customer. Time-off request events including creation, approval, rejection, and cancellation, are published to Amazon</description>
-    </item>
-    <item>
-      <title>[AWS What&apos;s New] Amazon Connect Customer now supports automated evaluations in two new AWS Regions</title>
-      <link>https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-automated-evaluations-new-aws-regions/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-automated-evaluations-new-aws-regions/</guid>
+      <title>[OpenAI News] 動的ウィアード・マシン・プログラミングによるNGINXの脆弱性評価</title>
+      <link>https://openai.com/index/dynamic-weird-machine-programming</link>
+      <guid isPermaLink="true">https://openai.com/index/dynamic-weird-machine-programming</guid>
       <pubDate>Tue, 15 Dec 2026 18:00:00 GMT</pubDate>
-      <category>cloud</category>
-      <description>Amazon Connect Customer now supports automated performance evaluations of human and AI agents in the Africa (Cape Town) and Asia Pacific (Seoul) Regions. Managers can describe evaluation criteria in natural language, use AI to evaluate up to 100% of customer contacts, and get aggregated performance </description>
+      <category>ai</category>
+      <description>OpenAIはGPT-6 Cyberと動的ウィアード・マシン・プログラミングを利用してNGINXのHTTP/2脆弱性を評価しました。一部の欠陥は、従来考えられていたよりも確実に悪用可能である可能性があります。</description>
     </item>
     <item>
-      <title>[Google Cloud Blog] Query Google Maps Platform Geospatial Analytics in BigQuery with AI agents and skills</title>
-      <link>https://cloud.google.com/blog/products/data-analytics/build-geospatial-ai-agents-with-adk-skills-on-google-cloud/</link>
-      <guid isPermaLink="true">https://cloud.google.com/blog/products/data-analytics/build-geospatial-ai-agents-with-adk-skills-on-google-cloud/</guid>
+      <title>[Google DeepMind] Gemini 4が科学者の研究加速をどのように支援しているか</title>
+      <link>https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/</link>
+      <guid isPermaLink="true">https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/</guid>
+      <pubDate>Tue, 15 Dec 2026 17:53:30 GMT</pubDate>
+      <category>ai</category>
+      <description>Google DeepMindは、Gemini 4が形式検証された量子証明や高速なオープンソースシミュレーションを通じて、科学研究をどのように加速しているかを紹介しています。</description>
+    </item>
+    <item>
+      <title>[Google DeepMind] Gemini Decision 2：フロンティア決定モデル</title>
+      <link>https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/</link>
+      <guid isPermaLink="true">https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/</guid>
+      <pubDate>Tue, 15 Dec 2026 09:55:26 GMT</pubDate>
+      <category>ai</category>
+      <description>Gemini Decision 2はArtificial Analysis Decision Indexにおいてフロンティアモデルとなり、スコアを13ポイント伸ばしました。</description>
+    </item>
+    <item>
+      <title>[GitHub Trending] NousResearchによる自己改善型AIエージェント「Hermes Agent」</title>
+      <link>https://github.com/NousResearch/hermes-agent</link>
+      <guid isPermaLink="true">https://github.com/NousResearch/hermes-agent</guid>
+      <pubDate>Wed, 16 Dec 2026 09:57:55 GMT</pubDate>
+      <category>dev</category>
+      <description>Nous Researchが開発したHermes Agentは、経験からスキルを構築するビルトインの学習ループを備えた自己改善型のAIエージェントです。</description>
+    </item>
+    <item>
+      <title>[GitHub Trending] 自律型レッドチームエージェント「BitterSecurity/Decepticon」</title>
+      <link>https://github.com/BitterSecurity/Decepticon</link>
+      <guid isPermaLink="true">https://github.com/BitterSecurity/Decepticon</guid>
+      <pubDate>Wed, 16 Dec 2026 09:57:55 GMT</pubDate>
+      <category>dev</category>
+      <description>AIハッカーツールとして注目されるDecepticonは、コード全体をRustへ移植中で、Windows、Linux、macOS向けのデスクトップアプリも開発されています。</description>
+    </item>
+    <item>
+      <title>[Google DeepMind] Lyria 4：音楽生成を共同制作へと進化させる</title>
+      <link>https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/</link>
+      <guid isPermaLink="true">https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/</guid>
+      <pubDate>Tue, 15 Dec 2026 18:01:30 GMT</pubDate>
+      <category>ai</category>
+      <description>DeepMindのLyria 4は、深い音楽的理解、優れた編集機能、そしてスタジオ品質のサウンドを提供し、音楽生成を次のステージへ進化させます。</description>
+    </item>
+    <item>
+      <title>[Hugging Face Blog] NVIDIA Kumo-Labsの表形式言語予測モデルがLLMにインプレース学習をもたらす</title>
+      <link>https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model</link>
+      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model</guid>
+      <pubDate>Tue, 15 Dec 2026 18:00:53 GMT</pubDate>
+      <category>ai</category>
+      <description>NVIDIAのKumo-Labsが発表した新しい表形式データ向けモデルにより、LLMにおけるコンテキスト内学習の可能性がさらに広がります。</description>
+    </item>
+    <item>
+      <title>[Google Cloud Blog] セマンティックキャッシュによるトークン使用量の最適化</title>
+      <link>https://cloud.google.com/blog/products/databases/semantic-caching-with-memorystore-for-valkey-on-google-cloud/</link>
+      <guid isPermaLink="true">https://cloud.google.com/blog/products/databases/semantic-caching-with-memorystore-for-valkey-on-google-cloud/</guid>
       <pubDate>Tue, 15 Dec 2026 17:00:00 GMT</pubDate>
       <category>cloud</category>
-      <description>BigQuery allows LLMs to query massive spatial datasets with ease. And with Google Maps Platform Geospatial Analytics datasets, you can unlock the full value of geospatial insights that involve workflows that go beyond generating a single SQL query. Geospatial Analytics brings three datasets into Big</description>
+      <description>AIアプリケーションが開発から本番環境へ移行するにつれ、企業はパフォーマンス向上とコスト削減のために信頼性の高いインフラストラクチャとキャッシュ戦略を求めています。</description>
     </item>
     <item>
-      <title>[Google Cloud Blog] How Snap cut reinforcement learning time 2.7x on GKE — with the same GPUs</title>
-      <link>https://cloud.google.com/blog/products/media-entertainment/same-gpus-27x-faster-how-snap-accelerated-recommendation-rl-with-gke/</link>
-      <guid isPermaLink="true">https://cloud.google.com/blog/products/media-entertainment/same-gpus-27x-faster-how-snap-accelerated-recommendation-rl-with-gke/</guid>
-      <pubDate>Tue, 15 Dec 2026 17:00:00 GMT</pubDate>
+      <title>[Publickey] RISC-Vの命令セットアーキテクチャ、ISO/IEC国際標準として正式承認される</title>
+      <link>https://www.publickey1.jp/blog/26/risc-visoiec.html</link>
+      <guid isPermaLink="true">https://www.publickey1.jp/blog/26/risc-visoiec.html</guid>
+      <pubDate>Tue, 15 Dec 2026 15:09:37 GMT</pubDate>
       <category>cloud</category>
-      <description>Snap aims to help people discover relevant content and connect with friends on Snapchat. This case study focuses on improving the computational efficiency of a video recommendation model used in the recommendation workflow. Generative retrieval is one component of the video recommendation workflow, </description>
+      <description>オープンなCPUアーキテクチャ「RISC-V」の仕様策定を推進するRISC-V Internationalは、その命令セットがISO/IEC国際標準として正式承認されたことを発表しました。</description>
     </item>
     <item>
-      <title>[CNCF Blog] The platform must account for what its agents do</title>
-      <link>https://www.cncf.io/blog/2026/12/15/the-platform-must-account-for-what-its-agents-do/</link>
-      <guid isPermaLink="true">https://www.cncf.io/blog/2026/12/15/the-platform-must-account-for-what-its-agents-do/</guid>
-      <pubDate>Tue, 15 Dec 2026 12:30:00 GMT</pubDate>
+      <title>[Publickey] 日本国内のソフトウェアとクラウドサービスの市場規模、2029年には約6兆4000億円に到達</title>
+      <link>https://www.publickey1.jp/blog/26/202964000itr.html</link>
+      <guid isPermaLink="true">https://www.publickey1.jp/blog/26/202964000itr.html</guid>
+      <pubDate>Tue, 15 Dec 2026 15:08:15 GMT</pubDate>
+      <category>cloud</category>
+      <description>ITRの予測によると、日本国内のソフトウェアおよびクラウドサービス市場は基幹業務システムのモダナイゼーションに牽引され、2029年には約6兆4200億円規模に成長すると見込まれています。</description>
+    </item>
+    <item>
+      <title>[LWN.net] AccountsServiceとshadow-utils経由のローカル特権昇格</title>
+      <link>https://lwn.net/Articles/1114185/</link>
+      <guid isPermaLink="true">https://lwn.net/Articles/1114185/</guid>
+      <pubDate>Tue, 15 Dec 2026 14:56:23 GMT</pubDate>
       <category>infra</category>
-      <description>Implementing the Safe Operating Model with cloud native technologies In our previous article, The boundary problem in agentic AI is a platform problem, we established that bounded autonomy is a property of the platform an agent...</description>
+      <description>アレハンドロ・コロマール氏は、shadow-utilsをAccountsServiceのD-Busサービスと組み合わせて使用した際に発生するローカル特権昇格の脆弱性を発表し、修正版を公開しました。</description>
     </item>
     <item>
-      <title>[InfoQ Japan] Cloudflare、ケイパビリティベースモデルを採用したオープンソースの企業向けAIプラットフォーム「Cloudflare OS」を公開</title>
-      <link>https://www.infoq.com/jp/news/2026/12/cloudflare-os-ai-platform-secure/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global</link>
-      <guid isPermaLink="true">https://www.infoq.com/jp/news/2026/12/cloudflare-os-ai-platform-secure/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global</guid>
-      <pubDate>Tue, 15 Dec 2026 02:30:00 GMT</pubDate>
+      <title>[LWN.net] BPFにおけるキャンセルサポートの実装</title>
+      <link>https://lwn.net/Articles/1112695/</link>
+      <guid isPermaLink="true">https://lwn.net/Articles/1112695/</guid>
+      <pubDate>Tue, 15 Dec 2026 14:50:44 GMT</pubDate>
       <category>infra</category>
-      <description>Cloudflareは最近、Cloudflare OSをオープンソース化し、GitHubで公開した。Cloudflare OSは、企業内の知識やノウハウ、設定済みコネクタに基づいた成果物の生成を可能にするほか、必要な箇所にのみAIを活用することでトークンコストを最適化しながら反復的なワークフローを自動化できる。また、安全なサンドボックス環境の下で、複雑かつ特定のユースケースに対応する個人向け・共有可能・カスタマイズ可能な業務アプリケーションを構築できる。基盤となるケイパビリティベースモデルにより、企業ポリシーの適用も可能となっている。 By Bruno Couriol Translated b</description>
+      <description>長すぎるループや再帰関数などにより異常終了するBPFプログラムに対し、新たにキャンセルサポート機能が統合され、安全な処理の制御が可能になります。</description>
     </item>
     <item>
-      <title>[CNCF Blog] What carries over from NGINX to Gateway API, and what comes next</title>
-      <link>https://www.cncf.io/blog/2026/12/14/what-carries-over-from-nginx-to-gateway-api-and-what-comes-next/</link>
-      <guid isPermaLink="true">https://www.cncf.io/blog/2026/12/14/what-carries-over-from-nginx-to-gateway-api-and-what-comes-next/</guid>
-      <pubDate>Mon, 14 Dec 2026 21:54:37 GMT</pubDate>
+      <title>[Phoronix] VirtIO環境でのRADVによるVulkanパフォーマンスの向上</title>
+      <link>https://www.phoronix.com/news/RADV-VirtIO-More-2026-Perf</link>
+      <guid isPermaLink="true">https://www.phoronix.com/news/RADV-VirtIO-More-2026-Perf</guid>
+      <pubDate>Tue, 15 Dec 2026 14:38:00 GMT</pubDate>
       <category>infra</category>
-      <description>For many Kubernetes teams, NGINX has been the front door for years. Usually, it got there through an Ingress controller. Now Kubernetes teams are exploring transitioning from the Ingress API to Gateway API, per CNCF’s recommendation,...</description>
+      <description>仮想マシン上のVirtIO環境でRadeon RADV Vulkanドライバを利用するユーザー向けに、Mesa 27.0に向けて大幅なパフォーマンス最適化パッチがマージされました。</description>
     </item>
     <item>
-      <title>[CNCF Blog] What’s on the agenda in Barcelona? The KubeCon + CloudNativeCon Europe 2027 schedule is live</title>
-      <link>https://www.cncf.io/blog/2026/12/15/whats-on-the-agenda-in-barcelona-the-kubecon-cloudnativecon-europe-2027-schedule-is-live/</link>
-      <guid isPermaLink="true">https://www.cncf.io/blog/2026/12/15/whats-on-the-agenda-in-barcelona-the-kubecon-cloudnativecon-europe-2027-schedule-is-live/</guid>
-      <pubDate>Tue, 15 Dec 2026 16:27:28 GMT</pubDate>
+      <title>[LWN.net] 各種Linuxディストリビューションのセキュリティアップデート</title>
+      <link>https://lwn.net/Articles/1114183/</link>
+      <guid isPermaLink="true">https://lwn.net/Articles/1114183/</guid>
+      <pubDate>Tue, 15 Dec 2026 14:18:49 GMT</pubDate>
       <category>infra</category>
-      <description>What happens when AI agents become another workload that platform teams need to manage? How do we balance the growing demand for compute with the realities of infrastructure costs? And how do we maintain trust and...</description>
+      <description>AlmaLinux、Debian、Fedoraなどの各ディストリビューションから、dbusやgrafana、network-manager-sstpなどの脆弱性に対応するセキュリティアップデートが発行されました。</description>
     </item>
     <item>
-      <title>[BleepingComputer] Allstate blames service disruptions on AI-driven cyberattacks</title>
-      <link>https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/</link>
-      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/</guid>
-      <pubDate>Wed, 16 Dec 2026 09:34:00 GMT</pubDate>
-      <category>security</category>
-      <description>Allstate Corporation, one of the largest property and casualty insurers in the United States, blamed service disruptions that began in mid-November on &quot;artificial intelligence-driven cyberattacks.&quot; [...]</description>
+      <title>[InfoQ Japan] AIを用いた根本原因分析がモデル推論からコンテキストエンジニアリングへシフト</title>
+      <link>https://www.infoq.com/jp/news/2026/12/ai-rca-context-engineering/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global</link>
+      <guid isPermaLink="true">https://www.infoq.com/jp/news/2026/12/ai-rca-context-engineering/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global</guid>
+      <pubDate>Tue, 15 Dec 2026 05:30:00 GMT</pubDate>
+      <category>infra</category>
+      <description>オブザーバビリティエンジニアの間で、AI支援による根本原因分析のボトルネックはモデルの推論能力ではなく、適切なデータを供給するパイプラインの構築に移行しているという見方が広がっています。</description>
     </item>
     <item>
-      <title>[BleepingComputer] Phishing kit hijacks 2,800 Microsoft 365 accounts in automated attacks</title>
-      <link>https://www.bleepingcomputer.com/news/security/phishing-kit-hijacks-2-800-microsoft-365-accounts-in-automated-attacks/</link>
-      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/phishing-kit-hijacks-2-800-microsoft-365-accounts-in-automated-attacks/</guid>
-      <pubDate>Tue, 15 Dec 2026 16:18:25 GMT</pubDate>
-      <category>security</category>
-      <description>A phishing kit called Hostile Harbor has been used to automate more than 2,800 Microsoft 365 account takeovers across 265 organizations, establishing persistent access in just 18 seconds. [...]</description>
-    </item>
-    <item>
-      <title>[The Hacker News] Flawed Signatures Let Researchers Recover 678 Bitcoin Taproot Private Keys That Held 103 BTC</title>
-      <link>https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html</link>
-      <guid isPermaLink="true">https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html</guid>
-      <pubDate>Tue, 15 Dec 2026 16:10:25 GMT</pubDate>
-      <category>security</category>
-      <description>Signatures generated by unidentified signing software carried a hidden pattern that allowed researchers to work out 678 Bitcoin Taproot private keys, according to a study dated late last week. Those keys held about 102.83 BTC in August, and each key alone is sufficient to move any Bitcoin it holds. </description>
-    </item>
-    <item>
-      <title>[The Hacker News] Apple iOS 27.3 Brings Back iCloud Private Relay Bug Exposing Real IP Addresses</title>
-      <link>https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html</link>
-      <guid isPermaLink="true">https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html</guid>
-      <pubDate>Tue, 15 Dec 2026 14:27:17 GMT</pubDate>
-      <category>security</category>
-      <description>Apple has reintroduced the iCloud Private Relay IP address leak bug with the latest release of iOS. The iPhone maker, on Monday, shipped iOS 27.3 with numerous security fixes, along with an improved Siri AI, a revamped Health app, and new features to Safari, including an Adaptive Dark Mode and a new</description>
-    </item>
-    <item>
-      <title>[GitHub Trending] obra/superpowers (+588 stars today)</title>
-      <link>https://github.com/obra/superpowers</link>
-      <guid isPermaLink="true">https://github.com/obra/superpowers</guid>
-      <pubDate>Wed, 16 Dec 2026 09:46:42 GMT</pubDate>
+      <title>[Hacker News (Top)] AI攻撃ツールが技術的負債へのマージコールを加速させる</title>
+      <link>https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/</link>
+      <guid isPermaLink="true">https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/</guid>
+      <pubDate>Wed, 16 Dec 2026 03:26:39 GMT</pubDate>
       <category>dev</category>
-      <description>An agentic skills framework &amp; software development methodology that works. — Language: Shell | +588 stars today</description>
+      <description>AIを活用した攻撃ツールの台頭により、企業が長年放置してきた技術的負債や脆弱性が、これまでにないスピードでセキュリティ上の重大なリスクとして顕在化しています。</description>
     </item>
     <item>
-      <title>[GitHub Trending] mksglu/context-mode (+968 stars today)</title>
-      <link>https://github.com/mksglu/context-mode</link>
-      <guid isPermaLink="true">https://github.com/mksglu/context-mode</guid>
-      <pubDate>Wed, 16 Dec 2026 09:46:42 GMT</pubDate>
+      <title>[Zenn] 『エンジニアのための自己管理入門』が伝える燃え尽き防止の重要性</title>
+      <link>https://zenn.dev/levtech/articles/for-you-who-will-burn-out-someday</link>
+      <guid isPermaLink="true">https://zenn.dev/levtech/articles/for-you-who-will-burn-out-someday</guid>
+      <pubDate>Wed, 16 Dec 2026 01:19:45 GMT</pubDate>
       <category>dev</category>
-      <description>Free, local plugin that keeps tool output out of your coding agent&apos;s context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry. — Language: JavaScript | +968 stars today</description>
+      <description>多忙な日々を送るエンジニアに向けて、日々のメンタルケアや自己管理の重要性を説いた書籍のレビューが話題を集めています。</description>
     </item>
     <item>
-      <title>[GitHub Trending] mattpocock/skills (+953 stars today)</title>
-      <link>https://github.com/mattpocock/skills</link>
-      <guid isPermaLink="true">https://github.com/mattpocock/skills</guid>
-      <pubDate>Wed, 16 Dec 2026 09:46:42 GMT</pubDate>
-      <category>dev</category>
-      <description>Skills for Real Engineers. Straight from my .agents directory. — Language: Shell | +953 stars today</description>
-    </item>
-    <item>
-      <title>[GitHub Trending] openai/plugins (+106 stars today)</title>
-      <link>https://github.com/openai/plugins</link>
-      <guid isPermaLink="true">https://github.com/openai/plugins</guid>
-      <pubDate>Wed, 16 Dec 2026 09:46:42 GMT</pubDate>
-      <category>dev</category>
-      <description>Plugins This repository contains a curated collection of Codex plugin examples. Each plugin lives under plugins/&amp;lt;name&amp;gt;/ with a required .codex-plugin/plugin.json manifest and optional companion surfaces such as skills/ , .app.json , .mcp.json , plugin-level agents/ , commands/ , hooks.json , a</description>
-    </item>
-    <item>
-      <title>[Impress Watch] グーグル、判定特化AI「Gemini Decision 2」 数百件の判定を瞬時に</title>
-      <link>https://www.watch.impress.co.jp/docs/news/2165405.html</link>
-      <guid isPermaLink="true">https://www.watch.impress.co.jp/docs/news/2165405.html</guid>
-      <pubDate>Wed, 16 Dec 2026 09:06:53 GMT</pubDate>
+      <title>[TechCrunch] MetaがWhatsAppでのInstinct終了後にインドで「Muse」を展開</title>
+      <link>https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/</link>
+      <guid isPermaLink="true">https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/</guid>
+      <pubDate>Wed, 16 Dec 2026 03:42:00 GMT</pubDate>
       <category>bigtech</category>
-      <description>Googleは15日(米国時間)、判定に特化したAIモデル「Gemini Decision 2」を発表した。従来モデル「Gemini Decision 1」から判定精度や処理速度を向上させ、料金は従来と同じで入力が100万トークンあたり0.1ドル、出力が無料。Google AI Studioで提供開始し、Gemini for businessではパブリックプレビュー版として提供する。</description>
+      <description>Metaは、米国でのデビューから3ヶ月以上経ち、WhatsAppでのサービス終了直後に、5億人以上のユーザーを持つ最大の市場であるインドでAIエージェント「Muse」を投入しました。</description>
     </item>
     <item>
-      <title>[TechCrunch] Goodfire, one of OpenAI’s safety auditors, raises $200M at $2.1B valuation</title>
-      <link>https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/</link>
-      <guid isPermaLink="true">https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/</guid>
-      <pubDate>Tue, 15 Dec 2026 23:35:00 GMT</pubDate>
+      <title>[ITmedia NEWS] 企業の約7割が2027年の「年賀状を出さない」と回答、個人情報リスクへの懸念も</title>
+      <link>https://www.itmedia.co.jp/news/article/2612/16/2000004073/</link>
+      <guid isPermaLink="true">https://www.itmedia.co.jp/news/article/2612/16/2000004073/</guid>
+      <pubDate>Wed, 16 Dec 2026 03:08:12 GMT</pubDate>
       <category>bigtech</category>
-      <description>Goodfire, launched in 2024, was one of a handful just hired by OpenAI to help it better understand (and control) the powerful models that it creates.</description>
+      <description>東京商工リサーチの調査によると、2027年の年賀状を出す企業は32.6％にとどまり、必要性の欠如や個人情報の取り扱いリスクが理由として挙げられています。</description>
     </item>
     <item>
-      <title>[Impress Watch] KDDIの5G“普及期”戦略 屋内・低遅延・AI</title>
-      <link>https://www.watch.impress.co.jp/docs/news/2165395.html</link>
-      <guid isPermaLink="true">https://www.watch.impress.co.jp/docs/news/2165395.html</guid>
-      <pubDate>Wed, 16 Dec 2026 09:36:08 GMT</pubDate>
+      <title>[ITmedia NEWS] プログラミング未経験の税理士がAIで作った業務ツールで「保守地獄」に陥った背景</title>
+      <link>https://www.itmedia.co.jp/news/article/2612/16/2000004051/</link>
+      <guid isPermaLink="true">https://www.itmedia.co.jp/news/article/2612/16/2000004051/</guid>
+      <pubDate>Wed, 16 Dec 2026 03:01:15 GMT</pubDate>
       <category>bigtech</category>
-      <description>KDDIは16日、普及期に入っているという5Gネットワークについて、これまでの取り組みを解説し、今後の方針を明らかにした。屋内エリア拡大や低遅延に取り組んでいくほか、新設備の導入や、AIの活用で通信品質の強化や改善速度の向上を図っていくことも解説された。</description>
+      <description>プログラミング経験のない税理士がAIを使って記帳ツールを自作したものの、不具合の修正に追われて月100時間の保守作業が発生。それでも手入力に戻さなかった理由とは何だったのでしょうか。</description>
     </item>
     <item>
-      <title>[Impress Watch] アマゾンで「Vポイント」が利用可能に 三井住友カードで最大1.6%還元</title>
-      <link>https://www.watch.impress.co.jp/docs/news/2165413.html</link>
-      <guid isPermaLink="true">https://www.watch.impress.co.jp/docs/news/2165413.html</guid>
-      <pubDate>Wed, 16 Dec 2026 09:15:56 GMT</pubDate>
+      <title>[ITmedia NEWS] DCMがセキュリティ対策とシステム老朽化を理由に通販サイトを閉店し全面刷新へ</title>
+      <link>https://www.itmedia.co.jp/news/article/2612/16/2000004071/</link>
+      <guid isPermaLink="true">https://www.itmedia.co.jp/news/article/2612/16/2000004071/</guid>
+      <pubDate>Wed, 16 Dec 2026 02:28:23 GMT</pubDate>
       <category>bigtech</category>
-      <description>アマゾンジャパン、Vポイントマーケティング、三井住友カードは16日、Amazon.co.jpで「Vポイント」のサービスを開始した。1ポイント＝1円相当で買い物に利用できるほか、対象の三井住友カードやOliveでの決済で最大1.6%のVポイントが貯まる。サービスは段階的に提供する。</description>
+      <description>ホームセンターを運営するDCMは、他社での個人情報漏えい事案などを踏まえ、セキュリティ対策と現行システムの老朽化に対応するため、通販サイトを一時閉店して全面刷新を行うことを発表しました。</description>
     </item>
   </channel>
 </rss>

@@ -2,23 +2,34 @@
   {
     "date": "2026-12-16",
     "category": "bigtech",
-    "source": "Impress Watch",
+    "source": "ITmedia NEWS",
     "region": "Japan",
-    "title": "アマゾンで「Vポイント」が利用可能に 三井住友カードで最大1.6%還元",
-    "originalTitle": "アマゾンで「Vポイント」が利用可能に 三井住友カードで最大1.6%還元",
-    "summary": "アマゾンジャパン、Vポイントマーケティング、三井住友カードは16日、Amazon.co.jpで「Vポイント」のサービスを開始した。1ポイント＝1円相当で買い物に利用できるほか、対象の三井住友カードやOliveでの決済で最大1.6%のVポイントが貯まる。サービスは段階的に提供する。",
-    "url": "https://www.watch.impress.co.jp/docs/news/2165413.html",
+    "title": "DCMがセキュリティ対策とシステム老朽化を理由に通販サイトを閉店し全面刷新へ",
+    "originalTitle": "セキュリティ対策で通販サイト閉店→全面刷新へ ホームセンターのDCM「現行システムは老朽化」",
+    "summary": "ホームセンターを運営するDCMは、他社での個人情報漏えい事案などを踏まえ、セキュリティ対策と現行システムの老朽化に対応するため、通販サイトを一時閉店して全面刷新を行うことを発表しました。",
+    "url": "https://www.itmedia.co.jp/news/article/2612/16/2000004071/",
     "watchlist": []
   },
   {
     "date": "2026-12-16",
     "category": "bigtech",
-    "source": "Impress Watch",
+    "source": "ITmedia NEWS",
     "region": "Japan",
-    "title": "KDDIの5G“普及期”戦略 屋内・低遅延・AI",
-    "originalTitle": "KDDIの5G“普及期”戦略 屋内・低遅延・AI",
-    "summary": "KDDIは16日、普及期に入っているという5Gネットワークについて、これまでの取り組みを解説し、今後の方針を明らかにした。屋内エリア拡大や低遅延に取り組んでいくほか、新設備の導入や、AIの活用で通信品質の強化や改善速度の向上を図っていくことも解説された。",
-    "url": "https://www.watch.impress.co.jp/docs/news/2165395.html",
+    "title": "プログラミング未経験の税理士がAIで作った業務ツールで「保守地獄」に陥った背景",
+    "originalTitle": "プログラミング経験ゼロの税理士がAIで業務ツール自作 待っていたのは月100時間の“保守地獄” ……一体何が起きた？",
+    "summary": "プログラミング経験のない税理士がAIを使って記帳ツールを自作したものの、不具合の修正に追われて月100時間の保守作業が発生。それでも手入力に戻さなかった理由とは何だったのでしょうか。",
+    "url": "https://www.itmedia.co.jp/news/article/2612/16/2000004051/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "bigtech",
+    "source": "ITmedia NEWS",
+    "region": "Japan",
+    "title": "企業の約7割が2027年の「年賀状を出さない」と回答、個人情報リスクへの懸念も",
+    "originalTitle": "「年賀状離れ」加速か 2027年は企業の約7割が「出さない」 個人情報リスク懸念も",
+    "summary": "東京商工リサーチの調査によると、2027年の年賀状を出す企業は32.6％にとどまり、必要性の欠如や個人情報の取り扱いリスクが理由として挙げられています。",
+    "url": "https://www.itmedia.co.jp/news/article/2612/16/2000004073/",
     "watchlist": []
   },
   {
@@ -26,184 +37,109 @@
     "category": "bigtech",
     "source": "TechCrunch",
     "region": "Global",
-    "title": "Goodfire, one of OpenAI’s safety auditors, raises $200M at $2.1B valuation",
-    "originalTitle": "Goodfire, one of OpenAI’s safety auditors, raises $200M at $2.1B valuation",
-    "summary": "Goodfire, launched in 2024, was one of a handful just hired by OpenAI to help it better understand (and control) the powerful models that it creates.",
-    "url": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
-    "watchlist": [
-      "OpenAI"
-    ]
+    "title": "MetaがWhatsAppでのInstinct終了後にインドで「Muse」を展開",
+    "originalTitle": "Meta brings Muse to India after forcing Instinct off WhatsApp",
+    "summary": "Metaは、米国でのデビューから3ヶ月以上経ち、WhatsAppでのサービス終了直後に、5億人以上のユーザーを持つ最大の市場であるインドでAIエージェント「Muse」を投入しました。",
+    "url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
+    "watchlist": []
   },
   {
     "date": "2026-12-16",
-    "category": "bigtech",
-    "source": "Impress Watch",
+    "category": "dev",
+    "source": "Zenn",
     "region": "Japan",
-    "title": "グーグル、判定特化AI「Gemini Decision 2」 数百件の判定を瞬時に",
-    "originalTitle": "グーグル、判定特化AI「Gemini Decision 2」 数百件の判定を瞬時に",
-    "summary": "Googleは15日(米国時間)、判定に特化したAIモデル「Gemini Decision 2」を発表した。従来モデル「Gemini Decision 1」から判定精度や処理速度を向上させ、料金は従来と同じで入力が100万トークンあたり0.1ドル、出力が無料。Google AI Studioで提供開始し、Gemini for businessではパブリックプレビュー版として提供する。",
-    "url": "https://www.watch.impress.co.jp/docs/news/2165405.html",
-    "watchlist": [
-      "Gemini"
-    ]
+    "title": "『エンジニアのための自己管理入門』が伝える燃え尽き防止の重要性",
+    "originalTitle": "『エンジニアのための自己管理入門』はいつか燃え尽きてしまうあなたのための一冊",
+    "summary": "多忙な日々を送るエンジニアに向けて、日々のメンタルケアや自己管理の重要性を説いた書籍のレビューが話題を集めています。",
+    "url": "https://zenn.dev/levtech/articles/for-you-who-will-burn-out-someday",
+    "watchlist": []
   },
   {
     "date": "2026-12-16",
     "category": "dev",
-    "source": "GitHub Trending",
+    "source": "Hacker News (Top)",
     "region": "Global",
-    "title": "openai/plugins (+106 stars today)",
-    "originalTitle": "openai/plugins (+106 stars today)",
-    "summary": "Plugins This repository contains a curated collection of Codex plugin examples. Each plugin lives under plugins/&lt;name&gt;/ with a required .codex-plugin/plugin.json manifest and optional companion surfaces such as skills/ , .app.json , .mcp.json , plugin-le",
-    "url": "https://github.com/openai/plugins",
-    "watchlist": [
-      "OpenAI"
-    ]
-  },
-  {
-    "date": "2026-12-16",
-    "category": "dev",
-    "source": "GitHub Trending",
-    "region": "Global",
-    "title": "mattpocock/skills (+953 stars today)",
-    "originalTitle": "mattpocock/skills (+953 stars today)",
-    "summary": "Skills for Real Engineers. Straight from my .agents directory. — Language: Shell | +953 stars today",
-    "url": "https://github.com/mattpocock/skills",
-    "watchlist": [
-      "Skills"
-    ]
-  },
-  {
-    "date": "2026-12-16",
-    "category": "dev",
-    "source": "GitHub Trending",
-    "region": "Global",
-    "title": "mksglu/context-mode (+968 stars today)",
-    "originalTitle": "mksglu/context-mode (+968 stars today)",
-    "summary": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry. — Lang",
-    "url": "https://github.com/mksglu/context-mode",
-    "watchlist": [
-      "Gemini",
-      "Claude",
-      "Agent"
-    ]
-  },
-  {
-    "date": "2026-12-16",
-    "category": "dev",
-    "source": "GitHub Trending",
-    "region": "Global",
-    "title": "obra/superpowers (+588 stars today)",
-    "originalTitle": "obra/superpowers (+588 stars today)",
-    "summary": "An agentic skills framework & software development methodology that works. — Language: Shell | +588 stars today",
-    "url": "https://github.com/obra/superpowers",
-    "watchlist": [
-      "Skills"
-    ]
-  },
-  {
-    "date": "2026-12-16",
-    "category": "security",
-    "source": "The Hacker News",
-    "region": "Global",
-    "title": "Apple iOS 27.3 Brings Back iCloud Private Relay Bug Exposing Real IP Addresses",
-    "originalTitle": "Apple iOS 27.3 Brings Back iCloud Private Relay Bug Exposing Real IP Addresses",
-    "summary": "Apple has reintroduced the iCloud Private Relay IP address leak bug with the latest release of iOS. The iPhone maker, on Monday, shipped iOS 27.3 with numerous security fixes, along with an improved Siri AI, a revamped Health app, and new features to Safari, i",
-    "url": "https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html",
+    "title": "AI攻撃ツールが技術的負債へのマージコールを加速させる",
+    "originalTitle": "AI attack tools are making margin calls on tech debt",
+    "summary": "AIを活用した攻撃ツールの台頭により、企業が長年放置してきた技術的負債や脆弱性が、これまでにないスピードでセキュリティ上の重大なリスクとして顕在化しています。",
+    "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
     "watchlist": []
-  },
-  {
-    "date": "2026-12-16",
-    "category": "security",
-    "source": "The Hacker News",
-    "region": "Global",
-    "title": "Flawed Signatures Let Researchers Recover 678 Bitcoin Taproot Private Keys That Held 103 BTC",
-    "originalTitle": "Flawed Signatures Let Researchers Recover 678 Bitcoin Taproot Private Keys That Held 103 BTC",
-    "summary": "Signatures generated by unidentified signing software carried a hidden pattern that allowed researchers to work out 678 Bitcoin Taproot private keys, according to a study dated late last week. Those keys held about 102.83 BTC in August, and each key alone is s",
-    "url": "https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-16",
-    "category": "security",
-    "source": "BleepingComputer",
-    "region": "Global",
-    "title": "Phishing kit hijacks 2,800 Microsoft 365 accounts in automated attacks",
-    "originalTitle": "Phishing kit hijacks 2,800 Microsoft 365 accounts in automated attacks",
-    "summary": "A phishing kit called Hostile Harbor has been used to automate more than 2,800 Microsoft 365 account takeovers across 265 organizations, establishing persistent access in just 18 seconds. [...]",
-    "url": "https://www.bleepingcomputer.com/news/security/phishing-kit-hijacks-2-800-microsoft-365-accounts-in-automated-attacks/",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-16",
-    "category": "security",
-    "source": "BleepingComputer",
-    "region": "Global",
-    "title": "Allstate blames service disruptions on AI-driven cyberattacks",
-    "originalTitle": "Allstate blames service disruptions on AI-driven cyberattacks",
-    "summary": "Allstate Corporation, one of the largest property and casualty insurers in the United States, blamed service disruptions that began in mid-November on \"artificial intelligence-driven cyberattacks.\" [...]",
-    "url": "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-16",
-    "category": "infra",
-    "source": "CNCF Blog",
-    "region": "Global",
-    "title": "What’s on the agenda in Barcelona? The KubeCon + CloudNativeCon Europe 2027 schedule is live",
-    "originalTitle": "What’s on the agenda in Barcelona? The KubeCon + CloudNativeCon Europe 2027 schedule is live",
-    "summary": "What happens when AI agents become another workload that platform teams need to manage? How do we balance the growing demand for compute with the realities of infrastructure costs? And how do we maintain trust and...",
-    "url": "https://www.cncf.io/blog/2026/12/15/whats-on-the-agenda-in-barcelona-the-kubecon-cloudnativecon-europe-2027-schedule-is-live/",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-16",
-    "category": "infra",
-    "source": "CNCF Blog",
-    "region": "Global",
-    "title": "What carries over from NGINX to Gateway API, and what comes next",
-    "originalTitle": "What carries over from NGINX to Gateway API, and what comes next",
-    "summary": "For many Kubernetes teams, NGINX has been the front door for years. Usually, it got there through an Ingress controller. Now Kubernetes teams are exploring transitioning from the Ingress API to Gateway API, per CNCF’s recommendation,...",
-    "url": "https://www.cncf.io/blog/2026/12/14/what-carries-over-from-nginx-to-gateway-api-and-what-comes-next/",
-    "watchlist": [
-      "Kubernetes"
-    ]
   },
   {
     "date": "2026-12-16",
     "category": "infra",
     "source": "InfoQ Japan",
     "region": "Japan",
-    "title": "Cloudflare、ケイパビリティベースモデルを採用したオープンソースの企業向けAIプラットフォーム「Cloudflare OS」を公開",
-    "originalTitle": "Cloudflare、ケイパビリティベースモデルを採用したオープンソースの企業向けAIプラットフォーム「Cloudflare OS」を公開",
-    "summary": "Cloudflareは最近、Cloudflare OSをオープンソース化し、GitHubで公開した。Cloudflare OSは、企業内の知識やノウハウ、設定済みコネクタに基づいた成果物の生成を可能にするほか、必要な箇所にのみAIを活用することでトークンコストを最適化しながら反復的なワークフローを自動化できる。また、安全なサンドボックス環境の下で、複雑かつ特定のユースケースに対応する個人向け・共有可能・カスタマイズ可能な業務アプリケーションを構築できる。基盤となるケイパビリティベースモデルにより、企業ポリシーの適用",
-    "url": "https://www.infoq.com/jp/news/2026/12/cloudflare-os-ai-platform-secure/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
-    "watchlist": [
-      "Cloudflare"
-    ]
+    "title": "AIを用いた根本原因分析がモデル推論からコンテキストエンジニアリングへシフト",
+    "originalTitle": "AI根本原因分析がモデル推論からコンテキストエンジニアリングにシフト",
+    "summary": "オブザーバビリティエンジニアの間で、AI支援による根本原因分析のボトルネックはモデルの推論能力ではなく、適切なデータを供給するパイプラインの構築に移行しているという見方が広がっています。",
+    "url": "https://www.infoq.com/jp/news/2026/12/ai-rca-context-engineering/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+    "watchlist": []
   },
   {
     "date": "2026-12-16",
     "category": "infra",
-    "source": "CNCF Blog",
+    "source": "LWN.net",
     "region": "Global",
-    "title": "The platform must account for what its agents do",
-    "originalTitle": "The platform must account for what its agents do",
-    "summary": "Implementing the Safe Operating Model with cloud native technologies In our previous article, The boundary problem in agentic AI is a platform problem, we established that bounded autonomy is a property of the platform an agent...",
-    "url": "https://www.cncf.io/blog/2026/12/15/the-platform-must-account-for-what-its-agents-do/",
-    "watchlist": [
-      "Agent"
-    ]
+    "title": "各種Linuxディストリビューションのセキュリティアップデート",
+    "originalTitle": "Security updates for Tuesday",
+    "summary": "AlmaLinux、Debian、Fedoraなどの各ディストリビューションから、dbusやgrafana、network-manager-sstpなどの脆弱性に対応するセキュリティアップデートが発行されました。",
+    "url": "https://lwn.net/Articles/1114183/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "infra",
+    "source": "Phoronix",
+    "region": "Global",
+    "title": "VirtIO環境でのRADVによるVulkanパフォーマンスの向上",
+    "originalTitle": "RADV Sees A Nice Performance Boost For VirtIO Usage With Few Lines Of Code",
+    "summary": "仮想マシン上のVirtIO環境でRadeon RADV Vulkanドライバを利用するユーザー向けに、Mesa 27.0に向けて大幅なパフォーマンス最適化パッチがマージされました。",
+    "url": "https://www.phoronix.com/news/RADV-VirtIO-More-2026-Perf",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "infra",
+    "source": "LWN.net",
+    "region": "Global",
+    "title": "BPFにおけるキャンセルサポートの実装",
+    "originalTitle": "[$] Cancellation support in BPF",
+    "summary": "長すぎるループや再帰関数などにより異常終了するBPFプログラムに対し、新たにキャンセルサポート機能が統合され、安全な処理の制御が可能になります。",
+    "url": "https://lwn.net/Articles/1112695/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "infra",
+    "source": "LWN.net",
+    "region": "Global",
+    "title": "AccountsServiceとshadow-utils経由のローカル特権昇格",
+    "originalTitle": "Local privilege escalation via AccountsService and shadow-utils",
+    "summary": "アレハンドロ・コロマール氏は、shadow-utilsをAccountsServiceのD-Busサービスと組み合わせて使用した際に発生するローカル特権昇格の脆弱性を発表し、修正版を公開しました。",
+    "url": "https://lwn.net/Articles/1114185/",
+    "watchlist": []
   },
   {
     "date": "2026-12-16",
     "category": "cloud",
-    "source": "Google Cloud Blog",
-    "region": "Global",
-    "title": "How Snap cut reinforcement learning time 2.7x on GKE — with the same GPUs",
-    "originalTitle": "How Snap cut reinforcement learning time 2.7x on GKE — with the same GPUs",
-    "summary": "Snap aims to help people discover relevant content and connect with friends on Snapchat. This case study focuses on improving the computational efficiency of a video recommendation model used in the recommendation workflow. Generative retrieval is one componen",
-    "url": "https://cloud.google.com/blog/products/media-entertainment/same-gpus-27x-faster-how-snap-accelerated-recommendation-rl-with-gke/",
+    "source": "Publickey",
+    "region": "Japan",
+    "title": "日本国内のソフトウェアとクラウドサービスの市場規模、2029年には約6兆4000億円に到達",
+    "originalTitle": "日本国内のソフトウェアとクラウドサービスの市場規模、2029年には約6兆4000億円に。基幹業務アプリケーション市場が高成長を見込む。ITRが予想",
+    "summary": "ITRの予測によると、日本国内のソフトウェアおよびクラウドサービス市場は基幹業務システムのモダナイゼーションに牽引され、2029年には約6兆4200億円規模に成長すると見込まれています。",
+    "url": "https://www.publickey1.jp/blog/26/202964000itr.html",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "cloud",
+    "source": "Publickey",
+    "region": "Japan",
+    "title": "RISC-Vの命令セットアーキテクチャ、ISO/IEC国際標準として正式承認される",
+    "originalTitle": "RISC-Vの命令セットアーキテクチャ、ISO/IEC国際標準として正式承認される",
+    "summary": "オープンなCPUアーキテクチャ「RISC-V」の仕様策定を推進するRISC-V Internationalは、その命令セットがISO/IEC国際標準として正式承認されたことを発表しました。",
+    "url": "https://www.publickey1.jp/blog/26/risc-visoiec.html",
     "watchlist": []
   },
   {
@@ -211,36 +147,56 @@
     "category": "cloud",
     "source": "Google Cloud Blog",
     "region": "Global",
-    "title": "Query Google Maps Platform Geospatial Analytics in BigQuery with AI agents and skills",
-    "originalTitle": "Query Google Maps Platform Geospatial Analytics in BigQuery with AI agents and skills",
-    "summary": "BigQuery allows LLMs to query massive spatial datasets with ease. And with Google Maps Platform Geospatial Analytics datasets, you can unlock the full value of geospatial insights that involve workflows that go beyond generating a single SQL query. Geospatial ",
-    "url": "https://cloud.google.com/blog/products/data-analytics/build-geospatial-ai-agents-with-adk-skills-on-google-cloud/",
+    "title": "セマンティックキャッシュによるトークン使用量の最適化",
+    "originalTitle": "Optimizing token usage with semantic caching",
+    "summary": "AIアプリケーションが開発から本番環境へ移行するにつれ、企業はパフォーマンス向上とコスト削減のために信頼性の高いインフラストラクチャとキャッシュ戦略を求めています。",
+    "url": "https://cloud.google.com/blog/products/databases/semantic-caching-with-memorystore-for-valkey-on-google-cloud/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "ai",
+    "source": "Hugging Face Blog",
+    "region": "Global",
+    "title": "NVIDIA Kumo-Labsの表形式言語予測モデルがLLMにインプレース学習をもたらす",
+    "originalTitle": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
+    "summary": "NVIDIAのKumo-Labsが発表した新しい表形式データ向けモデルにより、LLMにおけるコンテキスト内学習の可能性がさらに広がります。",
+    "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "ai",
+    "source": "Google DeepMind",
+    "region": "Global",
+    "title": "Lyria 4：音楽生成を共同制作へと進化させる",
+    "originalTitle": "Lyria 4: Evolving music generation into co-production",
+    "summary": "DeepMindのLyria 4は、深い音楽的理解、優れた編集機能、そしてスタジオ品質のサウンドを提供し、音楽生成を次のステージへ進化させます。",
+    "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "dev",
+    "source": "GitHub Trending",
+    "region": "Global",
+    "title": "自律型レッドチームエージェント「BitterSecurity/Decepticon」",
+    "originalTitle": "BitterSecurity/Decepticon (+1,685 stars today)",
+    "summary": "AIハッカーツールとして注目されるDecepticonは、コード全体をRustへ移植中で、Windows、Linux、macOS向けのデスクトップアプリも開発されています。",
+    "url": "https://github.com/BitterSecurity/Decepticon",
     "watchlist": [
-      "Skills"
+      "Agent"
     ]
   },
   {
     "date": "2026-12-16",
-    "category": "cloud",
-    "source": "AWS What's New",
+    "category": "dev",
+    "source": "GitHub Trending",
     "region": "Global",
-    "title": "Amazon Connect Customer now supports automated evaluations in two new AWS Regions",
-    "originalTitle": "Amazon Connect Customer now supports automated evaluations in two new AWS Regions",
-    "summary": "Amazon Connect Customer now supports automated performance evaluations of human and AI agents in the Africa (Cape Town) and Asia Pacific (Seoul) Regions. Managers can describe evaluation criteria in natural language, use AI to evaluate up to 100% of customer c",
-    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-automated-evaluations-new-aws-regions/",
-    "watchlist": [
-      "AWS"
-    ]
-  },
-  {
-    "date": "2026-12-16",
-    "category": "cloud",
-    "source": "AWS What's New",
-    "region": "Global",
-    "title": "Amazon Connect Customer now provides an event stream for agent time-off events",
-    "originalTitle": "Amazon Connect Customer now provides an event stream for agent time-off events",
-    "summary": "Amazon Connect Customer now provides an event stream for agent time-off events, enabling you to keep your human resource (HR) systems in sync with time-off request activity in Connect Customer. Time-off request events including creation, approval, rejection, a",
-    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-time-off-event-stream/",
+    "title": "NousResearchによる自己改善型AIエージェント「Hermes Agent」",
+    "originalTitle": "NousResearch/hermes-agent (+672 stars today)",
+    "summary": "Nous Researchが開発したHermes Agentは、経験からスキルを構築するビルトインの学習ループを備えた自己改善型のAIエージェントです。",
+    "url": "https://github.com/NousResearch/hermes-agent",
     "watchlist": [
       "Agent"
     ]
@@ -248,55 +204,40 @@
   {
     "date": "2026-12-16",
     "category": "ai",
-    "source": "GitHub Skills Radar",
+    "source": "Google DeepMind",
     "region": "Global",
-    "title": "langfuse/langfuse (★ 38,686)",
-    "originalTitle": "langfuse/langfuse (★ 38,686)",
-    "summary": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud. — ★ 38,686 | Language: TypeScript | Topic",
-    "url": "https://github.com/langfuse/langfuse",
+    "title": "Gemini Decision 2：フロンティア決定モデル",
+    "originalTitle": "Gemini Decision 2: A frontier decision model",
+    "summary": "Gemini Decision 2はArtificial Analysis Decision Indexにおいてフロンティアモデルとなり、スコアを13ポイント伸ばしました。",
+    "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
     "watchlist": [
-      "Agent"
+      "Gemini"
     ]
   },
   {
     "date": "2026-12-16",
     "category": "ai",
-    "source": "GitHub MCP Radar",
+    "source": "Google DeepMind",
     "region": "Global",
-    "title": "hproxy-com/free-proxy-list (★ 114)",
-    "originalTitle": "hproxy-com/free-proxy-list (★ 114)",
-    "summary": "Free proxy list, verified around the clock: HTTP, HTTPS, SOCKS4 and SOCKS5 proxies with country, anonymity, latency and uptime on every row, updated several times a day. Live list, proxy checker, keyless API and MCP server at hproxy.com. — ★ 114 | Topics: ai-a",
-    "url": "https://github.com/hproxy-com/free-proxy-list",
+    "title": "Gemini 4が科学者の研究加速をどのように支援しているか",
+    "originalTitle": "How Gemini 4 is helping scientists accelerate their research",
+    "summary": "Google DeepMindは、Gemini 4が形式検証された量子証明や高速なオープンソースシミュレーションを通じて、科学研究をどのように加速しているかを紹介しています。",
+    "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
     "watchlist": [
-      "MCP"
+      "Gemini"
     ]
   },
   {
     "date": "2026-12-16",
     "category": "ai",
-    "source": "GitHub Skills Radar",
+    "source": "OpenAI News",
     "region": "Global",
-    "title": "langgenius/dify (★ 163,146)",
-    "originalTitle": "langgenius/dify (★ 163,146)",
-    "summary": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. — ★ 163,146 | Language: Python | Topics: ",
-    "url": "https://github.com/langgenius/dify",
+    "title": "動的ウィアード・マシン・プログラミングによるNGINXの脆弱性評価",
+    "originalTitle": "Dynamic Weird Machine Programming",
+    "summary": "OpenAIはGPT-6 Cyberと動的ウィアード・マシン・プログラミングを利用してNGINXのHTTP/2脆弱性を評価しました。一部の欠陥は、従来考えられていたよりも確実に悪用可能である可能性があります。",
+    "url": "https://openai.com/index/dynamic-weird-machine-programming",
     "watchlist": [
-      "Agent",
-      "RAG"
-    ]
-  },
-  {
-    "date": "2026-12-16",
-    "category": "ai",
-    "source": "GitHub MCP Radar",
-    "region": "Global",
-    "title": "ClickHouse/loom (★ 333)",
-    "originalTitle": "ClickHouse/loom (★ 333)",
-    "summary": "The context plane for coding agents: memory, code and docs linked on one self-hosted server. Lessons follow your code and get flagged when it changes. — ★ 333 | Language: Python | Topics: agent-memory, agentic-memory, ai-memory, claude-code",
-    "url": "https://github.com/ClickHouse/loom",
-    "watchlist": [
-      "Claude",
-      "Agent"
+      "OpenAI"
     ]
   }
 ]
