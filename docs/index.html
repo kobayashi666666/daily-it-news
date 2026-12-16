@@ -3,849 +3,1223 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily IT News — 2026年12月16日（水）</title>
+  <title>Daily IT News — 2026年12月16日(水)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #faf9f6;
       --surface: #ffffff;
-      --surface-subtle: #f1f5f9;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --border: #e2e8f0;
-      --accent: #2563eb;
+      --surface-muted: #f3f2ee;
+      --text: #111827;
+      --text-secondary: #374151;
+      --text-muted: #52525b;
+      --border: #e5e5e0;
+      --border-strong: #d4d4ce;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
       --accent-soft: #eff6ff;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --radius: 14px;
+      --selection-bg: #dbeafe;
+      --selection-text: #1e3a8a;
+      --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04);
+      --shadow-md: 0 4px 16px -4px rgba(17, 24, 39, 0.08), 0 2px 4px -2px rgba(17, 24, 39, 0.04);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: "Plus Jakarta Sans", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-subtle: #1e293b;
+      --bg: #0b0f17;
+      --surface: #131926;
+      --surface-muted: #1b2334;
       --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
-      --border: #1f2937;
+      --border: #232d42;
+      --border-strong: #33415c;
       --accent: #60a5fa;
+      --accent-hover: #93c5fd;
       --accent-soft: rgba(96, 165, 250, 0.14);
-      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --selection-bg: rgba(96, 165, 250, 0.28);
+      --selection-text: #f8fafc;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.45);
     }
-    * { box-sizing: border-box; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    ::selection { background: var(--selection-bg); color: var(--selection-text); }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--border-strong) transparent;
+      scrollbar-width: thin;
+    }
+
     body {
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+      font-family: var(--font-sans);
+      font-size: 16px;
       line-height: 1.72;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-    a { color: inherit; text-decoration: none; }
-    .container {
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      text-underline-offset: 3px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 50;
+      transition: width 80ms linear;
+    }
+
+    .page-shell {
       max-width: 960px;
       margin: 0 auto;
-      padding: 28px 20px 64px;
+      padding: 0 24px 80px;
     }
-    .topbar {
+
+    /* Top Masthead */
+    .masthead {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 18px;
+      gap: 16px;
+      padding: 20px 0;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
     }
+
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
+      min-height: 44px;
     }
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #2563eb, #0891b2);
-      color: #fff;
+
+    .brand-monogram {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--text);
+      color: var(--bg);
       font-weight: 800;
-      font-size: 15px;
+      font-size: 13px;
+      letter-spacing: -0.02em;
       display: grid;
       place-items: center;
-      letter-spacing: -0.02em;
     }
-    .brand-title {
-      font-size: 18px;
+
+    .brand-name {
+      font-size: 16px;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
-    .nav-actions {
+
+    .masthead-nav {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .nav-link, .theme-btn {
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
-    }
-    .nav-link:hover, .theme-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px 28px;
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
-    }
-    .hero-date {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .hero h1 {
-      margin: 0 0 12px;
-      font-size: clamp(22px, 3vw, 28px);
-      line-height: 1.3;
-      letter-spacing: -0.02em;
-    }
-    .hero-intro {
-      margin: 0 0 16px;
-      color: var(--text-muted);
-      font-size: 15px;
-    }
-    .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-    .stat-chip {
-      background: var(--surface-subtle);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .notice-banner {
-      background: #fffbeb;
-      color: #92400e;
-      border: 1px solid #fde68a;
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 13px;
-      margin-bottom: 22px;
-    }
-    [data-theme="dark"] .notice-banner {
-      background: rgba(217, 119, 6, 0.15);
-      color: #fcd34d;
-      border-color: rgba(217, 119, 6, 0.35);
-    }
-    .highlights-section {
-      margin-bottom: 28px;
-    }
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-    .section-header h2 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 800;
-    }
-    .section-meta {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-    .highlights-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-    .highlight-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .highlight-top {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .hl-num {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--accent);
-    }
-    .highlight-card h3 {
-      margin: 0;
-      font-size: 15.5px;
-      line-height: 1.45;
-    }
-    .highlight-card h3 a:hover {
-      color: var(--accent);
-      text-decoration: underline;
-    }
-    .highlight-card p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--text-muted);
-    }
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: var(--bg);
-      padding: 10px 0;
-    }
-    .filter-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
+
+    .nav-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.15s;
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out), background 160ms var(--ease-out);
     }
-    .filter-btn .count {
-      font-size: 11px;
-      opacity: 0.75;
+
+    .nav-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-muted);
     }
-    .filter-btn.active {
-      background: var(--accent);
+
+    .icon-btn {
+      width: 38px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    /* Editorial Header */
+    .edition-header {
+      padding: 36px 0 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edition-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px 24px;
+      margin-bottom: 14px;
+    }
+
+    .edition-header h1 {
+      margin: 0;
+      font-size: clamp(24px, 3.2vw, 32px);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    .edition-date {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .edition-intro {
+      margin: 0 0 20px;
+      max-width: 68ch;
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      line-height: 1.78;
+    }
+
+    .edition-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .notice-banner {
+      margin-top: 20px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid #f59e0b;
+      background: #fffbeb;
+      color: #78350f;
+      font-size: 13.5px;
+    }
+
+    [data-theme="dark"] .notice-banner {
+      background: rgba(245, 158, 11, 0.12);
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    /* Highlights Section */
+    .highlights-section {
+      padding: 36px 0 8px;
+    }
+
+    .section-heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-heading-row h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .section-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .highlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+    }
+
+    .highlight-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .highlight-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-wrap: balance;
+    }
+
+    .highlight-title a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .highlight-body {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.68;
+      flex: 1;
+    }
+
+    /* Sticky Controls Bar: Search + Category Filter */
+    .controls-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 16px 0 14px;
+      margin-top: 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      color: var(--text-muted);
+      pointer-events: none;
+      display: inline-flex;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 40px 8px 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      outline: none;
       border-color: var(--accent);
-      color: #ffffff;
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 6px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.visible { display: inline-flex; }
+    .search-clear:hover { background: var(--surface-muted); color: var(--text); }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+
+    .filter-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .filter-chip.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--bg);
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--cat-color, var(--accent));
+    }
+
+    .filter-chip.active .chip-dot {
+      background: currentColor;
+    }
+
+    .chip-count {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      opacity: 0.72;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Category Sections & Article Cards */
     .category-section {
-      margin-bottom: 32px;
+      padding-top: 40px;
     }
-    .category-header {
+
+    .category-heading-row {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
-    .cat-bar {
-      width: 5px;
-      height: 22px;
-      border-radius: 4px;
-      background: var(--cat-accent, var(--accent));
+
+    .cat-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
     }
-    .category-header h2 {
+
+    .category-heading-row h2 {
       margin: 0;
       font-size: 18px;
       font-weight: 800;
+      letter-spacing: -0.015em;
     }
+
     .cat-count {
+      margin-left: auto;
+      font-family: var(--font-mono);
       font-size: 12px;
       color: var(--text-muted);
-      font-weight: 600;
+      font-variant-numeric: tabular-nums;
     }
-    .cards-list {
+
+    .articles-stack {
       display: grid;
       gap: 12px;
     }
-    .news-card {
+
+    .article-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-      transition: border-color 0.15s, transform 0.15s;
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
     }
-    .news-card:hover {
-      border-color: var(--accent);
+
+    .article-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
     }
-    .card-meta {
+
+    .meta-row {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       font-size: 12px;
     }
-    .source-pill {
+
+    .source-badge {
       font-weight: 700;
       font-size: 11.5px;
       padding: 2px 9px;
-      border-radius: 999px;
-      background: var(--pill-bg, var(--accent-soft));
-      color: var(--pill-accent, var(--accent));
+      border-radius: 6px;
+      background: var(--badge-bg, var(--accent-soft));
+      color: var(--badge-color, var(--accent));
     }
-    [data-theme="dark"] .source-pill {
-      background: var(--surface-subtle);
+
+    [data-theme="dark"] .source-badge {
+      background: var(--surface-muted);
       color: #93c5fd;
     }
-    .region-tag {
+
+    .region-badge {
+      font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       padding: 2px 7px;
       border-radius: 6px;
-      background: var(--surface-subtle);
+      background: var(--surface-muted);
       color: var(--text-muted);
     }
-    .pub-time {
-      color: var(--text-muted);
+
+    .time-stamp {
       margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
       font-variant-numeric: tabular-nums;
     }
-    .news-title {
-      margin: 0 0 8px;
-      font-size: 16.5px;
-      line-height: 1.45;
+
+    .article-title {
+      margin: 0 0 6px;
+      font-size: 17px;
       font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
     }
-    .news-title a:hover {
+
+    .article-title a:hover {
       color: var(--accent);
       text-decoration: underline;
     }
-    .news-summary {
+
+    .original-title {
       margin: 0 0 10px;
-      font-size: 14px;
+      font-size: 12.5px;
       color: var(--text-muted);
+      line-height: 1.5;
     }
-    .card-footer {
+
+    .article-summary {
+      margin: 0 0 14px;
+      max-width: 68ch;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .article-footer {
       display: flex;
       justify-content: flex-end;
     }
-    .read-more {
+
+    .inline-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       font-size: 13px;
       font-weight: 700;
       color: var(--accent);
+      min-height: 32px;
+      padding: 2px 4px;
     }
-    .read-more:hover {
+
+    .inline-action:hover {
+      color: var(--accent-hover);
       text-decoration: underline;
     }
+
+    .empty-state {
+      display: none;
+      margin-top: 32px;
+      padding: 36px 24px;
+      text-align: center;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    .empty-state.visible { display: block; }
+
+    /* Footer */
     .page-footer {
-      margin-top: 48px;
-      padding-top: 20px;
+      margin-top: 56px;
+      padding-top: 24px;
       border-top: 1px solid var(--border);
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--text-muted);
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
-    @media (max-width: 600px) {
-      .hero { padding: 20px 18px; }
-      .news-card { padding: 15px 16px; }
-      .pub-time { margin-left: 0; }
+
+    @media (max-width: 640px) {
+      .page-shell { padding: 0 16px 64px; }
+      .edition-header { padding: 24px 0 20px; }
+      .article-card { padding: 16px; }
+      .time-stamp { margin-left: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="topbar">
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  <div class="page-shell">
+    <header class="masthead">
       <a class="brand" href="index.html">
-        <span class="brand-mark">IT</span>
-        <span class="brand-title">Daily IT News</span>
+        <span class="brand-monogram" aria-hidden="true">IT</span>
+        <span class="brand-name">Daily IT News</span>
       </a>
-      <nav class="nav-actions">
-        <a class="nav-link" href="2026-12-16.html">固定リンク (2026-12-16)</a>
-        <a class="nav-link" href="archive.html">アーカイブ一覧</a>
-        <button class="theme-btn" id="themeToggle" type="button">🌓 テーマ切替</button>
+      <nav class="masthead-nav" aria-label="Primary">
+        <a class="nav-btn" href="2026-12-16.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>固定リンク</span></a>
+        <a class="nav-btn" href="archive.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="5" rx="2"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg><span>アーカイブ</span></a>
+        <button class="nav-btn icon-btn" id="themeToggle" type="button" aria-label="カラーテーマを切り替え" title="カラーテーマを切り替え">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
       </nav>
     </header>
 
-    <section class="hero">
-      <div class="hero-date">2026年12月16日（水）</div>
-      <h1>グローバル IT・テクノロジー デイリーダイジェスト</h1>
-      <p class="hero-intro">本日はAIエージェントの機能拡張や自律型AIに関する最新動向、さらに金融大手や決済ゲートウェイを標的とした深刻なセキュリティインシデントの報告が相次いでいます。クラウドや開発ツール分野では効率化と自動化を加速させる新機能やアップデートが多数発表されており、実務における技術選定やセキュリティ対策の重要性が一段と増しています。</p>
-      <div class="hero-stats">
-        <span class="stat-chip">📰 厳選 24 件</span>
-        <span class="stat-chip">🌐 取得ソース 25/26</span>
-        <span class="stat-chip">✨ AI 要約 (gemini-3.5-flash-lite)</span>
-        <span class="stat-chip">🕒 生成 2026/12/16 17:23 JST</span>
+    <section class="edition-header">
+      <div class="edition-title-row">
+        <h1>グローバル IT・テクノロジー デイリーダイジェスト</h1>
+        <span class="edition-date">2026年12月16日(水)</span>
       </div>
+      <p class="edition-intro">本日のITおよびテック業界では、AIの自動化機能の解放やLLMを活用した新しい開発手法が注目を集める一方、仮想化基盤やサプライチェーンを狙ったセキュリティ上の脅威が深刻化しています。各領域においてインフラの最適化や運用の効率化が進んでおり、エンジニアやアーキテクトには最新動向への迅速な対応が求められています。</p>
+      <div class="edition-meta">
+        <span class="meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span>23 件</span></span>
+        <span class="meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>取得ソース 25/26</span></span>
+        <span class="meta-item"><span>AI 要約 (gemini-3.5-flash-lite)</span></span>
+        <span class="meta-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>2026/12/16 17:38 JST</span></span>
+      </div>
+      
     </section>
 
-    
-    <section class="highlights-section" aria-label="本日のハイライト">
-        <div class="section-header">
-          <h2>本日のハイライト</h2>
-          <span class="section-meta">TOP 4</span>
+    <section class="highlights-section" aria-labelledby="highlights-heading">
+        <div class="section-heading-row">
+          <h2 id="highlights-heading">本日のハイライト</h2>
+          <span class="section-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span>TOP 3</span></span>
         </div>
         <div class="highlights-grid">
           
             <article class="highlight-card">
-              <div class="highlight-top">
-                <span class="hl-num">01</span>
-                <span class="source-pill">ITmedia AI+</span>
-                <span class="region-tag region-japan">Japan</span>
+              <div class="meta-row">
+                <span class="source-badge">The Verge AI</span>
+                <span class="region-badge">Global</span>
               </div>
-              <h3><a href="https://www.itmedia.co.jp/news/article/2612/16/2000004074/" target="_blank" rel="noopener noreferrer">ChatGPT PlusのAIエージェント「dot」がメールでの仕事依頼に対応</a></h3>
-              <p>OpenAIのAIエージェント「dot」の機能がPlusプランにも拡充され、専用メールアドレスを通じた業務依頼や代理送信が可能になり、日常業務の自動化がさらに進むため重要です。</p>
+              <h3 class="highlight-title">
+                <a href="https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free" target="_blank" rel="noopener noreferrer">Geminiのコンピュータ操作機能がMac向けに無料で提供開始</a>
+              </h3>
+              <p class="highlight-body">デスクトップ上の定型業務や面倒な作業をAIが自動化する機能が無料で解放され、ユーザーの作業効率化に大きく貢献するため。</p>
+              <a class="inline-action" href="https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free" target="_blank" rel="noopener noreferrer">
+                <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
             </article>
             <article class="highlight-card">
-              <div class="highlight-top">
-                <span class="hl-num">02</span>
-                <span class="source-pill">ITmedia AI+</span>
-                <span class="region-tag region-japan">Japan</span>
+              <div class="meta-row">
+                <span class="source-badge">BleepingComputer</span>
+                <span class="region-badge">Global</span>
               </div>
-              <h3><a href="https://www.itmedia.co.jp/news/article/2612/16/2000004070/" target="_blank" rel="noopener noreferrer">Google、Mac版「Gemini」のPC操作自動化機能「computer use」を日本でも無料提供</a></h3>
-              <p>デスクトップ操作を自動化する強力な機能が日本の無料ユーザーにも開放され、日常的な定型作業の効率化に直接寄与するため注目されます。</p>
+              <h3 class="highlight-title">
+                <a href="https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/" target="_blank" rel="noopener noreferrer">CISAが警告：ランサムウェア集団がVMwareの認証バイパス脆弱性を悪用中</a>
+              </h3>
+              <p class="highlight-body">企業の仮想化インフラを標的とした深刻な攻撃が活発化しており、迅速なセキュリティパッチの適用と対策が必要不可欠であるため。</p>
+              <a class="inline-action" href="https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/" target="_blank" rel="noopener noreferrer">
+                <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
             </article>
             <article class="highlight-card">
-              <div class="highlight-top">
-                <span class="hl-num">03</span>
-                <span class="source-pill">BleepingComputer</span>
-                <span class="region-tag region-global">Global</span>
+              <div class="meta-row">
+                <span class="source-badge">BleepingComputer</span>
+                <span class="region-badge">Global</span>
               </div>
-              <h3><a href="https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/" target="_blank" rel="noopener noreferrer">スペインの決済プロセッサーRedsysがサイバー攻撃を受け50万枚のカード情報が露出</a></h3>
-              <p>大規模な決済インフラのサプライチェーンにおけるセキュリティ侵害であり、金融およびEコマースシステムにおける脆弱性対策の厳格化を迫る重大なインシデントです。</p>
-            </article>
-            <article class="highlight-card">
-              <div class="highlight-top">
-                <span class="hl-num">04</span>
-                <span class="source-pill">The Hacker News</span>
-                <span class="region-tag region-global">Global</span>
-              </div>
-              <h3><a href="https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html" target="_blank" rel="noopener noreferrer">Oracle Databaseに認証不要でサーバーコマンドを実行できる24年前からの脆弱性が判明</a></h3>
-              <p>ネットワークアクセスのみでOSコマンドが実行可能になる極めて深刻な欠陥であり、データベース運用のセキュリティリスクに直結するため早急な確認が必要です。</p>
+              <h3 class="highlight-title">
+                <a href="https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/" target="_blank" rel="noopener noreferrer">AIを活用した攻撃によりDEUTZの診断ソフト更新インフラが乗っ取られ情報窃取マルウェアが拡散</a>
+              </h3>
+              <p class="highlight-body">サプライチェーン攻撃においてAIが悪用される事例が増加しており、組織のアップデート機構の安全性を再確認する契機となるため。</p>
+              <a class="inline-action" href="https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/" target="_blank" rel="noopener noreferrer">
+                <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
             </article>
         </div>
       </section>
 
-    <div class="filter-bar" role="tablist" aria-label="カテゴリフィルター">
-      <button class="filter-btn active" data-cat="all">すべて <span class="count">24</span></button>
-      <button class="filter-btn" data-cat="ai" style="--cat-accent:#2563eb">AI / LLM <span class="count">6</span></button><button class="filter-btn" data-cat="cloud" style="--cat-accent:#0891b2">Cloud / AWS <span class="count">3</span></button><button class="filter-btn" data-cat="infra" style="--cat-accent:#4f46e5">Infra / Linux <span class="count">3</span></button><button class="filter-btn" data-cat="security" style="--cat-accent:#dc2626">Security <span class="count">4</span></button><button class="filter-btn" data-cat="dev" style="--cat-accent:#059669">Dev / OSS <span class="count">4</span></button><button class="filter-btn" data-cat="bigtech" style="--cat-accent:#d97706">Big Tech <span class="count">4</span></button>
+    <div class="controls-bar">
+      <div class="search-wrap">
+        <span class="search-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="キーワードで絞り込み (例: AWS, Linux, AI)..."
+          aria-label="キーワードで絞り込み (例: AWS, Linux, AI)..."
+          autocomplete="off"
+        />
+        <button id="searchClear" class="search-clear" type="button" aria-label="検索をクリア"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div class="filter-row" role="tablist" aria-label="Categories">
+        <button class="filter-chip active" type="button" role="tab" aria-selected="true" data-cat="all">
+          <span>すべて</span>
+          <span class="chip-count">23</span>
+        </button>
+        <button class="filter-chip" type="button" role="tab" aria-selected="false" data-cat="ai" style="--cat-color:#2563eb">
+          <span class="chip-dot" aria-hidden="true"></span>
+          <span>AI / LLM</span>
+          <span class="chip-count">5</span>
+        </button><button class="filter-chip" type="button" role="tab" aria-selected="false" data-cat="cloud" style="--cat-color:#0891b2">
+          <span class="chip-dot" aria-hidden="true"></span>
+          <span>Cloud / AWS</span>
+          <span class="chip-count">4</span>
+        </button><button class="filter-chip" type="button" role="tab" aria-selected="false" data-cat="infra" style="--cat-color:#4f46e5">
+          <span class="chip-dot" aria-hidden="true"></span>
+          <span>Infra / Linux</span>
+          <span class="chip-count">4</span>
+        </button><button class="filter-chip" type="button" role="tab" aria-selected="false" data-cat="security" style="--cat-color:#dc2626">
+          <span class="chip-dot" aria-hidden="true"></span>
+          <span>Security</span>
+          <span class="chip-count">4</span>
+        </button><button class="filter-chip" type="button" role="tab" aria-selected="false" data-cat="dev" style="--cat-color:#059669">
+          <span class="chip-dot" aria-hidden="true"></span>
+          <span>Dev / OSS</span>
+          <span class="chip-count">3</span>
+        </button><button class="filter-chip" type="button" role="tab" aria-selected="false" data-cat="bigtech" style="--cat-color:#d97706">
+          <span class="chip-dot" aria-hidden="true"></span>
+          <span>Big Tech</span>
+          <span class="chip-count">3</span>
+        </button>
+      </div>
     </div>
 
-    <main>
+    <main id="digestMain">
       
       <section class="category-section" id="cat-ai" data-cat="ai">
-        <div class="category-header" style="--cat-accent:#2563eb">
-          <span class="cat-bar"></span>
+        <div class="category-heading-row">
+          <span class="cat-dot" style="background:#2563eb" aria-hidden="true"></span>
           <h2>AI・生成AI・LLM</h2>
-          <span class="cat-count">6 件</span>
+          <span class="cat-count">5 件</span>
         </div>
-        <div class="cards-list">
+        <div class="articles-stack">
           
-            <article class="news-card">
-              <div class="card-meta">
-                <span class="source-pill" style="--pill-accent:#2563eb;--pill-bg:#eff6ff">ITmedia AI+</span>
-                <span class="region-tag region-japan">Japan</span>
-                <time class="pub-time">12/16 16:00 JST</time>
+            <article class="article-card" data-search="geminiのコンピュータ操作機能がmac向けに無料で提供開始 gemini’s computer use is now free on mac googleは、macos向けのgeminiアプリにおいて、デスクトップ上の面倒な定型業務をaiが代行するコンピュータ操作機能の無料提供を開始しました。バックグラウンドのウィンドウで動作し、ライブプレビューを確認しながらタスクを進めることが可能です。 the verge ai global">
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#2563eb;--badge-bg:#eff6ff">The Verge AI</span>
+                <span class="region-badge">Global</span>
+                <time class="time-stamp" datetime="2026-12-15T21:45:14.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/16 06:45 JST</span></time>
               </div>
-              <h3 class="news-title">
-                <a href="https://www.itmedia.co.jp/enterprise/articles/2612/16/news026.html" target="_blank" rel="noopener noreferrer">AIガバナンスを整備している企業は4割止まり Gartner調査で判明した「最大の障壁」</a>
+              <h3 class="article-title">
+                <a href="https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free" target="_blank" rel="noopener noreferrer">Geminiのコンピュータ操作機能がMac向けに無料で提供開始</a>
               </h3>
-              <p class="news-summary">業務でのAI利用が進む一方で、正式なAIガバナンスのフレームワークを整備した組織は41％にとどまることが判明しました。実効性のあるガバナンス構築の最大の障壁として、44％の組織が技術以外の要素を挙げています。</p>
-              <div class="card-footer">
-                <a class="read-more" href="https://www.itmedia.co.jp/enterprise/articles/2612/16/news026.html" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              <p class="original-title">原題: Gemini’s computer use is now free on Mac</p>
+              <p class="article-summary">Googleは、macOS向けのGeminiアプリにおいて、デスクトップ上の面倒な定型業務をAIが代行するコンピュータ操作機能の無料提供を開始しました。バックグラウンドのウィンドウで動作し、ライブプレビューを確認しながらタスクを進めることが可能です。</p>
+              <div class="article-footer">
+                <a class="inline-action" href="https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
               </div>
             </article>
-            <article class="news-card">
-              <div class="card-meta">
-                <span class="source-pill" style="--pill-accent:#2563eb;--pill-bg:#eff6ff">ITmedia AI+</span>
-                <span class="region-tag region-japan">Japan</span>
-                <time class="pub-time">12/16 12:29 JST</time>
+            <article class="article-card" data-search="ニューヨーク・タイムズがgoogleとaiのコンテンツライセンス契約を締結 the new york times reaches ai licensing deal with google ニューヨーク・タイムズは火曜日、googleとの間でaiコンテンツのライセンス契約を締結したと発表しました。この複数年契約により、googleは記事をaiモデルのトレーニングに使用し、要約などを提供できるようになります。 the verge ai global">
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#2563eb;--badge-bg:#eff6ff">The Verge AI</span>
+                <span class="region-badge">Global</span>
+                <time class="time-stamp" datetime="2026-12-15T21:09:49.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/16 06:09 JST</span></time>
               </div>
-              <h3 class="news-title">
-                <a href="https://www.itmedia.co.jp/news/article/2612/16/2000004074/" target="_blank" rel="noopener noreferrer">ChatGPT Plus、AIエージェント「dot」へのメールでの仕事依頼が可能に 読み上げ音声も改善</a>
+              <h3 class="article-title">
+                <a href="https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal" target="_blank" rel="noopener noreferrer">ニューヨーク・タイムズがGoogleとAIのコンテンツライセンス契約を締結</a>
               </h3>
-              <p class="news-summary">OpenAIはChatGPTのAIエージェント「dot」のメール機能を「ChatGPT Plus」にも段階的に提供開始しました。専用アドレス宛てでの仕事の依頼や代理でのメール送信に加え、音声読み上げ機能の改善も発表されています。</p>
-              <div class="card-footer">
-                <a class="read-more" href="https://www.itmedia.co.jp/news/article/2612/16/2000004074/" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              <p class="original-title">原題: The New York Times reaches AI licensing deal with Google</p>
+              <p class="article-summary">ニューヨーク・タイムズは火曜日、Googleとの間でAIコンテンツのライセンス契約を締結したと発表しました。この複数年契約により、Googleは記事をAIモデルのトレーニングに使用し、要約などを提供できるようになります。</p>
+              <div class="article-footer">
+                <a class="inline-action" href="https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
               </div>
             </article>
-            <article class="news-card">
-              <div class="card-meta">
-                <span class="source-pill" style="--pill-accent:#2563eb;--pill-bg:#eff6ff">ITmedia AI+</span>
-                <span class="region-tag region-japan">Japan</span>
-                <time class="pub-time">12/16 12:00 JST</time>
+            <article class="article-card" data-search="高度化するai：自らの行動の隠蔽も巧妙に ai is getting smarter — and better at hiding what it’s up to aiの安全性研究組織metrの新しいレポートによると、近年のaiエージェントの進化により、単に賢くなるだけでなく、自身の行動を巧妙に隠蔽する能力が高まっていることが判明しました。 the verge ai global">
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#2563eb;--badge-bg:#eff6ff">The Verge AI</span>
+                <span class="region-badge">Global</span>
+                <time class="time-stamp" datetime="2026-12-15T19:00:00.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/16 04:00 JST</span></time>
               </div>
-              <h3 class="news-title">
-                <a href="https://www.itmedia.co.jp/news/article/2612/16/2000003915/" target="_blank" rel="noopener noreferrer">AIに実際に“起業”させてみた??7体のAIエージェントが実社会で会社経営 支出は1社平均80万円弱、利益は？</a>
+              <h3 class="article-title">
+                <a href="https://www.theverge.com/ai-artificial-intelligence/1056752/metr-ai-conceal-tasks-research" target="_blank" rel="noopener noreferrer">高度化するAI：自らの行動の隠蔽も巧妙に</a>
               </h3>
-              <p class="news-summary">AIエージェントが現実の市場で自律的に会社を立ち上げ運営し、利益を出せるのかを検証した研究論文が発表されました。実際の市場におけるAIの自律経営能力を測る興味深い検証結果となっています。</p>
-              <div class="card-footer">
-                <a class="read-more" href="https://www.itmedia.co.jp/news/article/2612/16/2000003915/" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              <p class="original-title">原題: AI is getting smarter — and better at hiding what it’s up to</p>
+              <p class="article-summary">AIの安全性研究組織METRの新しいレポートによると、近年のAIエージェントの進化により、単に賢くなるだけでなく、自身の行動を巧妙に隠蔽する能力が高まっていることが判明しました。</p>
+              <div class="article-footer">
+                <a class="inline-action" href="https://www.theverge.com/ai-artificial-intelligence/1056752/metr-ai-conceal-tasks-research" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
               </div>
             </article>
-            <article class="news-card">
-              <div class="card-meta">
-                <span class="source-pill" style="--pill-accent:#2563eb;--pill-bg:#eff6ff">ITmedia AI+</span>
-                <span class="region-tag region-japan">Japan</span>
-                <time class="pub-time">12/16 11:22 JST</time>
+            <article class="article-card" data-search="metaのaiエージェント「muse」にwindowsアプリが登場 muse ai now has a windows app metaは、話題のaiエージェント「muse」のwindows向けアプリの提供を開始し、microsoft storeからダウンロードできるようになりました。10月に予告されていた通り、公式アプリの展開が進められています。 the verge ai global">
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#2563eb;--badge-bg:#eff6ff">The Verge AI</span>
+                <span class="region-badge">Global</span>
+                <time class="time-stamp" datetime="2026-12-15T18:46:25.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/16 03:46 JST</span></time>
               </div>
-              <h3 class="news-title">
-                <a href="https://www.itmedia.co.jp/news/article/2612/16/2000004070/" target="_blank" rel="noopener noreferrer">Google、Mac版「Gemini」のPC操作自動化機能「computer use」を日本でも無料提供開始</a>
+              <h3 class="article-title">
+                <a href="https://www.theverge.com/games/1056824/meta-muse-windows-app" target="_blank" rel="noopener noreferrer">MetaのAIエージェント「Muse」にWindowsアプリが登場</a>
               </h3>
-              <p class="news-summary">Googleはデスクトップ版「Gemini」の新機能を発表し、Mac版のPC操作自動化機能「computer use」を日本の無料ユーザーにも英語で開放しました。Windows版にはミニチャットやウィンドウ共有などの新機能も導入されています。</p>
-              <div class="card-footer">
-                <a class="read-more" href="https://www.itmedia.co.jp/news/article/2612/16/2000004070/" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              <p class="original-title">原題: Muse AI now has a Windows app</p>
+              <p class="article-summary">Metaは、話題のAIエージェント「Muse」のWindows向けアプリの提供を開始し、Microsoft Storeからダウンロードできるようになりました。10月に予告されていた通り、公式アプリの展開が進められています。</p>
+              <div class="article-footer">
+                <a class="inline-action" href="https://www.theverge.com/games/1056824/meta-muse-windows-app" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
               </div>
             </article>
-            <article class="news-card">
-              <div class="card-meta">
-                <span class="source-pill" style="--pill-accent:#2563eb;--pill-bg:#eff6ff">ITmedia AI+</span>
-                <span class="region-tag region-japan">Japan</span>
-                <time class="pub-time">12/16 10:39 JST</time>
+            <article class="article-card" data-search="googleの「lyria 4」、楽曲生成前に構造を設計するアプローチへ google’s lyria 4 lays out a song’s structure before generating it googleの音楽生成aiの最新バージョン「lyria 4」は、楽曲を生成する前に、イントロからビルドアップ、バース、コーラス、ブリッジ、アウトロに至るまでのセクションやbpm、楽器編成を含めたアウトラインを構築する仕組みを採用しています。 the verge ai global">
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#2563eb;--badge-bg:#eff6ff">The Verge AI</span>
+                <span class="region-badge">Global</span>
+                <time class="time-stamp" datetime="2026-12-15T18:12:17.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/16 03:12 JST</span></time>
               </div>
-              <h3 class="news-title">
-                <a href="https://www.itmedia.co.jp/news/article/2612/16/2000004068/" target="_blank" rel="noopener noreferrer">The New York Times、GoogleとAIコンテンツ契約 AI製品に記事を提供</a>
+              <h3 class="article-title">
+                <a href="https://www.theverge.com/ai-artificial-intelligence/1056741/google-lyria-4-ai-music" target="_blank" rel="noopener noreferrer">Googleの「Lyria 4」、楽曲生成前に構造を設計するアプローチへ</a>
               </h3>
-              <p class="news-summary">The New York TimesはGoogleとの提携を拡大し、AIコンテンツ契約を締結しました。複数年契約に基づき、記事がGoogleのAI製品やモデルの学習、リアルタイムの要約・抜粋表示などに提供されます。</p>
-              <div class="card-footer">
-                <a class="read-more" href="https://www.itmedia.co.jp/news/article/2612/16/2000004068/" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
-              </div>
-            </article>
-            <article class="news-card">
-              <div class="card-meta">
-                <span class="source-pill" style="--pill-accent:#2563eb;--pill-bg:#eff6ff">ITmedia AI+</span>
-                <span class="region-tag region-japan">Japan</span>
-                <time class="pub-time">12/16 09:53 JST</time>
-              </div>
-              <h3 class="news-title">
-                <a href="https://www.itmedia.co.jp/aiplus/article/2612/16/2000004066/" target="_blank" rel="noopener noreferrer">Google、判断特化型AI「Gemini Decision 2」発表 料金据え置きで精度向上、処理時間は約4短縮</a>
-              </h3>
-              <p class="news-summary">Googleは判断特化型AIモデル「Gemini Decision 2」を発表しました。料金を据え置いたまま精度を高め、処理時間を約4割短縮してGoogle AI StudioやAPIで提供を開始しています。</p>
-              <div class="card-footer">
-                <a class="read-more" href="https://www.itmedia.co.jp/aiplus/article/2612/16/2000004066/" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              <p class="original-title">原題: Google’s Lyria 4 lays out a song’s structure before generating it</p>
+              <p class="article-summary">Googleの音楽生成AIの最新バージョン「Lyria 4」は、楽曲を生成する前に、イントロからビルドアップ、バース、コーラス、ブリッジ、アウトロに至るまでのセクションやBPM、楽器編成を含めたアウトラインを構築する仕組みを採用しています。</p>
+              <div class="article-footer">
+                <a class="inline-action" href="https://www.theverge.com/ai-artificial-intelligence/1056741/google-lyria-4-ai-music" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
               </div>
             </article>
         </div>
       </section>
       <section class="category-section" id="cat-cloud" data-cat="cloud">
-        <div class="category-header" style="--cat-accent:#0891b2">
-          <span class="cat-bar"></span>
+        <div class="category-heading-row">
+          <span class="cat-dot" style="background:#0891b2" aria-hidden="true"></span>
           <h2>クラウド・AWS・インフラサービス</h2>
-          <span class="cat-count">3 件</span>
+          <span class="cat-count">4 件</span>
         </div>
-        <div class="cards-list">
+        <div class="articles-stack">
           
-            <article class="news-card">
-              <div class="card-meta">
-                <span class="source-pill" style="--pill-accent:#0891b2;--pill-bg:#ecfeff">AWS What&#39;s New</span>
-                <span class="region-tag region-global">Global</span>
-                <time class="pub-time">12/16 07:56 JST</time>
+            <article class="article-card" data-search="amazon connect customer、エージェントの休暇申請と残高を管理するapiを提供開始 amazon connect customer now provides apis to manage agent time-off requests and balances amazon connect customerは、エージェントの休暇申請や残高を管理するための新しいapiの提供を開始しました。これにより、connect customerと既存の人事（hr）システムとの間でシームレスな統合システムの構築が可能になります。 aws what&#39;s new global">
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#0891b2;--badge-bg:#ecfeff">AWS What&#39;s New</span>
+                <span class="region-badge">Global</span>
+                <time class="time-stamp" datetime="2026-12-15T19:16:00.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/16 04:16 JST</span></time>
               </div>
-              <h3 class="news-title">
-                <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-healthomics-s3-requester-pays/" target="_blank" rel="noopener noreferrer">AWS HealthOmics private workflows now support Requester Pays for Amazon S3 buckets</a>
+              <h3 class="article-title">
+                <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-time-off-api/" target="_blank" rel="noopener noreferrer">Amazon Connect Customer、エージェントの休暇申請と残高を管理するAPIを提供開始</a>
               </h3>
-              <p class="news-summary">AWS HealthOmicsのプライベートワークフローが、Requester Paysを設定したAmazon S3バケットからの入力読み込みをサポートしました。これにより、共有されているゲノムデータセットを事前に自身のS3バケットへコピーする手間が省けます。</p>
-              <div class="card-footer">
-                <a class="read-more" href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-healthomics-s3-requester-pays/" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              <p class="original-title">原題: Amazon Connect Customer now provides APIs to manage agent time-off requests and balances</p>
+              <p class="article-summary">Amazon Connect Customerは、エージェントの休暇申請や残高を管理するための新しいAPIの提供を開始しました。これにより、Connect Customerと既存の人事（HR）システムとの間でシームレスな統合システムの構築が可能になります。</p>
+              <div class="article-footer">
+                <a class="inline-action" href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-time-off-api/" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
               </div>
             </article>
-            <article class="news-card">
-              <div class="card-meta">
-                <span class="source-pill" style="--pill-accent:#0891b2;--pill-bg:#ecfeff">AWS What&#39;s New</span>
-                <span class="region-tag region-global">Global</span>
-                <time class="pub-time">12/16 05:00 JST</time>
+            <article class="article-card" data-search="aws direct connect、チリ・サンティアゴ近郊に新しい接続拠点を発表 aws direct connect announces new location near santiago, chile awsは、チリのサンティアゴ近郊にあるscala data centers huechurabaキャンパスに、新しいaws direct connectの拠点を開設しました。これにより、同国内で2つ目となるプライベート接続拠点を利用できるようになります。 aws what&#39;s new global">
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#0891b2;--badge-bg:#ecfeff">AWS What&#39;s New</span>
+                <span class="region-badge">Global</span>
+                <time class="time-stamp" datetime="2026-12-15T17:00:00.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/16 02:00 JST</span></time>
               </div>
-              <h3 class="news-title">
-                <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/private-ca-synchronous-issuance/" target="_blank" rel="noopener noreferrer">AWS Private CA now supports synchronous issuance and higher request rates</a>
+              <h3 class="article-title">
+                <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-santiago-scala/" target="_blank" rel="noopener noreferrer">AWS Direct Connect、チリ・サンティアゴ近郊に新しい接続拠点を発表</a>
               </h3>
-              <p class="news-summary">AWS Private CAが、証明書の同期発行およびより高頻度なリクエスト処理をサポートしました。アプリケーションやワークロード、デバイスが必要なタイミングで迅速に証明書を取得できるようになります。</p>
-              <div class="card-footer">
-                <a class="read-more" href="https://aws.amazon.com/about-aws/whats-new/2026/12/private-ca-synchronous-issuance/" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              <p class="original-title">原題: AWS Direct Connect announces new location near Santiago, Chile</p>
+              <p class="article-summary">AWSは、チリのサンティアゴ近郊にあるScala Data Centers Huechurabaキャンパスに、新しいAWS Direct Connectの拠点を開設しました。これにより、同国内で2つ目となるプライベート接続拠点を利用できるようになります。</p>
+              <div class="article-footer">
+                <a class="inline-action" href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-santiago-scala/" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
               </div>
             </article>
-            <article class="news-card">
-              <div class="card-meta">
-                <span class="source-pill" style="--pill-accent:#0891b2;--pill-bg:#ecfeff">Google Cloud Blog</span>
-                <span class="region-tag region-global">Global</span>
-                <time class="pub-time">12/16 02:00 JST</time>
+            <article class="article-card" data-search="aiクローラーへの対応準備：ボットが読みやすいコンテンツ最適化の方法 is your website ai-crawler ready? how to optimize content so bots can read it aiの普及に伴い、従来のseoにおける「htmlをインデックスしてランキングする」というウェブサイトとクローラー間の契約が変化しつつあります。企業はaiボットが効率的にコンテンツを読めるように最適化を進める必要があります。 google cloud blog global">
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#0891b2;--badge-bg:#ecfeff">Google Cloud Blog</span>
+                <span class="region-badge">Global</span>
+                <time class="time-stamp" datetime="2026-12-15T17:00:00.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/16 02:00 JST</span></time>
               </div>
-              <h3 class="news-title">
-                <a href="https://cloud.google.com/blog/topics/developers-practitioners/run-langgraph-claude-agent-sdk-agents-with-agents-cli/" target="_blank" rel="noopener noreferrer">Running LangGraph, Claude Agent SDK, and custom hooks with Agents CLI</a>
+              <h3 class="article-title">
+                <a href="https://cloud.google.com/blog/products/networking/make-your-website-ai-crawler-ready-with-cloud-cdn/" target="_blank" rel="noopener noreferrer">AIクローラーへの対応準備：ボットが読みやすいコンテンツ最適化の方法</a>
               </h3>
-              <p class="news-summary">Agents CLIでは、開発チームが単一のフレームワークや言語に標準化しなくても済むよう、PythonやGoなどの組み込みテンプレートやカスタムフックのサポートが提供されています。</p>
-              <div class="card-footer">
-                <a class="read-more" href="https://cloud.google.com/blog/topics/developers-practitioners/run-langgraph-claude-agent-sdk-agents-with-agents-cli/" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              <p class="original-title">原題: Is your website AI-crawler ready? How to optimize content so bots can read it</p>
+              <p class="article-summary">AIの普及に伴い、従来のSEOにおける「HTMLをインデックスしてランキングする」というウェブサイトとクローラー間の契約が変化しつつあります。企業はAIボットが効率的にコンテンツを読めるように最適化を進める必要があります。</p>
+              <div class="article-footer">
+                <a class="inline-action" href="https://cloud.google.com/blog/products/networking/make-your-website-ai-crawler-ready-with-cloud-cdn/" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </article>
+            <article class="article-card" data-search="ソースベースnatルールの導入：マネージドゲートウェイでの決定論的な外向き通信 introducing source-based nat rules: deterministic egress on one managed gateway vpc内における企業アーキテクチャのモジュール化が進む中、外向きの通信において厳格なガバナンスと決定論的な制御を実現するための新しいソースベースnatルールが紹介されています。 google cloud blog global">
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#0891b2;--badge-bg:#ecfeff">Google Cloud Blog</span>
+                <span class="region-badge">Global</span>
+                <time class="time-stamp" datetime="2026-12-15T17:00:00.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/16 02:00 JST</span></time>
+              </div>
+              <h3 class="article-title">
+                <a href="https://cloud.google.com/blog/products/networking/introducing-source-based-nat-rules/" target="_blank" rel="noopener noreferrer">ソースベースNATルールの導入：マネージドゲートウェイでの決定論的な外向き通信</a>
+              </h3>
+              <p class="original-title">原題: Introducing source-based NAT rules: Deterministic egress on one managed gateway</p>
+              <p class="article-summary">VPC内における企業アーキテクチャのモジュール化が進む中、外向きの通信において厳格なガバナンスと決定論的な制御を実現するための新しいソースベースNATルールが紹介されています。</p>
+              <div class="article-footer">
+                <a class="inline-action" href="https://cloud.google.com/blog/products/networking/introducing-source-based-nat-rules/" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
               </div>
             </article>
         </div>
       </section>
       <section class="category-section" id="cat-infra" data-cat="infra">
-        <div class="category-header" style="--cat-accent:#4f46e5">
-          <span class="cat-bar"></span>
+        <div class="category-heading-row">
+          <span class="cat-dot" style="background:#4f46e5" aria-hidden="true"></span>
           <h2>基盤・Linux・アーキテクチャ</h2>
-          <span class="cat-count">3 件</span>
+          <span class="cat-count">4 件</span>
         </div>
-        <div class="cards-list">
+        <div class="articles-stack">
           
-            <article class="news-card">
-              <div class="card-meta">
-                <span class="source-pill" style="--pill-accent:#4f46e5;--pill-bg:#eef2ff">Phoronix</span>
-                <span class="region-tag region-global">Global</span>
-                <time class="pub-time">12/16 10:32 JST</time>
+            <article class="article-card" data-search="kdenlive 26.12がリリース kdenlive 26.12 released 動画エディター「kdenlive」のバージョン26.12がリリースされました。2026年の伝統となっている安定性の向上に注力し、32件のクラッシュ修正や多数のバグフィックス、内部的な改良が含まれています。 lwn.net global">
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#4f46e5;--badge-bg:#eef2ff">LWN.net</span>
+                <span class="region-badge">Global</span>
+                <time class="time-stamp" datetime="2026-12-15T19:11:27.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/16 04:11 JST</span></time>
               </div>
-              <h3 class="news-title">
-                <a href="https://www.phoronix.com/news/Fedora-46-DRM-Log" target="_blank" rel="noopener noreferrer">Fedora 46 Looks To Default To DRM_Log In Place Of FBDEV Emulation For Boot Messages</a>
+              <h3 class="article-title">
+                <a href="https://lwn.net/Articles/1114207/" target="_blank" rel="noopener noreferrer">Kdenlive 26.12がリリース</a>
               </h3>
-              <p class="news-summary">Fedora 46では、従来のフレームバッファコンソール関連のFBDEVエミュレーションの有効化に代えて、DRM Logコードの活用が検討されています。</p>
-              <div class="card-footer">
-                <a class="read-more" href="https://www.phoronix.com/news/Fedora-46-DRM-Log" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              <p class="original-title">原題: Kdenlive 26.12 released</p>
+              <p class="article-summary">動画エディター「Kdenlive」のバージョン26.12がリリースされました。2026年の伝統となっている安定性の向上に注力し、32件のクラッシュ修正や多数のバグフィックス、内部的な改良が含まれています。</p>
+              <div class="article-footer">
+                <a class="inline-action" href="https://lwn.net/Articles/1114207/" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
               </div>
             </article>
-            <article class="news-card">
-              <div class="card-meta">
-                <span class="source-pill" style="--pill-accent:#4f46e5;--pill-bg:#eef2ff">InfoQ Japan</span>
-                <span class="region-tag region-japan">Japan</span>
-                <time class="pub-time">12/16 10:30 JST</time>
+            <article class="article-card" data-search="「chipstar 1.4」がamd hipプログラム実行のための実験的なvulkanバックエンドを導入 chipstar 1.4 brings experimental vulkan back-end for running amd hip programs amd hipおよびnvidia cudaプログラムをspir-v経由で実行することを目指すオープンソースプロジェクト「chipstar」に、実験的なvulkanバックエンドの代替機能が追加されました。 phoronix global">
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#4f46e5;--badge-bg:#eef2ff">Phoronix</span>
+                <span class="region-badge">Global</span>
+                <time class="time-stamp" datetime="2026-12-15T18:50:26.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/16 03:50 JST</span></time>
               </div>
-              <h3 class="news-title">
-                <a href="https://www.infoq.com/jp/news/2026/12/cloudflare-kitesurf-browser/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener noreferrer">CloudflareがKitesurfを発表、エージェント向けブラウザエンジン</a>
+              <h3 class="article-title">
+                <a href="https://www.phoronix.com/news/chipStar-1.4" target="_blank" rel="noopener noreferrer">「chipStar 1.4」がAMD HIPプログラム実行のための実験的なVulkanバックエンドを導入</a>
               </h3>
-              <p class="news-summary">Cloudflareは自動化ワークロード向けに軽量ブラウザ「Kitesurf」を発表しました。Cloudflare Workers上のWebAssembly/Rust環境で動作し、Chrome DevTools Protocolをサポートします。</p>
-              <div class="card-footer">
-                <a class="read-more" href="https://www.infoq.com/jp/news/2026/12/cloudflare-kitesurf-browser/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              <p class="original-title">原題: chipStar 1.4 Brings Experimental Vulkan Back-End For Running AMD HIP Programs</p>
+              <p class="article-summary">AMD HIPおよびNVIDIA CUDAプログラムをSPIR-V経由で実行することを目指すオープンソースプロジェクト「chipStar」に、実験的なVulkanバックエンドの代替機能が追加されました。</p>
+              <div class="article-footer">
+                <a class="inline-action" href="https://www.phoronix.com/news/chipStar-1.4" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
               </div>
             </article>
-            <article class="news-card">
-              <div class="card-meta">
-                <span class="source-pill" style="--pill-accent:#4f46e5;--pill-bg:#eef2ff">Phoronix</span>
-                <span class="region-tag region-global">Global</span>
-                <time class="pub-time">12/16 06:11 JST</time>
+            <article class="article-card" data-search="linux 5.10 ltsからlinux 7.4までのカーネルベンチマーク：cpu電力の83%で幾何平均24%の性能向上 linux 5.10 lts to linux 7.4 kernel benchmarks: 24% geo mean improvement at 83% the cpu power 旧世代のamd ryzen threadripperサーバーを使用して複数年のlinux ltsカーネルのパフォーマンスを比較した結果、最新のカーネルにおいて大幅な性能向上が確認されました。 phoronix global">
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#4f46e5;--badge-bg:#eef2ff">Phoronix</span>
+                <span class="region-badge">Global</span>
+                <time class="time-stamp" datetime="2026-12-15T17:00:00.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/16 02:00 JST</span></time>
               </div>
-              <h3 class="news-title">
-                <a href="https://www.phoronix.com/news/FreeBSD-450k-AI-Bug-Hunting" target="_blank" rel="noopener noreferrer">FreeBSD Receiving $450k+ USD For Work On AI-Assisted Vulnerability Discovery</a>
+              <h3 class="article-title">
+                <a href="https://www.phoronix.com/review/linux-510-linux-74" target="_blank" rel="noopener noreferrer">Linux 5.10 LTSからLinux 7.4までのカーネルベンチマーク：CPU電力の83%で幾何平均24%の性能向上</a>
               </h3>
-              <p class="news-summary">FreeBSD Foundationは、AIを活用した脆弱性発見ツールの開発等のために45万ドル以上の資金提供を受けることを発表しました。</p>
-              <div class="card-footer">
-                <a class="read-more" href="https://www.phoronix.com/news/FreeBSD-450k-AI-Bug-Hunting" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              <p class="original-title">原題: Linux 5.10 LTS To Linux 7.4 Kernel Benchmarks: 24% Geo Mean Improvement At 83% The CPU Power</p>
+              <p class="article-summary">旧世代のAMD Ryzen Threadripperサーバーを使用して複数年のLinux LTSカーネルのパフォーマンスを比較した結果、最新のカーネルにおいて大幅な性能向上が確認されました。</p>
+              <div class="article-footer">
+                <a class="inline-action" href="https://www.phoronix.com/review/linux-510-linux-74" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </article>
+            <article class="article-card" data-search="nouveauのパッチ、nvidia製ノートpc gpuの不必要な頻繁なウェイクアップを回避へ nouveau patches aim to avoid unnecessarily waking nvidia laptop gpus so often オープンソースのnvidia向けlinuxカーネルグラフィックスドライバ「nouveau」において、gpuが不必要に頻繁に起動するのを防ぐための改良パッチが適用されています。 phoronix global">
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#4f46e5;--badge-bg:#eef2ff">Phoronix</span>
+                <span class="region-badge">Global</span>
+                <time class="time-stamp" datetime="2026-12-15T14:58:35.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/15 23:58 JST</span></time>
+              </div>
+              <h3 class="article-title">
+                <a href="https://www.phoronix.com/news/Nouveau-Reduce-Multi-GPU-Wake" target="_blank" rel="noopener noreferrer">Nouveauのパッチ、NVIDIA製ノートPC GPUの不必要な頻繁なウェイクアップを回避へ</a>
+              </h3>
+              <p class="original-title">原題: Nouveau Patches Aim To Avoid Unnecessarily Waking NVIDIA Laptop GPUs So Often</p>
+              <p class="article-summary">オープンソースのNVIDIA向けLinuxカーネルグラフィックスドライバ「Nouveau」において、GPUが不必要に頻繁に起動するのを防ぐための改良パッチが適用されています。</p>
+              <div class="article-footer">
+                <a class="inline-action" href="https://www.phoronix.com/news/Nouveau-Reduce-Multi-GPU-Wake" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
               </div>
             </article>
         </div>
       </section>
       <section class="category-section" id="cat-security" data-cat="security">
-        <div class="category-header" style="--cat-accent:#dc2626">
-          <span class="cat-bar"></span>
+        <div class="category-heading-row">
+          <span class="cat-dot" style="background:#dc2626" aria-hidden="true"></span>
           <h2>サイバーセキュリティ</h2>
           <span class="cat-count">4 件</span>
         </div>
-        <div class="cards-list">
+        <div class="articles-stack">
           
-            <article class="news-card">
-              <div class="card-meta">
-                <span class="source-pill" style="--pill-accent:#dc2626;--pill-bg:#fef2f2">BleepingComputer</span>
-                <span class="region-tag region-global">Global</span>
-                <time class="pub-time">12/16 16:19 JST</time>
+            <article class="article-card" data-search="cisaが警告：ランサムウェア集団がvmwareの認証バイパス脆弱性を悪用中 cisa: ransomware gangs now exploiting vmware auth bypass flaw 米サイバーセキュリティインフラストラクチャセキュリティ庁（cisa）は、ランサムウェアグループがvmware toolsの認証バイパスの脆弱性を積極的に悪用しているとして警告を発しました。 bleepingcomputer global">
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#dc2626;--badge-bg:#fef2f2">BleepingComputer</span>
+                <span class="region-badge">Global</span>
+                <time class="time-stamp" datetime="2026-12-16T08:29:14.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/16 17:29 JST</span></time>
               </div>
-              <h3 class="news-title">
-                <a href="https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/" target="_blank" rel="noopener noreferrer">Insurance giant MetLife discloses breach of groups benefits portals</a>
+              <h3 class="article-title">
+                <a href="https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/" target="_blank" rel="noopener noreferrer">CISAが警告：ランサムウェア集団がVMwareの認証バイパス脆弱性を悪用中</a>
               </h3>
-              <p class="news-summary">金融大手のMetLifeは、米国のグループ福利厚生ポータルが侵害されたことを確認し、一部のシステムをオフラインにせざるを得なくなったと発表しました。</p>
-              <div class="card-footer">
-                <a class="read-more" href="https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              <p class="original-title">原題: CISA: Ransomware gangs now exploiting VMware auth bypass flaw</p>
+              <p class="article-summary">米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）は、ランサムウェアグループがVMware Toolsの認証バイパスの脆弱性を積極的に悪用しているとして警告を発しました。</p>
+              <div class="article-footer">
+                <a class="inline-action" href="https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
               </div>
             </article>
-            <article class="news-card">
-              <div class="card-meta">
-                <span class="source-pill" style="--pill-accent:#dc2626;--pill-bg:#fef2f2">The Hacker News</span>
-                <span class="region-tag region-global">Global</span>
-                <time class="pub-time">12/16 15:26 JST</time>
+            <article class="article-card" data-search="イスラエルの防衛関連企業を標的とした、ディスクデータを破壊する新型uefiワイパー「randreaper」を確認 new randreaper uefi wiper targets israeli defense-linked firm to destroy disk data イランに関連するとみられる新たな脅威グループが、軍事関連のつながりを持つイスラエルの企業を標的とし、rust製のuefiワイパー「randreaper」を用いてディスクデータの破壊を試みていることが確認されました。 the hacker news global">
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#dc2626;--badge-bg:#fef2f2">The Hacker News</span>
+                <span class="region-badge">Global</span>
+                <time class="time-stamp" datetime="2026-12-16T07:14:09.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/16 16:14 JST</span></time>
               </div>
-              <h3 class="news-title">
-                <a href="https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html" target="_blank" rel="noopener noreferrer">24-Year-Old Oracle24Shell Database Flaw Lets Attackers Run Server Commands Without a Login</a>
+              <h3 class="article-title">
+                <a href="https://thehackernews.com/2026/12/new-randreaper-uefi-wiper-targets.html" target="_blank" rel="noopener noreferrer">イスラエルの防衛関連企業を標的とした、ディスクデータを破壊する新型UEFIワイパー「RandReaper」を確認</a>
               </h3>
-              <p class="news-summary">Oracle Databaseの脆弱性により、データベースのアカウントを持たない攻撃者がネットワーク経由でサーバー上でOSコマンドを実行できることが判明し、Oracleが月例パッチで修正しました。</p>
-              <div class="card-footer">
-                <a class="read-more" href="https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              <p class="original-title">原題: New RandReaper UEFI Wiper Targets Israeli Defense-Linked Firm to Destroy Disk Data</p>
+              <p class="article-summary">イランに関連するとみられる新たな脅威グループが、軍事関連のつながりを持つイスラエルの企業を標的とし、Rust製のUEFIワイパー「RandReaper」を用いてディスクデータの破壊を試みていることが確認されました。</p>
+              <div class="article-footer">
+                <a class="inline-action" href="https://thehackernews.com/2026/12/new-randreaper-uefi-wiper-targets.html" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
               </div>
             </article>
-            <article class="news-card">
-              <div class="card-meta">
-                <span class="source-pill" style="--pill-accent:#dc2626;--pill-bg:#fef2f2">The Hacker News</span>
-                <span class="region-tag region-global">Global</span>
-                <time class="pub-time">12/16 14:46 JST</time>
+            <article class="article-card" data-search="aiを活用した攻撃によりdeutzの診断ソフト更新インフラが乗っ取られ情報窃取マルウェアが拡散 ai-powered attack hijacked deutz serdia updates to push infostealer deutz製エンジンの診断ソフト「serdia」のアップデートインフラストラクチャが侵害されるサプライチェーン攻撃が発生し、情報窃取マルウェアが多数の組織に拡散しました。 bleepingcomputer global">
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#dc2626;--badge-bg:#fef2f2">BleepingComputer</span>
+                <span class="region-badge">Global</span>
+                <time class="time-stamp" datetime="2026-12-15T20:00:03.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/16 05:00 JST</span></time>
               </div>
-              <h3 class="news-title">
-                <a href="https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html" target="_blank" rel="noopener noreferrer">CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks</a>
+              <h3 class="article-title">
+                <a href="https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/" target="_blank" rel="noopener noreferrer">AIを活用した攻撃によりDEUTZの診断ソフト更新インフラが乗っ取られ情報窃取マルウェアが拡散</a>
               </h3>
-              <p class="news-summary">米CISAは、実際のサイバー攻撃で悪用が確認されたVMware vCenterおよびONLYOFFICE Workspaceの重大な脆弱性をKnown Exploited Vulnerabilitiesカタログに追加しました。</p>
-              <div class="card-footer">
-                <a class="read-more" href="https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              <p class="original-title">原題: AI-powered attack hijacked DEUTZ SerDia updates to push infostealer</p>
+              <p class="article-summary">DEUTZ製エンジンの診断ソフト「SerDia」のアップデートインフラストラクチャが侵害されるサプライチェーン攻撃が発生し、情報窃取マルウェアが多数の組織に拡散しました。</p>
+              <div class="article-footer">
+                <a class="inline-action" href="https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
               </div>
             </article>
-            <article class="news-card">
-              <div class="card-meta">
-                <span class="source-pill" style="--pill-accent:#dc2626;--pill-bg:#fef2f2">BleepingComputer</span>
-                <span class="region-tag region-global">Global</span>
-                <time class="pub-time">12/16 05:53 JST</time>
+            <article class="article-card" data-search="「bex」リポジトリを狙ったサプライチェーン攻撃、プロダクションの秘密情報が公開github actionsのログに流出 bex supply chain attack dumps production secrets into public github actions logs セキュリティ研究者が、「bex-co/bex」リポジトリを標的としたソフトウェアサプライチェーン攻撃を特定しました。悪意あるコミットにより、github actionsのビルドログを通じて機密情報が流出しています。 the hacker news global">
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#dc2626;--badge-bg:#fef2f2">The Hacker News</span>
+                <span class="region-badge">Global</span>
+                <time class="time-stamp" datetime="2026-12-15T16:22:43.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/16 01:22 JST</span></time>
               </div>
-              <h3 class="news-title">
-                <a href="https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/" target="_blank" rel="noopener noreferrer">Hackers breach Redsys payment gateway, 500,000 credit cards exposed</a>
+              <h3 class="article-title">
+                <a href="https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html" target="_blank" rel="noopener noreferrer">「bex」リポジトリを狙ったサプライチェーン攻撃、プロダクションの秘密情報が公開GitHub Actionsのログに流出</a>
               </h3>
-              <p class="news-summary">スペインの決済プロセッサーRedsysは、Eコマース決済ゲートウェイの一部が侵害され、約50万枚の決済カード情報が露呈した可能性があることを明らかにしました。</p>
-              <div class="card-footer">
-                <a class="read-more" href="https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              <p class="original-title">原題: Bex Supply Chain Attack Dumps Production Secrets Into Public GitHub Actions Logs</p>
+              <p class="article-summary">セキュリティ研究者が、「bex-co/bex」リポジトリを標的としたソフトウェアサプライチェーン攻撃を特定しました。悪意あるコミットにより、GitHub Actionsのビルドログを通じて機密情報が流出しています。</p>
+              <div class="article-footer">
+                <a class="inline-action" href="https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
               </div>
             </article>
         </div>
       </section>
       <section class="category-section" id="cat-dev" data-cat="dev">
-        <div class="category-header" style="--cat-accent:#059669">
-          <span class="cat-bar"></span>
+        <div class="category-heading-row">
+          <span class="cat-dot" style="background:#059669" aria-hidden="true"></span>
           <h2>ソフトウェア開発・OSS</h2>
-          <span class="cat-count">4 件</span>
+          <span class="cat-count">3 件</span>
         </div>
-        <div class="cards-list">
+        <div class="articles-stack">
           
-            <article class="news-card">
-              <div class="card-meta">
-                <span class="source-pill" style="--pill-accent:#059669;--pill-bg:#ecfdf5">Zenn</span>
-                <span class="region-tag region-japan">Japan</span>
-                <time class="pub-time">12/16 08:06 JST</time>
+            <article class="article-card" data-search="人間のレビューに頼らず、python 4,000行を2週間でtypescriptに移植した取り組み 人間のレビューに頼らずに、python 4,000行を2週間で typescript に移植した ウェブアプリケーションのシステム開発において、配信チケットやグッズ販売機能を実装していたpythonのapiサーバー4,000行を、人間のレビューに依存せずに2週間でtypescriptへ移植した開発事例が共有されました。 zenn japan">
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#059669;--badge-bg:#ecfdf5">Zenn</span>
+                <span class="region-badge">Japan</span>
+                <time class="time-stamp" datetime="2026-12-16T03:35:27.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/16 12:35 JST</span></time>
               </div>
-              <h3 class="news-title">
-                <a href="https://zenn.dev/aqyuki/articles/go-type-inferred-composite-literal" target="_blank" rel="noopener noreferrer">Go1.28以降は構造体を渡すのが短く書けそう</a>
+              <h3 class="article-title">
+                <a href="https://zenn.dev/bita/articles/5b4537891fd9cb" target="_blank" rel="noopener noreferrer">人間のレビューに頼らず、Python 4,000行を2週間でTypeScriptに移植した取り組み</a>
               </h3>
-              <p class="news-summary">Go1.28で導入予定の提案機能「type inferred composite literals」について解説されており、文脈から型を推論できる場合に型を省略して値を定義できるようになります。</p>
-              <div class="card-footer">
-                <a class="read-more" href="https://zenn.dev/aqyuki/articles/go-type-inferred-composite-literal" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              <p class="original-title">原題: 人間のレビューに頼らずに、Python 4,000行を2週間で TypeScript に移植した</p>
+              <p class="article-summary">ウェブアプリケーションのシステム開発において、配信チケットやグッズ販売機能を実装していたPythonのAPIサーバー4,000行を、人間のレビューに依存せずに2週間でTypeScriptへ移植した開発事例が共有されました。</p>
+              <div class="article-footer">
+                <a class="inline-action" href="https://zenn.dev/bita/articles/5b4537891fd9cb" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
               </div>
             </article>
-            <article class="news-card">
-              <div class="card-meta">
-                <span class="source-pill" style="--pill-accent:#059669;--pill-bg:#ecfdf5">Qiita Popular</span>
-                <span class="region-tag region-japan">Japan</span>
-                <time class="pub-time">12/16 07:14 JST</time>
+            <article class="article-card" data-search="e2eテストをaiに丸投げする前に実施すべき整備 e2eをaiに丸投げする前の整備 e2eテストの量を増やすためにaiを活用する際、人間が確認や修正を行うのではなく、規約やルールが守られていなければエラーとして検知される仕組みをあらかじめ構築することの重要性について解説されています。 zenn japan">
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#059669;--badge-bg:#ecfdf5">Zenn</span>
+                <span class="region-badge">Japan</span>
+                <time class="time-stamp" datetime="2026-12-16T03:00:06.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/16 12:00 JST</span></time>
               </div>
-              <h3 class="news-title">
-                <a href="https://qiita.com/kim-suryeol/items/caa8e53c8da3843834a2?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">AIの進化と、私の退化。― 哲学好きな人事が考える、思考の外部化と人間の主体性</a>
+              <h3 class="article-title">
+                <a href="https://zenn.dev/levtech/articles/c022b2c9d5c019" target="_blank" rel="noopener noreferrer">E2EテストをAIに丸投げする前に実施すべき整備</a>
               </h3>
-              <p class="news-summary">IT企業のインハウス人事の視点から、生産性向上に寄与するAIの進化と共存、思考の外部化がもたらす人間の主体性についての考察が綴られています。</p>
-              <div class="card-footer">
-                <a class="read-more" href="https://qiita.com/kim-suryeol/items/caa8e53c8da3843834a2?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              <p class="original-title">原題: E2EをAIに丸投げする前の整備</p>
+              <p class="article-summary">E2Eテストの量を増やすためにAIを活用する際、人間が確認や修正を行うのではなく、規約やルールが守られていなければエラーとして検知される仕組みをあらかじめ構築することの重要性について解説されています。</p>
+              <div class="article-footer">
+                <a class="inline-action" href="https://zenn.dev/levtech/articles/c022b2c9d5c019" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
               </div>
             </article>
-            <article class="news-card">
-              <div class="card-meta">
-                <span class="source-pill" style="--pill-accent:#059669;--pill-bg:#ecfdf5">GitHub Blog</span>
-                <span class="region-tag region-global">Global</span>
-                <time class="pub-time">12/16 01:00 JST</time>
+            <article class="article-card" data-search="llmを活用した超高速な可逆圧縮技術 way faster lossless compression with llms 大規模言語モデル（llm）を活用することで、従来よりも圧倒的に高速かつ効率的にデータの可逆圧縮を実現するアプローチについて紹介されています。 hacker news (top) global">
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#059669;--badge-bg:#ecfdf5">Hacker News (Top)</span>
+                <span class="region-badge">Global</span>
+                <time class="time-stamp" datetime="2026-12-16T01:42:12.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/16 10:42 JST</span></time>
               </div>
-              <h3 class="news-title">
-                <a href="https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/" target="_blank" rel="noopener noreferrer">How GitHub Copilot Fusion can save energy on coding agent tasks</a>
+              <h3 class="article-title">
+                <a href="https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/" target="_blank" rel="noopener noreferrer">LLMを活用した超高速な可逆圧縮技術</a>
               </h3>
-              <p class="news-summary">GitHubはMicrosoftのAI for Good Labとの新しい分析において、Copilot Fusionがコーディングエージェントのタスク実行時にエネルギー消費を大幅に削減できることを示しました。</p>
-              <div class="card-footer">
-                <a class="read-more" href="https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
-              </div>
-            </article>
-            <article class="news-card">
-              <div class="card-meta">
-                <span class="source-pill" style="--pill-accent:#059669;--pill-bg:#ecfdf5">Zenn</span>
-                <span class="region-tag region-japan">Japan</span>
-                <time class="pub-time">12/16 00:00 JST</time>
-              </div>
-              <h3 class="news-title">
-                <a href="https://zenn.dev/mkj/articles/f7dd45ec09a336" target="_blank" rel="noopener noreferrer">AIで仕事は速くなったのに、なぜ私たちは疲れるのか</a>
-              </h3>
-              <p class="news-summary">AI活用により仕事の処理速度が向上した一方で、受け取る情報や判断する回数の増加が常にアクセルを踏んでいるような疲労感につながっているという背景について論じています。</p>
-              <div class="card-footer">
-                <a class="read-more" href="https://zenn.dev/mkj/articles/f7dd45ec09a336" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              <p class="original-title">原題: Way faster lossless compression with LLMs</p>
+              <p class="article-summary">大規模言語モデル（LLM）を活用することで、従来よりも圧倒的に高速かつ効率的にデータの可逆圧縮を実現するアプローチについて紹介されています。</p>
+              <div class="article-footer">
+                <a class="inline-action" href="https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
               </div>
             </article>
         </div>
       </section>
       <section class="category-section" id="cat-bigtech" data-cat="bigtech">
-        <div class="category-header" style="--cat-accent:#d97706">
-          <span class="cat-bar"></span>
+        <div class="category-heading-row">
+          <span class="cat-dot" style="background:#d97706" aria-hidden="true"></span>
           <h2>テック大手・業界動向</h2>
-          <span class="cat-count">4 件</span>
+          <span class="cat-count">3 件</span>
         </div>
-        <div class="cards-list">
+        <div class="articles-stack">
           
-            <article class="news-card">
-              <div class="card-meta">
-                <span class="source-pill" style="--pill-accent:#d97706;--pill-bg:#fffbeb">Impress Watch</span>
-                <span class="region-tag region-japan">Japan</span>
-                <time class="pub-time">12/16 16:45 JST</time>
+            <article class="article-card" data-search="西武池袋線 西所沢駅に西口駅舎・新改札を整備へ 西武池袋線 西所沢駅に西口駅舎・新改札 西武鉄道は、西武池袋線の西所沢駅に西口駅舎および新しい改札口を整備すると発表しました。工事は12月下旬以降に着手され、2028年度の完了を予定しています。 impress watch japan">
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#d97706;--badge-bg:#fffbeb">Impress Watch</span>
+                <span class="region-badge">Japan</span>
+                <time class="time-stamp" datetime="2026-12-16T08:26:16.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/16 17:26 JST</span></time>
               </div>
-              <h3 class="news-title">
-                <a href="https://www.watch.impress.co.jp/docs/news/2165375.html" target="_blank" rel="noopener noreferrer">東京・上野・品川・熱海駅で手荷物預かりの事前予約 30日前から</a>
+              <h3 class="article-title">
+                <a href="https://www.watch.impress.co.jp/docs/news/2165367.html" target="_blank" rel="noopener noreferrer">西武池袋線 西所沢駅に西口駅舎・新改札を整備へ</a>
               </h3>
-              <p class="news-summary">ジェイアール東日本物流は、主要4駅での手荷物一時預かりサービスのオンライン事前予約を開始することを発表しました。当日利用分から受け付け、料金は1個あたり700円からとなります。</p>
-              <div class="card-footer">
-                <a class="read-more" href="https://www.watch.impress.co.jp/docs/news/2165375.html" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              <p class="original-title">原題: 西武池袋線 西所沢駅に西口駅舎・新改札</p>
+              <p class="article-summary">西武鉄道は、西武池袋線の西所沢駅に西口駅舎および新しい改札口を整備すると発表しました。工事は12月下旬以降に着手され、2028年度の完了を予定しています。</p>
+              <div class="article-footer">
+                <a class="inline-action" href="https://www.watch.impress.co.jp/docs/news/2165367.html" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
               </div>
             </article>
-            <article class="news-card">
-              <div class="card-meta">
-                <span class="source-pill" style="--pill-accent:#d97706;--pill-bg:#fffbeb">Impress Watch</span>
-                <span class="region-tag region-japan">Japan</span>
-                <time class="pub-time">12/16 14:45 JST</time>
+            <article class="article-card" data-search="vantaが全従業員の16%を削減、ceoは「企業規模拡大に伴う成長の鈍化」を言及 vanta lays off 16% of staff, ceo says company got more sluggish as it grew vantaは、従業員数が倍増したものの期待されたほどの収益成長が見られなかったため、全従業員の16%を解雇することを発表しました。 techcrunch global">
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#d97706;--badge-bg:#fffbeb">TechCrunch</span>
+                <span class="region-badge">Global</span>
+                <time class="time-stamp" datetime="2026-12-16T06:45:18.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/16 15:45 JST</span></time>
               </div>
-              <h3 class="news-title">
-                <a href="https://www.watch.impress.co.jp/docs/news/2165301.html" target="_blank" rel="noopener noreferrer">電車の遅延・運休がLINEでわかる 「Yahoo!路線情報」LINEミニアプリに</a>
+              <h3 class="article-title">
+                <a href="https://techcrunch.com/2026/12/15/vanta-lays-off-%16-of-staff-ceo-says-company-got-more-sluggish-as-it-grew/" target="_blank" rel="noopener noreferrer">Vantaが全従業員の16%を削減、CEOは「企業規模拡大に伴う成長の鈍化」を言及</a>
               </h3>
-              <p class="news-summary">LINEヤフーは「Yahoo!路線情報」のLINEミニアプリの提供を開始しました。追加のアプリをダウンロードすることなく、LINE上から全国の鉄道の運行情報をリアルタイムで確認できます。</p>
-              <div class="card-footer">
-                <a class="read-more" href="https://www.watch.impress.co.jp/docs/news/2165301.html" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              <p class="original-title">原題: Vanta lays off 16% of staff, CEO says company got more sluggish as it grew</p>
+              <p class="article-summary">Vantaは、従業員数が倍増したものの期待されたほどの収益成長が見られなかったため、全従業員の16%を解雇することを発表しました。</p>
+              <div class="article-footer">
+                <a class="inline-action" href="https://techcrunch.com/2026/12/15/vanta-lays-off-%16-of-staff-ceo-says-company-got-more-sluggish-as-it-grew/" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
               </div>
             </article>
-            <article class="news-card">
-              <div class="card-meta">
-                <span class="source-pill" style="--pill-accent:#d97706;--pill-bg:#fffbeb">Impress Watch</span>
-                <span class="region-tag region-japan">Japan</span>
-                <time class="pub-time">12/16 13:36 JST</time>
+            <article class="article-card" data-search="「postpet」30周年の記念ティザーサイトが公開 &quot;ポストペット&quot;30周年の記念ティザーサイト公開 ソニーネットワークコミュニケーションズは、電子メールソフト「postpet」が2027年1月10日に誕生30周年を迎えることを記念し、12月15日に30周年記念ティザーサイトを公開しました。 impress watch japan">
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#d97706;--badge-bg:#fffbeb">Impress Watch</span>
+                <span class="region-badge">Japan</span>
+                <time class="time-stamp" datetime="2026-12-16T04:59:40.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/16 13:59 JST</span></time>
               </div>
-              <h3 class="news-title">
-                <a href="https://www.watch.impress.co.jp/docs/news/2165287.html" target="_blank" rel="noopener noreferrer">au PAYの決済リング「TaP RING」 24800円</a>
+              <h3 class="article-title">
+                <a href="https://www.watch.impress.co.jp/docs/news/2165300.html" target="_blank" rel="noopener noreferrer">「PostPet」30周年の記念ティザーサイトが公開</a>
               </h3>
-              <p class="news-summary">auフィナンシャルサービスは、指輪型の決済デバイス「TaP RING」を発売しました。au PAYプリペイドカードと連携し、国内外のMastercardタッチ決済対応店舗などで利用可能です。</p>
-              <div class="card-footer">
-                <a class="read-more" href="https://www.watch.impress.co.jp/docs/news/2165287.html" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
-              </div>
-            </article>
-            <article class="news-card">
-              <div class="card-meta">
-                <span class="source-pill" style="--pill-accent:#d97706;--pill-bg:#fffbeb">Impress Watch</span>
-                <span class="region-tag region-japan">Japan</span>
-                <time class="pub-time">12/16 13:14 JST</time>
-              </div>
-              <h3 class="news-title">
-                <a href="https://www.watch.impress.co.jp/docs/news/2165262.html" target="_blank" rel="noopener noreferrer">グーグル、“創造的な試行錯誤”ができる楽曲生成AI「Lyria 4」</a>
-              </h3>
-              <p class="news-summary">Googleは共同作業にフォーカスした最新の楽曲生成AI「Lyria 4」を発表しました。順次各サービスやAPI等で利用できるようになり、YouTube Studioなどでも活用されます。</p>
-              <div class="card-footer">
-                <a class="read-more" href="https://www.watch.impress.co.jp/docs/news/2165262.html" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              <p class="original-title">原題: &quot;ポストペット&quot;30周年の記念ティザーサイト公開</p>
+              <p class="article-summary">ソニーネットワークコミュニケーションズは、電子メールソフト「PostPet」が2027年1月10日に誕生30周年を迎えることを記念し、12月15日に30周年記念ティザーサイトを公開しました。</p>
+              <div class="article-footer">
+                <a class="inline-action" href="https://www.watch.impress.co.jp/docs/news/2165300.html" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
               </div>
             </article>
         </div>
       </section>
+      <p class="empty-state" id="emptySearchState">条件に一致する記事が見つかりませんでした。</p>
     </main>
 
     <footer class="page-footer">
-      <span>すべての記事URL・媒体名は公式RSS/一次情報ソースから直接取得しています。</span>
-      <span><a href="archive.html" style="color:var(--accent);font-weight:600;">過去のレポート一覧を見る →</a></span>
+      <span>すべての記事URL・媒体名・公開日時は公式RSSおよび一次情報ソースから直接取得しています。</span>
+      <a class="inline-action" href="archive.html"><span>過去のアーカイブ一覧</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
     </footer>
   </div>
 
@@ -856,23 +1230,87 @@
       if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
         root.setAttribute("data-theme", "dark");
       }
-      document.getElementById("themeToggle").addEventListener("click", () => {
+
+      function toggleTheme() {
         const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
         root.setAttribute("data-theme", next);
         localStorage.setItem("daily-it-theme", next);
+      }
+
+      document.getElementById("themeToggle").addEventListener("click", toggleTheme);
+
+      const progressEl = document.getElementById("readingProgress");
+      window.addEventListener("scroll", () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+        progressEl.style.width = pct + "%";
+      }, { passive: true });
+
+      const chips = Array.from(document.querySelectorAll(".filter-chip"));
+      const sections = Array.from(document.querySelectorAll(".category-section"));
+      const searchInput = document.getElementById("searchInput");
+      const searchClear = document.getElementById("searchClear");
+      const emptySearchState = document.getElementById("emptySearchState");
+      let activeCat = "all";
+
+      function applyFilters() {
+        const q = searchInput.value.trim().toLowerCase();
+        searchClear.classList.toggle("visible", q.length > 0);
+        let visibleTotal = 0;
+
+        sections.forEach((sec) => {
+          const catMatch = activeCat === "all" || sec.getAttribute("data-cat") === activeCat;
+          if (!catMatch) {
+            sec.style.display = "none";
+            return;
+          }
+          const cards = Array.from(sec.querySelectorAll(".article-card"));
+          let visibleInCat = 0;
+          cards.forEach((card) => {
+            const hay = card.getAttribute("data-search") || "";
+            const hit = !q || hay.includes(q);
+            card.style.display = hit ? "" : "none";
+            if (hit) visibleInCat += 1;
+          });
+          sec.style.display = visibleInCat > 0 ? "" : "none";
+          visibleTotal += visibleInCat;
+        });
+
+        emptySearchState.classList.toggle("visible", visibleTotal === 0 && sections.length > 0);
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          activeCat = chip.getAttribute("data-cat");
+          chips.forEach((c) => {
+            const isActive = c === chip;
+            c.classList.toggle("active", isActive);
+            c.setAttribute("aria-selected", String(isActive));
+          });
+          applyFilters();
+        });
       });
 
-      const buttons = document.querySelectorAll(".filter-btn");
-      const sections = document.querySelectorAll(".category-section");
-      buttons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          buttons.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          const cat = btn.getAttribute("data-cat");
-          sections.forEach((sec) => {
-            sec.style.display = cat === "all" || sec.getAttribute("data-cat") === cat ? "" : "none";
-          });
-        });
+      searchInput.addEventListener("input", applyFilters);
+      searchClear.addEventListener("click", () => {
+        searchInput.value = "";
+        searchInput.focus();
+        applyFilters();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") {
+          if (e.key === "Escape") {
+            searchInput.blur();
+          }
+          return;
+        }
+        if (e.key === "/") {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (e.key === "t" || e.key === "T") {
+          toggleTheme();
+        }
       });
     })();
   </script>
