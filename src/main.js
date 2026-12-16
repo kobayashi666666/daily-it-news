@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
+import { resolveLocale, formatDateInfo } from "./i18n.js";
 import { fetchAllFeeds, loadSeenUrls, saveSeenUrls } from "./fetcher.js";
 import { summarizeWithGemini } from "./summarizer.js";
 import { renderAllOutputs } from "./renderer.js";
@@ -11,40 +12,34 @@ import { sendDigestEmail } from "./mailer.js";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
 
-function getJstDateInfo(date = new Date()) {
-  const jstFormatter = new Intl.DateTimeFormat("ja-JP", {
-    timeZone: "Asia/Tokyo",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    weekday: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  });
-  const parts = Object.fromEntries(
-    jstFormatter.formatToParts(date).map((p) => [p.type, p.value])
-  );
-  const dateSlug = `${parts.year}-${parts.month}-${parts.day}`;
-  const dateLabelJa = `${parts.year}年${Number(parts.month)}月${Number(parts.day)}日（${parts.weekday}）`;
-  const generatedTimeJa = `${parts.year}/${parts.month}/${parts.day} ${parts.hour}:${parts.minute} JST`;
-  return { dateSlug, dateLabelJa, generatedTimeJa };
+function parseCliArgs(argv) {
+  const isDryRun = argv.includes("--dry-run");
+  const skipEmail = argv.includes("--no-email") || isDryRun;
+  const langArg = argv.find((a) => a.startsWith("--lang="))?.split("=")[1];
+  return { isDryRun, skipEmail, langArg };
 }
 
 async function run() {
-  const isDryRun = process.argv.includes("--dry-run");
-  const skipEmail = process.argv.includes("--no-email") || isDryRun;
-
-  console.log(`[daily-it-news] Starting run (dryRun=${isDryRun})...`);
+  const tStart = Date.now();
+  const { isDryRun, skipEmail, langArg } = parseCliArgs(process.argv);
 
   const configPath = path.join(ROOT_DIR, "config", "feeds.yaml");
   const config = yaml.load(fs.readFileSync(configPath, "utf8"));
+
+  const rawLang = langArg || process.env.DIGEST_LANGUAGE || config.settings?.language || "ja";
+  const timeZone = process.env.DIGEST_TIMEZONE || config.settings?.timezone || "Asia/Tokyo";
+  const locale = resolveLocale(rawLang);
+  const dateInfo = formatDateInfo(locale, timeZone);
+
+  console.log(
+    `[daily-it-news] Starting run (date=${dateInfo.dateSlug}, lang=${locale.code}, tz=${timeZone}, dryRun=${isDryRun})...`
+  );
 
   const seenPath = path.join(ROOT_DIR, "data", "seen_urls.json");
   const retentionDays = config.settings?.seen_retention_days ?? 14;
   const seenMap = isDryRun ? {} : loadSeenUrls(seenPath, retentionDays);
 
-  // 1. Fetch real RSS feeds
+  // 1. Fetch real RSS feeds with bounded concurrency
   const { items: candidates, stats } = await fetchAllFeeds(config, seenMap);
   console.log(
     `[fetcher] Feeds OK: ${stats.succeededFeeds}/${stats.totalFeeds}, fresh articles: ${candidates.length}`
@@ -56,14 +51,13 @@ async function run() {
     );
   }
 
-  // 2. Summarize in Japanese via Gemini (with safe fallback)
-  const digest = await summarizeWithGemini(candidates, config);
+  // 2. Summarize & translate into target locale via Gemini (with safe fallback)
+  const digest = await summarizeWithGemini(candidates, config, locale);
   console.log(
     `[summarizer] Mode=${digest.mode}, highlights=${digest.highlights.length}, items=${digest.items.length}`
   );
 
   // 3. Render HTML pages (web report, archive, index) and Gmail HTML
-  const dateInfo = getJstDateInfo();
   const docsDir = path.join(ROOT_DIR, "docs");
   const siteBaseUrl = (process.env.SITE_BASE_URL || "").replace(/\/$/, "");
 
@@ -73,13 +67,13 @@ async function run() {
     config,
     digest,
     fetchStats: stats,
+    locale,
     siteBaseUrl,
   });
 
   console.log(`[renderer] Generated web report: ${rendered.dailyFilePath}`);
   console.log(`[renderer] Updated index & archive in: ${docsDir}`);
 
-  // Save email preview locally during dry-run for easy inspection
   if (isDryRun) {
     const previewEmailPath = path.join(docsDir, "email-preview.html");
     fs.writeFileSync(previewEmailPath, rendered.emailHtml, "utf8");
@@ -98,7 +92,7 @@ async function run() {
 
   // 5. Send Gmail HTML digest
   if (!skipEmail) {
-    const subject = `[Daily IT] ${dateInfo.dateLabelJa} グローバルITニュースまとめ`;
+    const subject = `${locale.ui.emailSubjectPrefix} ${dateInfo.dateLabel} ${locale.ui.emailSubjectSuffix}`;
     const mailRes = await sendDigestEmail({
       subject,
       html: rendered.emailHtml,
@@ -109,7 +103,7 @@ async function run() {
     console.log("[mailer] Skipped sending email (dry-run / --no-email mode).");
   }
 
-  // Exit cleanly without waiting for lingering HTTP keep-alive sockets
+  console.log(`[daily-it-news] Completed in ${((Date.now() - tStart) / 1000).toFixed(1)}s.`);
   process.exit(0);
 }
 

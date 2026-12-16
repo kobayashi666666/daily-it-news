@@ -2,8 +2,14 @@
 # 以后想增删媒体源，直接在 GitHub 网页编辑本文件即可生效。
 
 settings:
+  # 默认输出语言（ja / zh / zh-TW / en / ko），也可通过环境变量 DIGEST_LANGUAGE 覆盖
+  language: "ja"
+  # 时区（默认日本时间 Asia/Tokyo），也可通过环境变量 DIGEST_TIMEZONE 覆盖
+  timezone: "Asia/Tokyo"
   # 抓取时间窗口（小时）：默认只看最近 36 小时内发布的新闻（配合 seen_urls.json 去重）
   lookback_hours: 36
+  # RSS 抓取并发数（避免瞬间高并发触发源站限速）
+  fetch_concurrency: 8
   # 每个 RSS 源最多提取条数
   max_items_per_feed: 6
   # 最终日报精选总条数目标范围

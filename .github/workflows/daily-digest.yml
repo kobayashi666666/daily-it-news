@@ -2,9 +2,21 @@ name: Daily IT News Digest
 
 on:
   schedule:
-    # UTC 22:45 = 日本時間 (JST) 毎朝 07:45 実行（8:00頃までにGmailへ確実にお届け）
+    # UTC 22:45 = 日本時間 (JST) 毎朝 07:45 実行（8:00頃までにGmailへお届け）
     - cron: "45 22 * * *"
-  workflow_dispatch: # GitHub の Actions 画面からいつでも手動実行・テスト可能
+  workflow_dispatch:
+    inputs:
+      language:
+        description: "出力言語 / Output Language (未指定時は設定値または ja)"
+        required: false
+        type: choice
+        options:
+          - ""
+          - ja
+          - zh
+          - zh-TW
+          - en
+          - ko
 
 permissions:
   contents: write
@@ -29,6 +41,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          DIGEST_LANGUAGE: ${{ inputs.language || secrets.DIGEST_LANGUAGE || vars.DIGEST_LANGUAGE || 'ja' }}
+          DIGEST_TIMEZONE: ${{ secrets.DIGEST_TIMEZONE || vars.DIGEST_TIMEZONE || 'Asia/Tokyo' }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}

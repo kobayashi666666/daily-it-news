@@ -3,9 +3,9 @@ import path from "node:path";
 import Parser from "rss-parser";
 
 const parser = new Parser({
-  timeout: 15000,
+  timeout: 12000,
   headers: {
-    "User-Agent": "DailyITNewsDigest/1.0 (+https://github.com/daily-it-news)",
+    "User-Agent": "DailyITNewsDigest/2.0 (+https://github.com/kobayashi666666/daily-it-news)",
     Accept: "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
   },
 });
@@ -87,6 +87,25 @@ export function saveSeenUrls(seenFilePath, seenMap, newUrls) {
   fs.writeFileSync(seenFilePath, JSON.stringify(updated, null, 2) + "\n", "utf8");
 }
 
+/**
+ * Run async tasks with bounded concurrency to avoid rate-limiting or socket spikes.
+ */
+async function mapWithConcurrency(list, concurrency, worker) {
+  const results = new Array(list.length);
+  let cursor = 0;
+
+  async function runWorker() {
+    while (cursor < list.length) {
+      const idx = cursor++;
+      results[idx] = await worker(list[idx], idx);
+    }
+  }
+
+  const runners = Array.from({ length: Math.min(concurrency, list.length) }, () => runWorker());
+  await Promise.all(runners);
+  return results;
+}
+
 async function fetchSingleFeed(feedConfig, cutoffMs, maxItems) {
   try {
     const parsed = await parser.parseURL(feedConfig.url);
@@ -128,15 +147,16 @@ async function fetchSingleFeed(feedConfig, cutoffMs, maxItems) {
 }
 
 /**
- * Fetch all configured RSS feeds concurrently with deduplication.
+ * Fetch all configured RSS feeds with bounded concurrency and URL deduplication.
  */
 export async function fetchAllFeeds(config, seenMap = {}) {
   const lookbackHours = config.settings?.lookback_hours ?? 36;
   const maxPerFeed = config.settings?.max_items_per_feed ?? 6;
+  const concurrency = config.settings?.fetch_concurrency ?? 8;
   const cutoffMs = Date.now() - lookbackHours * 60 * 60 * 1000;
 
-  const results = await Promise.all(
-    config.feeds.map((feed) => fetchSingleFeed(feed, cutoffMs, maxPerFeed))
+  const results = await mapWithConcurrency(config.feeds, concurrency, (feed) =>
+    fetchSingleFeed(feed, cutoffMs, maxPerFeed)
   );
 
   const stats = {
@@ -162,7 +182,6 @@ export async function fetchAllFeeds(config, seenMap = {}) {
     }
   }
 
-  // Sort newest first and assign stable IDs for strict citation verification
   deduped.sort((a, b) => b.publishedMs - a.publishedMs);
   const numbered = deduped.map((item, idx) => ({
     id: `item_${idx + 1}`,

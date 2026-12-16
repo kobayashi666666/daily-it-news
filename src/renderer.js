@@ -1,6 +1,23 @@
 import fs from "node:fs";
 import path from "node:path";
 
+/**
+ * Consistent 1.75px stroke inline SVG icon library (zero emoji structural icons).
+ */
+const ICONS = {
+  archive: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="5" rx="2"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg>`,
+  link: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`,
+  sunMoon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`,
+  search: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+  arrowUpRight: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>`,
+  arrowRight: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
+  arrowLeft: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>`,
+  sparkles: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>`,
+  globe: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>`,
+  clock: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+  clear: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
+};
+
 function escapeHtml(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -10,12 +27,12 @@ function escapeHtml(str) {
     .replace(/'/g, "&#39;");
 }
 
-function formatJstTime(isoStr) {
+function formatPubTime(isoStr, locale, timeZone) {
   try {
     const d = new Date(isoStr);
     if (Number.isNaN(d.getTime())) return "";
-    return new Intl.DateTimeFormat("ja-JP", {
-      timeZone: "Asia/Tokyo",
+    return new Intl.DateTimeFormat(locale.intlLocale, {
+      timeZone,
       month: "2-digit",
       day: "2-digit",
       hour: "2-digit",
@@ -27,7 +44,7 @@ function formatJstTime(isoStr) {
   }
 }
 
-function groupByCategory(items, categories) {
+function groupByCategory(items, categories, locale) {
   const map = new Map(categories.map((c) => [c.id, []]));
   for (const item of items) {
     if (!map.has(item.category)) {
@@ -36,60 +53,92 @@ function groupByCategory(items, categories) {
     map.get(item.category).push(item);
   }
   return categories
-    .map((cat) => ({
-      ...cat,
-      items: map.get(cat.id) || [],
-    }))
+    .map((cat) => {
+      const locCat = locale.categories?.[cat.id];
+      return {
+        ...cat,
+        displayName: locCat?.name || cat.name_ja || cat.id,
+        shortName: locCat?.short || cat.short_ja || cat.id,
+        items: map.get(cat.id) || [],
+      };
+    })
     .filter((group) => group.items.length > 0);
 }
 
 /**
- * Scan existing YYYY-MM-DD.html files in docsDir to build a permanent archive index.
+ * Maintain structured archive metadata in docs/archive.json alongside HTML files.
  */
-function listArchiveDates(docsDir) {
-  if (!fs.existsSync(docsDir)) return [];
-  const files = fs.readdirSync(docsDir);
-  const datePattern = /^(\d{4}-\d{2}-\d{2})\.html$/;
-  return files
+function updateArchiveMetadata(docsDir, currentEntry) {
+  const metaPath = path.join(docsDir, "archive.json");
+  let existing = [];
+  if (fs.existsSync(metaPath)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(metaPath, "utf8"));
+      if (Array.isArray(parsed)) existing = parsed;
+    } catch {
+      existing = [];
+    }
+  }
+
+  // Merge any pre-existing YYYY-MM-DD.html files not yet in metadata
+  const htmlDates = fs
+    .readdirSync(docsDir)
     .map((f) => {
-      const m = f.match(datePattern);
+      const m = f.match(/^(\d{4}-\d{2}-\d{2})\.html$/);
       return m ? m[1] : null;
     })
-    .filter(Boolean)
-    .sort((a, b) => (a < b ? 1 : -1));
+    .filter(Boolean);
+
+  const byDate = new Map(existing.map((e) => [e.date, e]));
+  for (const d of htmlDates) {
+    if (!byDate.has(d)) {
+      byDate.set(d, { date: d, count: null, lang: null, intro: "" });
+    }
+  }
+
+  byDate.set(currentEntry.date, currentEntry);
+
+  const sorted = Array.from(byDate.values()).sort((a, b) => (a.date < b.date ? 1 : -1));
+  fs.writeFileSync(metaPath, JSON.stringify(sorted, null, 2) + "\n", "utf8");
+  return sorted;
 }
 
-function renderWebReportHtml({ dateInfo, digest, grouped, fetchStats, isIndex }) {
-  const modeBadge =
+function renderWebReportHtml({ dateInfo, digest, grouped, fetchStats, locale, isIndex }) {
+  const ui = locale.ui;
+  const modeLabel =
     digest.mode === "ai"
-      ? `AI 要約 (${escapeHtml(digest.modelUsed)})`
-      : "RSS 一次情報モード";
+      ? `${ui.aiModeLabel} (${escapeHtml(digest.modelUsed)})`
+      : ui.fallbackModeLabel;
 
   const fallbackBanner =
     digest.mode === "fallback"
-      ? `<div class="notice-banner">
-          <strong>お知らせ:</strong> ${escapeHtml(digest.fallbackReason || "AI要約を一時スキップし、一次情報ソースをそのまま掲載しています。")}
+      ? `<div class="notice-banner" role="status">
+          <strong>${escapeHtml(ui.fallbackNoticeTitle)}:</strong> ${escapeHtml(digest.fallbackReason || ui.fallbackIntro)}
         </div>`
       : "";
 
   const highlightsHtml = digest.highlights.length
-    ? `<section class="highlights-section" aria-label="本日のハイライト">
-        <div class="section-header">
-          <h2>本日のハイライト</h2>
-          <span class="section-meta">TOP ${digest.highlights.length}</span>
+    ? `<section class="highlights-section" aria-labelledby="highlights-heading">
+        <div class="section-heading-row">
+          <h2 id="highlights-heading">${escapeHtml(ui.highlightsTitle)}</h2>
+          <span class="section-pill">${ICONS.sparkles}<span>TOP ${digest.highlights.length}</span></span>
         </div>
         <div class="highlights-grid">
           ${digest.highlights
             .map(
-              (hl, idx) => `
+              (hl) => `
             <article class="highlight-card">
-              <div class="highlight-top">
-                <span class="hl-num">0${idx + 1}</span>
-                <span class="source-pill">${escapeHtml(hl.source)}</span>
-                <span class="region-tag region-${escapeHtml(hl.region.toLowerCase())}">${escapeHtml(hl.region)}</span>
+              <div class="meta-row">
+                <span class="source-badge">${escapeHtml(hl.source)}</span>
+                <span class="region-badge">${escapeHtml(hl.region)}</span>
               </div>
-              <h3><a href="${escapeHtml(hl.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(hl.headline_ja)}</a></h3>
-              <p>${escapeHtml(hl.reason_ja)}</p>
+              <h3 class="highlight-title">
+                <a href="${escapeHtml(hl.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(hl.headline)}</a>
+              </h3>
+              <p class="highlight-body">${escapeHtml(hl.reason)}</p>
+              <a class="inline-action" href="${escapeHtml(hl.url)}" target="_blank" rel="noopener noreferrer">
+                <span>${escapeHtml(ui.readOriginal)}</span>${ICONS.arrowUpRight}
+              </a>
             </article>`
             )
             .join("")}
@@ -100,7 +149,11 @@ function renderWebReportHtml({ dateInfo, digest, grouped, fetchStats, isIndex })
   const filterButtonsHtml = grouped
     .map(
       (g) =>
-        `<button class="filter-btn" data-cat="${escapeHtml(g.id)}" style="--cat-accent:${escapeHtml(g.accent)}">${escapeHtml(g.short_ja)} <span class="count">${g.items.length}</span></button>`
+        `<button class="filter-chip" type="button" role="tab" aria-selected="false" data-cat="${escapeHtml(g.id)}" style="--cat-color:${escapeHtml(g.accent)}">
+          <span class="chip-dot" aria-hidden="true"></span>
+          <span>${escapeHtml(g.shortName)}</span>
+          <span class="chip-count">${g.items.length}</span>
+        </button>`
     )
     .join("");
 
@@ -108,30 +161,37 @@ function renderWebReportHtml({ dateInfo, digest, grouped, fetchStats, isIndex })
     .map(
       (group) => `
       <section class="category-section" id="cat-${escapeHtml(group.id)}" data-cat="${escapeHtml(group.id)}">
-        <div class="category-header" style="--cat-accent:${escapeHtml(group.accent)}">
-          <span class="cat-bar"></span>
-          <h2>${escapeHtml(group.name_ja)}</h2>
-          <span class="cat-count">${group.items.length} 件</span>
+        <div class="category-heading-row">
+          <span class="cat-dot" style="background:${escapeHtml(group.accent)}" aria-hidden="true"></span>
+          <h2>${escapeHtml(group.displayName)}</h2>
+          <span class="cat-count">${group.items.length} ${escapeHtml(ui.itemsUnit)}</span>
         </div>
-        <div class="cards-list">
+        <div class="articles-stack">
           ${group.items
-            .map(
-              (item) => `
-            <article class="news-card">
-              <div class="card-meta">
-                <span class="source-pill" style="--pill-accent:${escapeHtml(group.accent)};--pill-bg:${escapeHtml(group.bg_soft)}">${escapeHtml(item.source)}</span>
-                <span class="region-tag region-${escapeHtml(item.region.toLowerCase())}">${escapeHtml(item.region)}</span>
-                <time class="pub-time">${escapeHtml(formatJstTime(item.publishedAt))} JST</time>
+            .map((item) => {
+              const showOriginal =
+                item.originalTitle &&
+                item.originalTitle.trim().toLowerCase() !== item.title.trim().toLowerCase();
+              const searchBlob = `${item.title} ${item.originalTitle || ""} ${item.summary} ${item.source} ${item.region}`.toLowerCase();
+              return `
+            <article class="article-card" data-search="${escapeHtml(searchBlob)}">
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:${escapeHtml(group.accent)};--badge-bg:${escapeHtml(group.bg_soft)}">${escapeHtml(item.source)}</span>
+                <span class="region-badge">${escapeHtml(item.region)}</span>
+                <time class="time-stamp" datetime="${escapeHtml(item.publishedAt)}">${ICONS.clock}<span>${escapeHtml(formatPubTime(item.publishedAt, locale, dateInfo.timeZone))} ${escapeHtml(dateInfo.tzShort)}</span></time>
               </div>
-              <h3 class="news-title">
-                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title_ja)}</a>
+              <h3 class="article-title">
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>
               </h3>
-              <p class="news-summary">${escapeHtml(item.summary_ja)}</p>
-              <div class="card-footer">
-                <a class="read-more" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              ${showOriginal ? `<p class="original-title">${escapeHtml(ui.originalTitleLabel)}: ${escapeHtml(item.originalTitle)}</p>` : ""}
+              <p class="article-summary">${escapeHtml(item.summary)}</p>
+              <div class="article-footer">
+                <a class="inline-action" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+                  <span>${escapeHtml(ui.readOriginal)}</span>${ICONS.arrowUpRight}
+                </a>
               </div>
-            </article>`
-            )
+            </article>`;
+            })
             .join("")}
         </div>
       </section>`
@@ -141,413 +201,709 @@ function renderWebReportHtml({ dateInfo, digest, grouped, fetchStats, isIndex })
   const permalinkHref = `${escapeHtml(dateInfo.dateSlug)}.html`;
 
   return `<!DOCTYPE html>
-<html lang="ja">
+<html lang="${escapeHtml(locale.htmlLang)}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily IT News — ${escapeHtml(dateInfo.dateLabelJa)}</title>
+  <title>${escapeHtml(ui.brandName)} — ${escapeHtml(dateInfo.dateLabel)}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #faf9f6;
       --surface: #ffffff;
-      --surface-subtle: #f1f5f9;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --border: #e2e8f0;
-      --accent: #2563eb;
+      --surface-muted: #f3f2ee;
+      --text: #111827;
+      --text-secondary: #374151;
+      --text-muted: #52525b;
+      --border: #e5e5e0;
+      --border-strong: #d4d4ce;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
       --accent-soft: #eff6ff;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --radius: 14px;
+      --selection-bg: #dbeafe;
+      --selection-text: #1e3a8a;
+      --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04);
+      --shadow-md: 0 4px 16px -4px rgba(17, 24, 39, 0.08), 0 2px 4px -2px rgba(17, 24, 39, 0.04);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: "Plus Jakarta Sans", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-subtle: #1e293b;
+      --bg: #0b0f17;
+      --surface: #131926;
+      --surface-muted: #1b2334;
       --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
-      --border: #1f2937;
+      --border: #232d42;
+      --border-strong: #33415c;
       --accent: #60a5fa;
+      --accent-hover: #93c5fd;
       --accent-soft: rgba(96, 165, 250, 0.14);
-      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --selection-bg: rgba(96, 165, 250, 0.28);
+      --selection-text: #f8fafc;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.45);
     }
-    * { box-sizing: border-box; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    ::selection { background: var(--selection-bg); color: var(--selection-text); }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--border-strong) transparent;
+      scrollbar-width: thin;
+    }
+
     body {
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+      font-family: var(--font-sans);
+      font-size: 16px;
       line-height: 1.72;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-    a { color: inherit; text-decoration: none; }
-    .container {
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      text-underline-offset: 3px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 50;
+      transition: width 80ms linear;
+    }
+
+    .page-shell {
       max-width: 960px;
       margin: 0 auto;
-      padding: 28px 20px 64px;
+      padding: 0 24px 80px;
     }
-    .topbar {
+
+    /* Top Masthead */
+    .masthead {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 18px;
+      gap: 16px;
+      padding: 20px 0;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
     }
+
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
+      min-height: 44px;
     }
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #2563eb, #0891b2);
-      color: #fff;
+
+    .brand-monogram {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--text);
+      color: var(--bg);
       font-weight: 800;
-      font-size: 15px;
+      font-size: 13px;
+      letter-spacing: -0.02em;
       display: grid;
       place-items: center;
-      letter-spacing: -0.02em;
     }
-    .brand-title {
-      font-size: 18px;
+
+    .brand-name {
+      font-size: 16px;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
-    .nav-actions {
+
+    .masthead-nav {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .nav-link, .theme-btn {
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
-    }
-    .nav-link:hover, .theme-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px 28px;
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
-    }
-    .hero-date {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .hero h1 {
-      margin: 0 0 12px;
-      font-size: clamp(22px, 3vw, 28px);
-      line-height: 1.3;
-      letter-spacing: -0.02em;
-    }
-    .hero-intro {
-      margin: 0 0 16px;
-      color: var(--text-muted);
-      font-size: 15px;
-    }
-    .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-    .stat-chip {
-      background: var(--surface-subtle);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .notice-banner {
-      background: #fffbeb;
-      color: #92400e;
-      border: 1px solid #fde68a;
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 13px;
-      margin-bottom: 22px;
-    }
-    [data-theme="dark"] .notice-banner {
-      background: rgba(217, 119, 6, 0.15);
-      color: #fcd34d;
-      border-color: rgba(217, 119, 6, 0.35);
-    }
-    .highlights-section {
-      margin-bottom: 28px;
-    }
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-    .section-header h2 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 800;
-    }
-    .section-meta {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-    .highlights-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-    .highlight-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .highlight-top {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .hl-num {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--accent);
-    }
-    .highlight-card h3 {
-      margin: 0;
-      font-size: 15.5px;
-      line-height: 1.45;
-    }
-    .highlight-card h3 a:hover {
-      color: var(--accent);
-      text-decoration: underline;
-    }
-    .highlight-card p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--text-muted);
-    }
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: var(--bg);
-      padding: 10px 0;
-    }
-    .filter-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
+
+    .nav-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.15s;
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out), background 160ms var(--ease-out);
     }
-    .filter-btn .count {
-      font-size: 11px;
-      opacity: 0.75;
+
+    .nav-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-muted);
     }
-    .filter-btn.active {
-      background: var(--accent);
+
+    .icon-btn {
+      width: 38px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    /* Editorial Header */
+    .edition-header {
+      padding: 36px 0 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edition-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px 24px;
+      margin-bottom: 14px;
+    }
+
+    .edition-header h1 {
+      margin: 0;
+      font-size: clamp(24px, 3.2vw, 32px);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    .edition-date {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .edition-intro {
+      margin: 0 0 20px;
+      max-width: 68ch;
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      line-height: 1.78;
+    }
+
+    .edition-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .notice-banner {
+      margin-top: 20px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid #f59e0b;
+      background: #fffbeb;
+      color: #78350f;
+      font-size: 13.5px;
+    }
+
+    [data-theme="dark"] .notice-banner {
+      background: rgba(245, 158, 11, 0.12);
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    /* Highlights Section */
+    .highlights-section {
+      padding: 36px 0 8px;
+    }
+
+    .section-heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-heading-row h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .section-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .highlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+    }
+
+    .highlight-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .highlight-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-wrap: balance;
+    }
+
+    .highlight-title a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .highlight-body {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.68;
+      flex: 1;
+    }
+
+    /* Sticky Controls Bar: Search + Category Filter */
+    .controls-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 16px 0 14px;
+      margin-top: 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      color: var(--text-muted);
+      pointer-events: none;
+      display: inline-flex;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 40px 8px 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      outline: none;
       border-color: var(--accent);
-      color: #ffffff;
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 6px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.visible { display: inline-flex; }
+    .search-clear:hover { background: var(--surface-muted); color: var(--text); }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+
+    .filter-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .filter-chip.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--bg);
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--cat-color, var(--accent));
+    }
+
+    .filter-chip.active .chip-dot {
+      background: currentColor;
+    }
+
+    .chip-count {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      opacity: 0.72;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Category Sections & Article Cards */
     .category-section {
-      margin-bottom: 32px;
+      padding-top: 40px;
     }
-    .category-header {
+
+    .category-heading-row {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
-    .cat-bar {
-      width: 5px;
-      height: 22px;
-      border-radius: 4px;
-      background: var(--cat-accent, var(--accent));
+
+    .cat-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
     }
-    .category-header h2 {
+
+    .category-heading-row h2 {
       margin: 0;
       font-size: 18px;
       font-weight: 800;
+      letter-spacing: -0.015em;
     }
+
     .cat-count {
+      margin-left: auto;
+      font-family: var(--font-mono);
       font-size: 12px;
       color: var(--text-muted);
-      font-weight: 600;
+      font-variant-numeric: tabular-nums;
     }
-    .cards-list {
+
+    .articles-stack {
       display: grid;
       gap: 12px;
     }
-    .news-card {
+
+    .article-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-      transition: border-color 0.15s, transform 0.15s;
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
     }
-    .news-card:hover {
-      border-color: var(--accent);
+
+    .article-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
     }
-    .card-meta {
+
+    .meta-row {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       font-size: 12px;
     }
-    .source-pill {
+
+    .source-badge {
       font-weight: 700;
       font-size: 11.5px;
       padding: 2px 9px;
-      border-radius: 999px;
-      background: var(--pill-bg, var(--accent-soft));
-      color: var(--pill-accent, var(--accent));
+      border-radius: 6px;
+      background: var(--badge-bg, var(--accent-soft));
+      color: var(--badge-color, var(--accent));
     }
-    [data-theme="dark"] .source-pill {
-      background: var(--surface-subtle);
+
+    [data-theme="dark"] .source-badge {
+      background: var(--surface-muted);
       color: #93c5fd;
     }
-    .region-tag {
+
+    .region-badge {
+      font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       padding: 2px 7px;
       border-radius: 6px;
-      background: var(--surface-subtle);
+      background: var(--surface-muted);
       color: var(--text-muted);
     }
-    .pub-time {
-      color: var(--text-muted);
+
+    .time-stamp {
       margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
       font-variant-numeric: tabular-nums;
     }
-    .news-title {
-      margin: 0 0 8px;
-      font-size: 16.5px;
-      line-height: 1.45;
+
+    .article-title {
+      margin: 0 0 6px;
+      font-size: 17px;
       font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
     }
-    .news-title a:hover {
+
+    .article-title a:hover {
       color: var(--accent);
       text-decoration: underline;
     }
-    .news-summary {
+
+    .original-title {
       margin: 0 0 10px;
-      font-size: 14px;
+      font-size: 12.5px;
       color: var(--text-muted);
+      line-height: 1.5;
     }
-    .card-footer {
+
+    .article-summary {
+      margin: 0 0 14px;
+      max-width: 68ch;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .article-footer {
       display: flex;
       justify-content: flex-end;
     }
-    .read-more {
+
+    .inline-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       font-size: 13px;
       font-weight: 700;
       color: var(--accent);
+      min-height: 32px;
+      padding: 2px 4px;
     }
-    .read-more:hover {
+
+    .inline-action:hover {
+      color: var(--accent-hover);
       text-decoration: underline;
     }
+
+    .empty-state {
+      display: none;
+      margin-top: 32px;
+      padding: 36px 24px;
+      text-align: center;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    .empty-state.visible { display: block; }
+
+    /* Footer */
     .page-footer {
-      margin-top: 48px;
-      padding-top: 20px;
+      margin-top: 56px;
+      padding-top: 24px;
       border-top: 1px solid var(--border);
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--text-muted);
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
-    @media (max-width: 600px) {
-      .hero { padding: 20px 18px; }
-      .news-card { padding: 15px 16px; }
-      .pub-time { margin-left: 0; }
+
+    @media (max-width: 640px) {
+      .page-shell { padding: 0 16px 64px; }
+      .edition-header { padding: 24px 0 20px; }
+      .article-card { padding: 16px; }
+      .time-stamp { margin-left: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="topbar">
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  <div class="page-shell">
+    <header class="masthead">
       <a class="brand" href="index.html">
-        <span class="brand-mark">IT</span>
-        <span class="brand-title">Daily IT News</span>
+        <span class="brand-monogram" aria-hidden="true">IT</span>
+        <span class="brand-name">${escapeHtml(ui.brandName)}</span>
       </a>
-      <nav class="nav-actions">
-        ${isIndex ? `<a class="nav-link" href="${permalinkHref}">固定リンク (${escapeHtml(dateInfo.dateSlug)})</a>` : `<a class="nav-link" href="index.html">最新号へ</a>`}
-        <a class="nav-link" href="archive.html">アーカイブ一覧</a>
-        <button class="theme-btn" id="themeToggle" type="button">🌓 テーマ切替</button>
+      <nav class="masthead-nav" aria-label="Primary">
+        ${
+          isIndex
+            ? `<a class="nav-btn" href="${permalinkHref}">${ICONS.link}<span>${escapeHtml(ui.permalink)}</span></a>`
+            : `<a class="nav-btn" href="index.html">${ICONS.arrowLeft}<span>${escapeHtml(ui.latestLink)}</span></a>`
+        }
+        <a class="nav-btn" href="archive.html">${ICONS.archive}<span>${escapeHtml(ui.archiveLink)}</span></a>
+        <button class="nav-btn icon-btn" id="themeToggle" type="button" aria-label="${escapeHtml(ui.themeToggleLabel)}" title="${escapeHtml(ui.themeToggleLabel)}">
+          ${ICONS.sunMoon}
+        </button>
       </nav>
     </header>
 
-    <section class="hero">
-      <div class="hero-date">${escapeHtml(dateInfo.dateLabelJa)}</div>
-      <h1>グローバル IT・テクノロジー デイリーダイジェスト</h1>
-      <p class="hero-intro">${escapeHtml(digest.editorialIntroJa)}</p>
-      <div class="hero-stats">
-        <span class="stat-chip">📰 厳選 ${digest.items.length} 件</span>
-        <span class="stat-chip">🌐 取得ソース ${fetchStats.succeededFeeds}/${fetchStats.totalFeeds}</span>
-        <span class="stat-chip">✨ ${modeBadge}</span>
-        <span class="stat-chip">🕒 生成 ${escapeHtml(dateInfo.generatedTimeJa)}</span>
+    <section class="edition-header">
+      <div class="edition-title-row">
+        <h1>${escapeHtml(ui.heroTitle)}</h1>
+        <span class="edition-date">${escapeHtml(dateInfo.dateLabel)}</span>
       </div>
+      <p class="edition-intro">${escapeHtml(digest.editorialIntro)}</p>
+      <div class="edition-meta">
+        <span class="meta-item">${ICONS.sparkles}<span>${digest.items.length} ${escapeHtml(ui.itemsUnit)}</span></span>
+        <span class="meta-item">${ICONS.globe}<span>${escapeHtml(ui.sourcesLabel)} ${fetchStats.succeededFeeds}/${fetchStats.totalFeeds}</span></span>
+        <span class="meta-item"><span>${modeLabel}</span></span>
+        <span class="meta-item">${ICONS.clock}<span>${escapeHtml(dateInfo.generatedTime)}</span></span>
+      </div>
+      ${fallbackBanner}
     </section>
 
-    ${fallbackBanner}
     ${highlightsHtml}
 
-    <div class="filter-bar" role="tablist" aria-label="カテゴリフィルター">
-      <button class="filter-btn active" data-cat="all">すべて <span class="count">${digest.items.length}</span></button>
-      ${filterButtonsHtml}
+    <div class="controls-bar">
+      <div class="search-wrap">
+        <span class="search-icon">${ICONS.search}</span>
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="${escapeHtml(ui.searchPlaceholder)}"
+          aria-label="${escapeHtml(ui.searchPlaceholder)}"
+          autocomplete="off"
+        />
+        <button id="searchClear" class="search-clear" type="button" aria-label="${escapeHtml(ui.searchClear)}">${ICONS.clear}</button>
+      </div>
+      <div class="filter-row" role="tablist" aria-label="Categories">
+        <button class="filter-chip active" type="button" role="tab" aria-selected="true" data-cat="all">
+          <span>${escapeHtml(ui.allCategories)}</span>
+          <span class="chip-count">${digest.items.length}</span>
+        </button>
+        ${filterButtonsHtml}
+      </div>
     </div>
 
-    <main>
-      ${categoriesHtml || '<p style="color:var(--text-muted)">本日の記事はありません。</p>'}
+    <main id="digestMain">
+      ${categoriesHtml || `<p class="empty-state visible">${escapeHtml(ui.emptyIntro)}</p>`}
+      <p class="empty-state" id="emptySearchState">${escapeHtml(ui.noSearchMatches)}</p>
     </main>
 
     <footer class="page-footer">
-      <span>すべての記事URL・媒体名は公式RSS/一次情報ソースから直接取得しています。</span>
-      <span><a href="archive.html" style="color:var(--accent);font-weight:600;">過去のレポート一覧を見る →</a></span>
+      <span>${escapeHtml(ui.footerSourceNote)}</span>
+      <a class="inline-action" href="archive.html"><span>${escapeHtml(ui.openArchive)}</span>${ICONS.arrowRight}</a>
     </footer>
   </div>
 
@@ -558,23 +914,87 @@ function renderWebReportHtml({ dateInfo, digest, grouped, fetchStats, isIndex })
       if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
         root.setAttribute("data-theme", "dark");
       }
-      document.getElementById("themeToggle").addEventListener("click", () => {
+
+      function toggleTheme() {
         const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
         root.setAttribute("data-theme", next);
         localStorage.setItem("daily-it-theme", next);
+      }
+
+      document.getElementById("themeToggle").addEventListener("click", toggleTheme);
+
+      const progressEl = document.getElementById("readingProgress");
+      window.addEventListener("scroll", () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+        progressEl.style.width = pct + "%";
+      }, { passive: true });
+
+      const chips = Array.from(document.querySelectorAll(".filter-chip"));
+      const sections = Array.from(document.querySelectorAll(".category-section"));
+      const searchInput = document.getElementById("searchInput");
+      const searchClear = document.getElementById("searchClear");
+      const emptySearchState = document.getElementById("emptySearchState");
+      let activeCat = "all";
+
+      function applyFilters() {
+        const q = searchInput.value.trim().toLowerCase();
+        searchClear.classList.toggle("visible", q.length > 0);
+        let visibleTotal = 0;
+
+        sections.forEach((sec) => {
+          const catMatch = activeCat === "all" || sec.getAttribute("data-cat") === activeCat;
+          if (!catMatch) {
+            sec.style.display = "none";
+            return;
+          }
+          const cards = Array.from(sec.querySelectorAll(".article-card"));
+          let visibleInCat = 0;
+          cards.forEach((card) => {
+            const hay = card.getAttribute("data-search") || "";
+            const hit = !q || hay.includes(q);
+            card.style.display = hit ? "" : "none";
+            if (hit) visibleInCat += 1;
+          });
+          sec.style.display = visibleInCat > 0 ? "" : "none";
+          visibleTotal += visibleInCat;
+        });
+
+        emptySearchState.classList.toggle("visible", visibleTotal === 0 && sections.length > 0);
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          activeCat = chip.getAttribute("data-cat");
+          chips.forEach((c) => {
+            const isActive = c === chip;
+            c.classList.toggle("active", isActive);
+            c.setAttribute("aria-selected", String(isActive));
+          });
+          applyFilters();
+        });
       });
 
-      const buttons = document.querySelectorAll(".filter-btn");
-      const sections = document.querySelectorAll(".category-section");
-      buttons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          buttons.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          const cat = btn.getAttribute("data-cat");
-          sections.forEach((sec) => {
-            sec.style.display = cat === "all" || sec.getAttribute("data-cat") === cat ? "" : "none";
-          });
-        });
+      searchInput.addEventListener("input", applyFilters);
+      searchClear.addEventListener("click", () => {
+        searchInput.value = "";
+        searchInput.focus();
+        applyFilters();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") {
+          if (e.key === "Escape") {
+            searchInput.blur();
+          }
+          return;
+        }
+        if (e.key === "/") {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (e.key === "t" || e.key === "T") {
+          toggleTheme();
+        }
       });
     })();
   </script>
@@ -582,93 +1002,183 @@ function renderWebReportHtml({ dateInfo, digest, grouped, fetchStats, isIndex })
 </html>`;
 }
 
-function renderArchiveHtml(dates, latestDateSlug) {
-  const listHtml = dates
+function renderArchiveHtml(entries, latestDateSlug, locale) {
+  const ui = locale.ui;
+  const listHtml = entries
     .map(
-      (slug, idx) => `
-      <a class="archive-item" href="${escapeHtml(slug)}.html">
-        <span class="archive-date">${escapeHtml(slug)}</span>
-        <span class="archive-badge">${idx === 0 ? "最新号" : "アーカイブ"}</span>
-        <span class="archive-arrow">開く →</span>
+      (entry, idx) => `
+      <a class="archive-card" href="${escapeHtml(entry.date)}.html">
+        <div class="archive-top">
+          <span class="archive-date">${escapeHtml(entry.date)}</span>
+          <span class="archive-tag ${idx === 0 ? "is-latest" : ""}">${escapeHtml(idx === 0 ? ui.latestBadge : ui.archiveBadge)}</span>
+          ${entry.count ? `<span class="archive-count">${entry.count} ${escapeHtml(ui.itemsUnit)}</span>` : ""}
+          <span class="archive-open">${escapeHtml(ui.openLabel)} ${ICONS.arrowRight}</span>
+        </div>
+        ${entry.intro ? `<p class="archive-intro">${escapeHtml(entry.intro)}</p>` : ""}
       </a>`
     )
     .join("");
 
   return `<!DOCTYPE html>
-<html lang="ja">
+<html lang="${escapeHtml(locale.htmlLang)}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>アーカイブ一覧 — Daily IT News</title>
+  <title>${escapeHtml(ui.archivePageTitle)} — ${escapeHtml(ui.brandName)}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-muted: #f3f2ee;
+      --text: #111827;
+      --text-secondary: #374151;
+      --text-muted: #52525b;
+      --border: #e5e5e0;
+      --border-strong: #d4d4ce;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --font-sans: "Plus Jakarta Sans", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    [data-theme="dark"] {
+      --bg: #0b0f17;
+      --surface: #131926;
+      --surface-muted: #1b2334;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #232d42;
+      --border-strong: #33415c;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: #f8fafc;
-      color: #0f172a;
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
       line-height: 1.7;
     }
-    .container { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; border-bottom: 1px solid #e2e8f0; padding-bottom: 16px; }
-    h1 { margin: 0; font-size: 22px; }
-    .back-link { font-size: 13px; font-weight: 700; color: #2563eb; text-decoration: none; }
-    .archive-list { display: grid; gap: 10px; }
-    .archive-item {
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 820px; margin: 0 auto; padding: 28px 24px 72px; }
+    .header {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      padding: 14px 18px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      text-decoration: none;
-      color: #0f172a;
-      font-weight: 600;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
     }
-    .archive-item:hover { border-color: #2563eb; color: #2563eb; }
-    .archive-date { font-variant-numeric: tabular-nums; font-size: 16px; }
-    .archive-badge {
+    h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+    }
+    .back-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .subtitle { margin: 0 0 24px; font-size: 14.5px; color: var(--text-muted); }
+    .archive-list { display: grid; gap: 12px; }
+    .archive-card {
+      display: block;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: border-color 160ms ease;
+    }
+    .archive-card:hover { border-color: var(--accent); }
+    .archive-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .archive-date {
+      font-family: var(--font-mono);
+      font-size: 15.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .archive-tag {
       font-size: 11px;
+      font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
-      background: #eff6ff;
-      color: #2563eb;
+      background: var(--surface-muted);
+      color: var(--text-muted);
     }
-    .archive-arrow { margin-left: auto; font-size: 13px; color: #64748b; }
+    .archive-tag.is-latest {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .archive-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .archive-open {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .archive-intro {
+      margin: 10px 0 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="header">
-      <h1>📚 Daily IT News アーカイブ一覧</h1>
-      <a class="back-link" href="${escapeHtml(latestDateSlug || "index")}.html">← 最新号へ戻る</a>
-    </div>
-    <p style="color:#475569;font-size:14px;margin-bottom:20px;">
-      過去に配信されたデイリーITダイジェスト（全 ${dates.length} 号）をいつでも閲覧できます。
+    <header class="header">
+      <h1>${escapeHtml(ui.archivePageTitle)}</h1>
+      <a class="back-btn" href="${escapeHtml(latestDateSlug || "index")}.html">${ICONS.arrowLeft}<span>${escapeHtml(ui.backToLatest)}</span></a>
+    </header>
+    <p class="subtitle">
+      ${escapeHtml(ui.archiveSubtitle)} (${escapeHtml(ui.totalIssuesPrefix)} ${entries.length} ${escapeHtml(ui.totalIssuesSuffix)})
     </p>
     <div class="archive-list">
-      ${listHtml || "<p>まだアーカイブがありません。</p>"}
+      ${listHtml || `<p>${escapeHtml(ui.emptyIntro)}</p>`}
     </div>
   </div>
+  <script>
+    const saved = localStorage.getItem("daily-it-theme");
+    if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  </script>
 </body>
 </html>`;
 }
 
 /**
- * Render Gmail-compatible HTML email (inline styles only, table-based outer container)
- * featuring both the prominent GitHub Pages link AND full in-email Japanese summary.
+ * Render Gmail-compatible HTML email (strictly inline styles + table outer container).
  */
-function renderEmailHtml({ dateInfo, digest, grouped, dailyWebUrl, archiveWebUrl }) {
+function renderEmailHtml({ dateInfo, digest, grouped, locale, dailyWebUrl, archiveWebUrl }) {
+  const ui = locale.ui;
+
   const ctaBlock = dailyWebUrl
-    ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:18px 0 4px;">
+    ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:20px 0 4px;">
         <tr>
           <td>
             <a href="${escapeHtml(dailyWebUrl)}" target="_blank" style="display:inline-block;background:#2563eb;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;padding:11px 20px;border-radius:8px;">
-              🌐 ブラウザで完全版レポートを開く（HTML）
+              ${escapeHtml(ui.openWebReport)} &rarr;
             </a>
             ${
               archiveWebUrl
-                ? `<a href="${escapeHtml(archiveWebUrl)}" target="_blank" style="display:inline-block;margin-left:10px;color:#2563eb;font-size:13px;font-weight:600;text-decoration:underline;">過去のアーカイブ一覧</a>`
+                ? `<a href="${escapeHtml(archiveWebUrl)}" target="_blank" style="display:inline-block;margin-left:14px;color:#93c5fd;font-size:13px;font-weight:600;text-decoration:underline;">${escapeHtml(ui.openArchive)}</a>`
                 : ""
             }
           </td>
@@ -678,22 +1188,22 @@ function renderEmailHtml({ dateInfo, digest, grouped, dailyWebUrl, archiveWebUrl
 
   const highlightsRows = digest.highlights.length
     ? `<tr>
-        <td style="padding:20px 24px 8px;">
-          <h2 style="margin:0 0 12px;font-size:16px;color:#0f172a;border-left:4px solid #2563eb;padding-left:10px;">
-            本日のハイライト（TOP ${digest.highlights.length}）
+        <td style="padding:24px 28px 8px;">
+          <h2 style="margin:0 0 14px;font-size:16px;font-weight:800;color:#111827;letter-spacing:-0.01em;">
+            ${escapeHtml(ui.highlightsTitle)} (TOP ${digest.highlights.length})
           </h2>
           ${digest.highlights
             .map(
-              (hl, i) => `
-            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin-bottom:10px;">
-              <div style="font-size:11px;font-weight:700;color:#2563eb;margin-bottom:4px;">
-                #0${i + 1} ・ ${escapeHtml(hl.source)} (${escapeHtml(hl.region)})
+              (hl) => `
+            <div style="background:#faf9f6;border:1px solid #e5e5e0;border-radius:10px;padding:14px 16px;margin-bottom:10px;">
+              <div style="font-size:11.5px;font-weight:700;color:#1d4ed8;margin-bottom:5px;">
+                ${escapeHtml(hl.source)} &middot; ${escapeHtml(hl.region)}
               </div>
-              <div style="font-size:14.5px;font-weight:700;line-height:1.45;margin-bottom:4px;">
-                <a href="${escapeHtml(hl.url)}" target="_blank" style="color:#0f172a;text-decoration:none;">${escapeHtml(hl.headline_ja)}</a>
+              <div style="font-size:15px;font-weight:700;line-height:1.45;margin-bottom:5px;">
+                <a href="${escapeHtml(hl.url)}" target="_blank" style="color:#111827;text-decoration:none;">${escapeHtml(hl.headline)}</a>
               </div>
-              <div style="font-size:13px;color:#475569;line-height:1.6;">
-                ${escapeHtml(hl.reason_ja)}
+              <div style="font-size:13.5px;color:#374151;line-height:1.65;">
+                ${escapeHtml(hl.reason)}
               </div>
             </div>`
             )
@@ -706,29 +1216,37 @@ function renderEmailHtml({ dateInfo, digest, grouped, dailyWebUrl, archiveWebUrl
     .map(
       (group) => `
       <tr>
-        <td style="padding:14px 24px 6px;">
-          <h2 style="margin:0 0 12px;font-size:15.5px;color:#0f172a;border-left:4px solid ${escapeHtml(group.accent)};padding-left:10px;">
-            ${escapeHtml(group.name_ja)} <span style="font-size:12px;color:#64748b;font-weight:600;">(${group.items.length}件)</span>
+        <td style="padding:18px 28px 6px;">
+          <h2 style="margin:0 0 12px;font-size:16px;font-weight:800;color:#111827;padding-bottom:8px;border-bottom:2px solid ${escapeHtml(group.accent)};">
+            ${escapeHtml(group.displayName)} <span style="font-size:12px;color:#52525b;font-weight:600;">(${group.items.length} ${escapeHtml(ui.itemsUnit)})</span>
           </h2>
           ${group.items
-            .map(
-              (item) => `
-            <div style="border-bottom:1px solid #f1f5f9;padding:10px 0 12px;">
-              <div style="font-size:11.5px;color:#64748b;margin-bottom:4px;">
-                <span style="display:inline-block;background:${escapeHtml(group.bg_soft)};color:${escapeHtml(group.accent)};font-weight:700;padding:1px 8px;border-radius:999px;margin-right:6px;">${escapeHtml(item.source)}</span>
-                <span>${escapeHtml(item.region)}</span> ・ <span>${escapeHtml(formatJstTime(item.publishedAt))} JST</span>
+            .map((item) => {
+              const showOriginal =
+                item.originalTitle &&
+                item.originalTitle.trim().toLowerCase() !== item.title.trim().toLowerCase();
+              return `
+            <div style="border-bottom:1px solid #f1f1ec;padding:12px 0 14px;">
+              <div style="font-size:11.5px;color:#52525b;margin-bottom:5px;">
+                <span style="display:inline-block;background:${escapeHtml(group.bg_soft)};color:${escapeHtml(group.accent)};font-weight:700;padding:2px 8px;border-radius:5px;margin-right:6px;">${escapeHtml(item.source)}</span>
+                <span>${escapeHtml(item.region)}</span> &middot; <span>${escapeHtml(formatPubTime(item.publishedAt, locale, dateInfo.timeZone))} ${escapeHtml(dateInfo.tzShort)}</span>
               </div>
-              <div style="font-size:14.5px;font-weight:700;line-height:1.45;margin-bottom:5px;">
-                <a href="${escapeHtml(item.url)}" target="_blank" style="color:#0f172a;text-decoration:none;">${escapeHtml(item.title_ja)}</a>
+              <div style="font-size:15px;font-weight:700;line-height:1.45;margin-bottom:4px;">
+                <a href="${escapeHtml(item.url)}" target="_blank" style="color:#111827;text-decoration:none;">${escapeHtml(item.title)}</a>
               </div>
-              <div style="font-size:13px;color:#475569;line-height:1.65;margin-bottom:5px;">
-                ${escapeHtml(item.summary_ja)}
+              ${
+                showOriginal
+                  ? `<div style="font-size:12px;color:#6b7280;line-height:1.45;margin-bottom:6px;">${escapeHtml(ui.originalTitleLabel)}: ${escapeHtml(item.originalTitle)}</div>`
+                  : ""
+              }
+              <div style="font-size:13.5px;color:#374151;line-height:1.68;margin-bottom:6px;">
+                ${escapeHtml(item.summary)}
               </div>
               <div>
-                <a href="${escapeHtml(item.url)}" target="_blank" style="font-size:12.5px;font-weight:700;color:#2563eb;text-decoration:none;">元記事を読む ↗</a>
+                <a href="${escapeHtml(item.url)}" target="_blank" style="font-size:12.5px;font-weight:700;color:#1d4ed8;text-decoration:none;">${escapeHtml(ui.readOriginal)} &nearr;</a>
               </div>
-            </div>`
-            )
+            </div>`;
+            })
             .join("")}
         </td>
       </tr>`
@@ -736,27 +1254,27 @@ function renderEmailHtml({ dateInfo, digest, grouped, dailyWebUrl, archiveWebUrl
     .join("");
 
   return `<!DOCTYPE html>
-<html lang="ja">
+<html lang="${escapeHtml(locale.htmlLang)}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily IT News ${escapeHtml(dateInfo.dateSlug)}</title>
+  <title>${escapeHtml(ui.brandName)} ${escapeHtml(dateInfo.dateSlug)}</title>
 </head>
-<body style="margin:0;padding:0;background-color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f1f5f9;padding:20px 10px;">
+<body style="margin:0;padding:0;background-color:#f3f2ee;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN','Noto Sans JP','Segoe UI',sans-serif;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f3f2ee;padding:24px 12px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="660" cellspacing="0" cellpadding="0" style="max-width:660px;width:100%;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e2e8f0;">
+        <table role="presentation" width="660" cellspacing="0" cellpadding="0" style="max-width:660px;width:100%;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e5e5e0;">
           <tr>
-            <td style="background:#0f172a;padding:24px 24px 22px;color:#ffffff;">
-              <div style="font-size:12px;font-weight:700;color:#60a5fa;letter-spacing:0.06em;margin-bottom:6px;">
-                DAILY IT NEWS DIGEST ・ ${escapeHtml(dateInfo.dateLabelJa)}
+            <td style="background:#111827;padding:28px 28px 24px;color:#ffffff;">
+              <div style="font-size:12px;font-weight:700;color:#93c5fd;letter-spacing:0.04em;margin-bottom:8px;">
+                ${escapeHtml(ui.brandName.toUpperCase())} &middot; ${escapeHtml(dateInfo.dateLabel)}
               </div>
-              <h1 style="margin:0 0 10px;font-size:21px;line-height:1.35;color:#ffffff;">
-                グローバルIT業界 デイリーニュースまとめ
+              <h1 style="margin:0 0 12px;font-size:22px;line-height:1.35;color:#ffffff;font-weight:800;">
+                ${escapeHtml(ui.emailTitle)}
               </h1>
-              <p style="margin:0;font-size:13.5px;line-height:1.65;color:#cbd5e1;">
-                ${escapeHtml(digest.editorialIntroJa)}
+              <p style="margin:0;font-size:14px;line-height:1.68;color:#d1d5db;">
+                ${escapeHtml(digest.editorialIntro)}
               </p>
               ${ctaBlock}
             </td>
@@ -764,11 +1282,11 @@ function renderEmailHtml({ dateInfo, digest, grouped, dailyWebUrl, archiveWebUrl
           ${highlightsRows}
           ${categoryRows}
           <tr>
-            <td style="padding:18px 24px 22px;background:#f8fafc;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;line-height:1.6;">
-              ※ 本メール内のすべての記事リンク・媒体名は公式RSS/一次情報ソースから直接取得しています。<br />
+            <td style="padding:20px 28px 24px;background:#faf9f6;border-top:1px solid #e5e5e0;font-size:12px;color:#52525b;line-height:1.65;">
+              ${escapeHtml(ui.footerSourceNote)}<br />
               ${
                 dailyWebUrl
-                  ? `※ 当日レポート固定URL: <a href="${escapeHtml(dailyWebUrl)}" style="color:#2563eb;">${escapeHtml(dailyWebUrl)}</a>`
+                  ? `${escapeHtml(ui.footerEmailPermalink)}: <a href="${escapeHtml(dailyWebUrl)}" style="color:#1d4ed8;">${escapeHtml(dailyWebUrl)}</a>`
                   : ""
               }
             </td>
@@ -781,19 +1299,20 @@ function renderEmailHtml({ dateInfo, digest, grouped, dailyWebUrl, archiveWebUrl
 </html>`;
 }
 
-function renderPlainText({ dateInfo, digest, grouped, dailyWebUrl }) {
+function renderPlainText({ dateInfo, digest, grouped, locale, dailyWebUrl }) {
+  const ui = locale.ui;
   const lines = [
-    `Daily IT News — ${dateInfo.dateLabelJa}`,
-    dailyWebUrl ? `Web版レポート: ${dailyWebUrl}` : "",
+    `${ui.brandName} — ${dateInfo.dateLabel}`,
+    dailyWebUrl ? `${ui.openWebReport}: ${dailyWebUrl}` : "",
     "",
-    digest.editorialIntroJa,
+    digest.editorialIntro,
     "",
   ];
   for (const group of grouped) {
-    lines.push(`=== ${group.name_ja} ===`);
+    lines.push(`=== ${group.displayName} ===`);
     for (const item of group.items) {
-      lines.push(`- ${item.title_ja} [${item.source}]`);
-      lines.push(`  ${item.summary_ja}`);
+      lines.push(`- ${item.title} [${item.source}]`);
+      lines.push(`  ${item.summary}`);
       lines.push(`  ${item.url}`);
     }
     lines.push("");
@@ -807,11 +1326,12 @@ export function renderAllOutputs({
   config,
   digest,
   fetchStats,
+  locale,
   siteBaseUrl,
 }) {
   fs.mkdirSync(docsDir, { recursive: true });
 
-  const grouped = groupByCategory(digest.items, config.categories);
+  const grouped = groupByCategory(digest.items, config.categories, locale);
 
   const dailyFileName = `${dateInfo.dateSlug}.html`;
   const dailyFilePath = path.join(docsDir, dailyFileName);
@@ -823,6 +1343,7 @@ export function renderAllOutputs({
     digest,
     grouped,
     fetchStats,
+    locale,
     isIndex: false,
   });
   const indexHtml = renderWebReportHtml({
@@ -830,14 +1351,20 @@ export function renderAllOutputs({
     digest,
     grouped,
     fetchStats,
+    locale,
     isIndex: true,
   });
 
   fs.writeFileSync(dailyFilePath, dailyHtml, "utf8");
   fs.writeFileSync(indexFilePath, indexHtml, "utf8");
 
-  const archiveDates = listArchiveDates(docsDir);
-  const archiveHtml = renderArchiveHtml(archiveDates, dateInfo.dateSlug);
+  const archiveEntries = updateArchiveMetadata(docsDir, {
+    date: dateInfo.dateSlug,
+    count: digest.items.length,
+    lang: locale.code,
+    intro: digest.editorialIntro,
+  });
+  const archiveHtml = renderArchiveHtml(archiveEntries, dateInfo.dateSlug, locale);
   fs.writeFileSync(archiveFilePath, archiveHtml, "utf8");
 
   const dailyWebUrl = siteBaseUrl ? `${siteBaseUrl}/${dailyFileName}` : "";
@@ -847,6 +1374,7 @@ export function renderAllOutputs({
     dateInfo,
     digest,
     grouped,
+    locale,
     dailyWebUrl,
     archiveWebUrl,
   });
@@ -854,6 +1382,7 @@ export function renderAllOutputs({
     dateInfo,
     digest,
     grouped,
+    locale,
     dailyWebUrl,
   });
 
