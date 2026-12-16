@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#111827"/>
+  <rect x="36" y="36" width="440" height="440" rx="84" fill="none" stroke="#3b82f6" stroke-width="14" stroke-opacity="0.35"/>
+  <text x="256" y="318" text-anchor="middle" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="210" font-weight="800" letter-spacing="-10">IT</text>
+</svg>
