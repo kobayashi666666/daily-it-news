@@ -2,7 +2,7 @@ import { GoogleGenAI } from "@google/genai";
 
 const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 const FALLBACK_MODEL = "gemini-4-hydrogen";
-const API_TIMEOUT_MS = 60_000;
+const API_TIMEOUT_MS = 90_000;
 
 function withTimeout(promise, ms, label) {
   return new Promise((resolve, reject) => {
@@ -132,13 +132,20 @@ function buildWeeklySchema(locale) {
   };
 }
 
-function selectBalancedCandidates(candidates, categories, maxPerCategory = 8, maxTotal = 45) {
+function selectBalancedCandidates(candidates, categories, maxPerCategory = 6, maxTotal = 36) {
   const buckets = new Map(categories.map((c) => [c.id, []]));
+  const githubCountPerCat = new Map(categories.map((c) => [c.id, 0]));
+
   for (const item of candidates) {
     const bucket = buckets.get(item.category);
-    if (bucket && bucket.length < maxPerCategory) {
-      bucket.push(item);
+    if (!bucket || bucket.length >= maxPerCategory) continue;
+    // Cap GitHub repos to at most 2 per category so news media & official blogs stay dominant
+    if (item.isTrending) {
+      const ghCount = githubCountPerCat.get(item.category) || 0;
+      if (ghCount >= 2) continue;
+      githubCountPerCat.set(item.category, ghCount + 1);
     }
+    bucket.push(item);
   }
   const balanced = [];
   for (let i = 0; i < maxPerCategory; i++) {
@@ -157,38 +164,53 @@ function buildFallbackDigest(candidates, categories, locale, reason) {
   const validCatIds = new Set(categories.map((c) => c.id));
   const perCategoryLimit = 4;
   const buckets = new Map(categories.map((c) => [c.id, []]));
+  const ghPerCat = new Map(categories.map((c) => [c.id, 0]));
 
   for (const item of candidates) {
     const cat = validCatIds.has(item.category) ? item.category : "bigtech";
     const list = buckets.get(cat);
-    if (list.length < perCategoryLimit) {
-      list.push({
-        id: item.id,
-        category: cat,
-        impactTag: item.isTrending ? locale.ui.trendingLabel : "",
-        title: item.title,
-        originalTitle: item.title,
-        summary: (item.snippet || locale.ui.readOriginal).slice(0, 300),
-        url: item.url,
-        source: item.source,
-        region: item.region,
-        publishedAt: item.publishedAt,
-        watchlistMatches: item.watchlistMatches || [],
-        isTrending: Boolean(item.isTrending),
-      });
+    if (list.length >= perCategoryLimit) continue;
+    if (item.isTrending) {
+      const ghCount = ghPerCat.get(cat) || 0;
+      if (ghCount >= 2) continue;
+      ghPerCat.set(cat, ghCount + 1);
     }
+    list.push({
+      id: item.id,
+      category: cat,
+      impactTag: item.isTrending ? locale.ui.trendingLabel : "",
+      title: item.title,
+      originalTitle: item.title,
+      summary: (item.snippet || locale.ui.readOriginal).slice(0, 300),
+      url: item.url,
+      source: item.source,
+      region: item.region,
+      publishedAt: item.publishedAt,
+      watchlistMatches: item.watchlistMatches || [],
+      isTrending: Boolean(item.isTrending),
+    });
   }
 
   const allItems = categories.flatMap((c) => buckets.get(c.id));
-  const highlights = allItems.slice(0, 4).map((item) => ({
-    id: item.id,
-    headline: item.title,
-    reason: item.summary,
-    url: item.url,
-    source: item.source,
-    region: item.region,
-    category: item.category,
-  }));
+
+  // Pick highlights across DIFFERENT categories (preferring non-GitHub news first)
+  const highlights = [];
+  for (const cat of categories) {
+    if (highlights.length >= 4) break;
+    const list = buckets.get(cat.id) || [];
+    const pick = list.find((i) => !i.isTrending) || list[0];
+    if (pick) {
+      highlights.push({
+        id: pick.id,
+        headline: pick.title,
+        reason: pick.summary,
+        url: pick.url,
+        source: pick.source,
+        region: pick.region,
+        category: pick.category,
+      });
+    }
+  }
 
   return {
     mode: "fallback",
@@ -273,7 +295,7 @@ export async function summarizeWithGemini(candidates, config, locale) {
 
   const itemsById = new Map(candidates.map((item) => [item.id, item]));
   const validCatIds = new Set(config.categories.map((c) => c.id));
-  const balancedCandidates = selectBalancedCandidates(candidates, config.categories, 10, 55);
+  const balancedCandidates = selectBalancedCandidates(candidates, config.categories, 6, 36);
 
   const promptItems = balancedCandidates.map((item) => ({
     id: item.id,
@@ -283,7 +305,7 @@ export async function summarizeWithGemini(candidates, config, locale) {
     watchlist_hits: item.watchlistMatches || [],
     published_at: item.publishedAt,
     title: item.title,
-    snippet: (item.snippet || "").slice(0, 320),
+    snippet: (item.snippet || "").slice(0, 180),
   }));
 
   const systemInstruction = [
@@ -295,7 +317,7 @@ export async function summarizeWithGemini(candidates, config, locale) {
     "3. Deduplicate overlapping stories by choosing the most authoritative / primary source.",
     `4. TITLE TRANSLATION (CRITICAL): ${locale.promptStrictTranslationRule}`,
     `5. SUMMARY: ${locale.promptSummaryRule}`,
-    "6. Prioritize candidates with non-empty `watchlist_hits` when quality is high, and keep a balanced distribution across all 6 categories (ai, cloud, infra, security, dev, bigtech).",
+    "6. Keep a balanced distribution across all 6 categories (ai, cloud, infra, security, dev, bigtech). Highlights MUST span different categories and must NOT all be GitHub repositories.",
   ].join("\n");
 
   const userPrompt = [

@@ -28,12 +28,12 @@ settings:
   github_topic_radar:
     - label: "GitHub MCP Radar"
       query: "mcp server stars:>100"
-      category: "ai"
-      limit: 6
+      category: "dev"
+      limit: 4
     - label: "GitHub Skills Radar"
       query: "agent skills stars:>50"
-      category: "ai"
-      limit: 6
+      category: "dev"
+      limit: 4
   # 是否对缺少摘要的条目（如 Hacker News）按需抓取网页前 1500 字正文补全
   enable_content_enrichment: true
 
