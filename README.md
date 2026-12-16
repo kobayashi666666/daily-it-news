@@ -6,9 +6,9 @@
 ![Languages](https://img.shields.io/badge/i18n-JA%20%7C%20ZH%20%7C%20ZH--TW%20%7C%20EN%20%7C%20KO-0f172a)
 
 **零成本、全自动、多语言的全球 IT 行业每日资讯聚合与邮件推送系统。**  
-毎日朝 8:00 頃（JST）に、世界および日本の主要 IT メディア・公式ブログの一次情報（RSS）を自動収集し、Gemini API で翻訳・要約して **GitHub Pages（永続 HTML アーカイブ）** への公開と **Gmail への HTML メール配信** を行います。
+每天早上 8:00 左右（JST）自动抓取全球与日本主流 IT 权威媒体及官方博客的 RSS 一次信息，通过 Gemini API 完成筛选、分类与翻译摘要，自动发布到 **GitHub Pages（永久 HTML 归档）** 并通过 **Gmail 发送 HTML 日报邮件**。
 
-> 🔗 **Live Demo（最新レポート）**: https://kobayashi666666.github.io/daily-it-news/
+> 🔗 **在线演示（最新一期）**: https://kobayashi666666.github.io/daily-it-news/
 
 ---
 

@@ -16,6 +16,7 @@ const ICONS = {
   globe: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>`,
   clock: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
   clear: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
+  check: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`,
 };
 
 function escapeHtml(str) {
@@ -845,11 +846,10 @@ function renderWebReportHtml({ dateInfo, digest, grouped, fetchStats, locale, is
         <span class="brand-name">${escapeHtml(ui.brandName)}</span>
       </a>
       <nav class="masthead-nav" aria-label="Primary">
-        ${
-          isIndex
-            ? `<a class="nav-btn" href="${permalinkHref}">${ICONS.link}<span>${escapeHtml(ui.permalink)}</span></a>`
-            : `<a class="nav-btn" href="index.html">${ICONS.arrowLeft}<span>${escapeHtml(ui.latestLink)}</span></a>`
-        }
+        <a class="nav-btn" id="latestEditionBtn" href="index.html" style="display:none;">${ICONS.arrowLeft}<span>${escapeHtml(ui.latestLink)}</span></a>
+        <button class="nav-btn" id="copyPermalinkBtn" type="button" data-slug="${escapeHtml(dateInfo.dateSlug)}" data-label="${escapeHtml(ui.copyLink)}" data-copied="${escapeHtml(ui.copiedLink)}">
+          ${ICONS.link}<span class="copy-label">${escapeHtml(ui.copyLink)}</span>
+        </button>
         <a class="nav-btn" href="archive.html">${ICONS.archive}<span>${escapeHtml(ui.archiveLink)}</span></a>
         <button class="nav-btn icon-btn" id="themeToggle" type="button" aria-label="${escapeHtml(ui.themeToggleLabel)}" title="${escapeHtml(ui.themeToggleLabel)}">
           ${ICONS.sunMoon}
@@ -922,6 +922,40 @@ function renderWebReportHtml({ dateInfo, digest, grouped, fetchStats, locale, is
       }
 
       document.getElementById("themeToggle").addEventListener("click", toggleTheme);
+
+      // Copy permanent date URL with clear visual confirmation
+      const copyBtn = document.getElementById("copyPermalinkBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          const slug = copyBtn.getAttribute("data-slug");
+          const permalink = new URL(slug + ".html", window.location.href).href;
+          try {
+            await navigator.clipboard.writeText(permalink);
+            const labelEl = copyBtn.querySelector(".copy-label");
+            const original = copyBtn.getAttribute("data-label");
+            labelEl.textContent = copyBtn.getAttribute("data-copied");
+            setTimeout(() => {
+              labelEl.textContent = original;
+            }, 1800);
+          } catch {
+            window.location.href = permalink;
+          }
+        });
+      }
+
+      // Show "Latest Edition" button ONLY when viewing an older archived date
+      const latestBtn = document.getElementById("latestEditionBtn");
+      const currentSlug = copyBtn ? copyBtn.getAttribute("data-slug") : "";
+      if (latestBtn && currentSlug) {
+        fetch("archive.json", { cache: "no-store" })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((list) => {
+            if (Array.isArray(list) && list.length > 0 && list[0].date && list[0].date !== currentSlug) {
+              latestBtn.style.display = "inline-flex";
+            }
+          })
+          .catch(() => {});
+      }
 
       const progressEl = document.getElementById("readingProgress");
       window.addEventListener("scroll", () => {
