@@ -43,6 +43,7 @@ jobs:
       - name: Fetch, summarize, render HTML & send Gmail
         env:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
           DIGEST_LANGUAGE: ${{ inputs.language || secrets.DIGEST_LANGUAGE || vars.DIGEST_LANGUAGE || 'ja' }}

@@ -273,7 +273,7 @@ export async function summarizeWithGemini(candidates, config, locale) {
 
   const itemsById = new Map(candidates.map((item) => [item.id, item]));
   const validCatIds = new Set(config.categories.map((c) => c.id));
-  const balancedCandidates = selectBalancedCandidates(candidates, config.categories, 8, 45);
+  const balancedCandidates = selectBalancedCandidates(candidates, config.categories, 10, 55);
 
   const promptItems = balancedCandidates.map((item) => ({
     id: item.id,

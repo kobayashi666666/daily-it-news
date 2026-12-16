@@ -15,7 +15,7 @@
 ## ✨ 核心特性 / Key Features
 
 - **完全 0 成本云端托管**：基于 GitHub Actions（定时运行）+ GitHub Pages（静态网页托管）+ Gemini API Free Tier + Gmail SMTP，无需购买服务器或域名。
-- **26+ 全球与日本权威 IT 一次信息源 + GitHub Trending + 按需正文补全**：覆盖 **AI / LLM**、**Cloud / AWS**、**Infra / Linux**、**Security**、**Dev / OSS**、**Big Tech** 六大领域，每日同步抓取 GitHub Trending 热门开源榜，并对缺少摘要的条目（如 Hacker News）按需提取网页正文前 1,500 字提升总结深度。
+- **26+ 全球与日本权威 IT 一次信息源 + GitHub Trending & MCP/Skills 开源雷达 + 按需正文补全**：覆盖 **AI / LLM**、**Cloud / AWS**、**Infra / Linux**、**Security**、**Dev / OSS**、**Big Tech** 六大领域，每日抓取 **GitHub Trending 前 12** 热门仓库与 **MCP / Agent Skills 专题雷达**，并对缺少摘要的条目（如 Hacker News）按需提取网页正文前 1,500 字提升总结深度。
 - **关注关键词置顶（Watchlist）+ 周日趋势周报（Weekly Recap）**：在 `config/feeds.yaml` 自定义关注关键词（如 `AWS`、`Linux`、`Kubernetes`、`LLM`、`MCP`），命中文章自动置顶并高亮；每周日 08:30 自动汇总过去 7 天精华生成趋势周报 `docs/weekly-YYYY-Www.html` 并发送 `[Weekly IT]` 邮件。
 - **PWA 手机 App 化 + 跨全历史秒搜 + 本站 RSS 2.0**：
   - 手机浏览器添加到主屏幕即变成独立全屏 App，支持 Service Worker 离线阅读（地铁通勤没网也能看）。

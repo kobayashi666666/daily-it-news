@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
 import { resolveLocale, formatDateInfo } from "./i18n.js";
 import { fetchAllFeeds, loadSeenUrls, saveSeenUrls } from "./fetcher.js";
-import { fetchGitHubTrending } from "./trending.js";
+import { fetchGitHubTrending, fetchGitHubTopicRadar } from "./trending.js";
 import { updateFeedHealth, hasAlreadyDelivered, recordDelivery } from "./health.js";
 import { summarizeWithGemini, summarizeWeeklyWithGemini } from "./summarizer.js";
 import { renderAllOutputs, renderWeeklyOutputs, loadRecentSearchItems } from "./renderer.js";
@@ -99,13 +99,18 @@ async function runDaily({ config, locale, dateInfo, docsDir, siteBaseUrl, isDryR
   const retentionDays = config.settings?.seen_retention_days ?? 14;
   const seenMap = isDryRun ? {} : loadSeenUrls(seenPath, retentionDays);
 
-  // 1. Optional GitHub Trending + 26 RSS feeds
+  // 1. Optional GitHub Trending + MCP/Skills Topic Radar + 26 RSS feeds
   let trendingItems = [];
   if (config.settings?.enable_github_trending !== false) {
-    const trendingLimit = config.settings?.github_trending_limit ?? 5;
+    const trendingLimit = config.settings?.github_trending_limit ?? 12;
     const trendingRes = await fetchGitHubTrending(trendingLimit);
-    trendingItems = trendingRes.items;
-    console.log(`[trending] GitHub Trending OK=${trendingRes.ok}, repos=${trendingItems.length}`);
+    trendingItems.push(...trendingRes.items);
+    console.log(`[trending] GitHub Trending OK=${trendingRes.ok}, repos=${trendingRes.items.length}`);
+  }
+  if (config.settings?.enable_github_topic_radar !== false && config.settings?.github_topic_radar?.length) {
+    const radarRes = await fetchGitHubTopicRadar(config.settings.github_topic_radar);
+    trendingItems.push(...radarRes.items);
+    console.log(`[trending] GitHub MCP/Skills Radar repos=${radarRes.items.length}`);
   }
 
   const { items: candidates, stats } = await fetchAllFeeds(config, seenMap, trendingItems);

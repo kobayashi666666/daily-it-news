@@ -22,7 +22,18 @@ settings:
   health_alert_threshold_days: 3
   # 是否启用 GitHub Trending 每日热门开源项目抓取
   enable_github_trending: true
-  github_trending_limit: 5
+  github_trending_limit: 12
+  # 是否启用 GitHub 热门专题雷达（专门追踪最近爆火的 MCP / Agent Skills 开源项目）
+  enable_github_topic_radar: true
+  github_topic_radar:
+    - label: "GitHub MCP Radar"
+      query: "mcp server stars:>100"
+      category: "ai"
+      limit: 6
+    - label: "GitHub Skills Radar"
+      query: "agent skills stars:>50"
+      category: "ai"
+      limit: 6
   # 是否对缺少摘要的条目（如 Hacker News）按需抓取网页前 1500 字正文补全
   enable_content_enrichment: true
 
@@ -41,6 +52,8 @@ watchlist:
   - OpenAI
   - Agent
   - MCP
+  - Model Context Protocol
+  - Skills
   - RAG
 
 categories:
