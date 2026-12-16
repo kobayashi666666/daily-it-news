@@ -8,7 +8,12 @@ import { fetchAllFeeds, loadSeenUrls, saveSeenUrls } from "./fetcher.js";
 import { fetchGitHubTrending, fetchGitHubTopicRadar } from "./trending.js";
 import { updateFeedHealth, hasAlreadyDelivered, recordDelivery } from "./health.js";
 import { summarizeWithGemini, summarizeWeeklyWithGemini } from "./summarizer.js";
-import { renderAllOutputs, renderWeeklyOutputs, loadRecentSearchItems } from "./renderer.js";
+import {
+  renderAllOutputs,
+  renderWeeklyOutputs,
+  loadRecentSearchItems,
+  computeWeeklyAnalytics,
+} from "./renderer.js";
 import { writePwaAssets } from "./pwa.js";
 import { sendDigestEmail } from "./mailer.js";
 
@@ -52,8 +57,9 @@ async function runWeekly({ config, locale, dateInfo, docsDir, siteBaseUrl, isDry
   }
 
   const weekly = await summarizeWeeklyWithGemini(recentItems, locale);
+  const analytics = computeWeeklyAnalytics(recentItems, config.categories || [], locale);
   console.log(
-    `[weekly] Mode=${weekly.mode}, trends=${weekly.trends.length}, topPicks=${weekly.topPicks.length}`
+    `[weekly] Mode=${weekly.mode}, trends=${weekly.trends.length}, topPicks=${weekly.topPicks.length}, categories=${analytics.categoryBreakdown.length}`
   );
 
   writePwaAssets(docsDir, locale);
@@ -64,6 +70,7 @@ async function runWeekly({ config, locale, dateInfo, docsDir, siteBaseUrl, isDry
     weekly,
     locale,
     siteBaseUrl,
+    analytics,
   });
   console.log(`[weekly] Generated weekly report: ${rendered.weeklyFilePath}`);
 
@@ -115,7 +122,7 @@ async function runDaily({ config, locale, dateInfo, docsDir, siteBaseUrl, isDryR
 
   const { items: candidates, stats } = await fetchAllFeeds(config, seenMap, trendingItems);
   console.log(
-    `[fetcher] Feeds OK: ${stats.succeededFeeds}/${stats.totalFeeds}, fresh articles: ${candidates.length}, enriched: ${stats.enrichedCount ?? 0}`
+    `[fetcher] Feeds OK: ${stats.succeededFeeds}/${stats.totalFeeds}, fresh articles: ${candidates.length}, muted: ${stats.mutedCount ?? 0}, enriched: ${stats.enrichedCount ?? 0}`
   );
   if (stats.failedFeeds.length) {
     console.warn(
@@ -124,15 +131,16 @@ async function runDaily({ config, locale, dateInfo, docsDir, siteBaseUrl, isDryR
     );
   }
 
-  // 2. Feed Health Guard (track consecutive failures across days)
+  // 2. Feed Health Guard (track consecutive failures, uptime, and contribution telemetry)
   const healthPath = path.join(ROOT_DIR, "data", "feed_health.json");
   const alertThreshold = config.settings?.health_alert_threshold_days ?? 3;
-  const { alerts: healthAlerts } = updateFeedHealth(
+  const { state: feedHealthState, alerts: healthAlerts } = updateFeedHealth(
     healthPath,
     config.feeds,
     stats.failedFeeds,
     alertThreshold,
-    !isDryRun
+    !isDryRun,
+    stats.feedDetails
   );
   if (healthAlerts.length) {
     console.warn(
@@ -158,6 +166,7 @@ async function runDaily({ config, locale, dateInfo, docsDir, siteBaseUrl, isDryR
     locale,
     siteBaseUrl,
     healthAlerts,
+    feedHealthState,
   });
 
   console.log(`[renderer] Generated web report: ${rendered.dailyFilePath}`);

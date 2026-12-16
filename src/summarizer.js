@@ -132,23 +132,35 @@ function buildWeeklySchema(locale) {
   };
 }
 
-function selectBalancedCandidates(candidates, categories, maxPerCategory = 6, maxTotal = 36) {
+export function selectBalancedCandidates(
+  candidates,
+  categories,
+  maxPerCategory = 6,
+  maxTotal = 36,
+  categoryQuotas = null,
+  maxGithubPerCategory = 2
+) {
   const buckets = new Map(categories.map((c) => [c.id, []]));
   const githubCountPerCat = new Map(categories.map((c) => [c.id, 0]));
+  const quotaFor = (catId) => {
+    const q = categoryQuotas && Number(categoryQuotas[catId]);
+    return Number.isFinite(q) && q > 0 ? q : maxPerCategory;
+  };
+  const maxQuota = Math.max(maxPerCategory, ...categories.map((c) => quotaFor(c.id)));
 
   for (const item of candidates) {
     const bucket = buckets.get(item.category);
-    if (!bucket || bucket.length >= maxPerCategory) continue;
-    // Cap GitHub repos to at most 2 per category so news media & official blogs stay dominant
+    if (!bucket || bucket.length >= quotaFor(item.category)) continue;
+    // Cap GitHub repos per category so news media & official blogs stay dominant
     if (item.isTrending) {
       const ghCount = githubCountPerCat.get(item.category) || 0;
-      if (ghCount >= 2) continue;
+      if (ghCount >= maxGithubPerCategory) continue;
       githubCountPerCat.set(item.category, ghCount + 1);
     }
     bucket.push(item);
   }
   const balanced = [];
-  for (let i = 0; i < maxPerCategory; i++) {
+  for (let i = 0; i < maxQuota; i++) {
     for (const cat of categories) {
       const list = buckets.get(cat.id);
       if (list && list[i]) {
@@ -295,7 +307,16 @@ export async function summarizeWithGemini(candidates, config, locale) {
 
   const itemsById = new Map(candidates.map((item) => [item.id, item]));
   const validCatIds = new Set(config.categories.map((c) => c.id));
-  const balancedCandidates = selectBalancedCandidates(candidates, config.categories, 6, 36);
+  const categoryQuotas = config.settings?.category_quotas || null;
+  const maxGithubPerCat = config.settings?.max_github_per_category ?? 2;
+  const balancedCandidates = selectBalancedCandidates(
+    candidates,
+    config.categories,
+    6,
+    36,
+    categoryQuotas,
+    maxGithubPerCat
+  );
 
   const promptItems = balancedCandidates.map((item) => ({
     id: item.id,

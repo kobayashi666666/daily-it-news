@@ -1,6 +1,6 @@
 {
   "name": "daily-it-news",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "description": "Zero-cost Global & Japan Daily/Weekly IT News Digest with Watchlist, GitHub Trending, Full-History Search, PWA Offline Support, Feed Health Guard, and Gmail HTML Delivery",
   "type": "module",
   "scripts": {

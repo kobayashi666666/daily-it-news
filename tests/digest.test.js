@@ -12,18 +12,24 @@ import {
   titleSimilarity,
   deduplicateItems,
   matchWatchlist,
+  matchesMuteKeywords,
   loadSeenUrls,
   saveSeenUrls,
 } from "../src/fetcher.js";
 import { parseGitHubTrendingHtml } from "../src/trending.js";
 import { updateFeedHealth, hasAlreadyDelivered, recordDelivery } from "../src/health.js";
 import { writePwaAssets } from "../src/pwa.js";
-import { summarizeWithGemini, summarizeWeeklyWithGemini } from "../src/summarizer.js";
+import {
+  summarizeWithGemini,
+  summarizeWeeklyWithGemini,
+  selectBalancedCandidates,
+} from "../src/summarizer.js";
 import {
   renderAllOutputs,
   renderWeeklyOutputs,
   updateSearchIndex,
   loadRecentSearchItems,
+  computeWeeklyAnalytics,
 } from "../src/renderer.js";
 
 test("i18n: resolves supported locales, aliases, and safe fallback", () => {
@@ -290,6 +296,132 @@ test("renderer & pwa: escapes XSS, builds daily, weekly, search-index, feed.xml,
     const archiveHtml = fs.readFileSync(path.join(tmpDir, "archive.html"), "utf8");
     assert.ok(archiveHtml.includes("historySearchInput"));
     assert.ok(archiveHtml.includes("weekly-2026-W51.html"));
+    assert.ok(archiveHtml.includes("feedStatusPanel"));
+    assert.ok(dailyHtml.includes("exportBookmarksBtn"));
+    assert.ok(dailyHtml.includes("unreadToggleChip"));
+    assert.ok(dailyHtml.includes("shortcutsPopover"));
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("v4.0: mute keywords, category quotas, status.json telemetry, and weekly analytics charts", () => {
+  // 1. Mute keyword matching
+  assert.equal(matchesMuteKeywords("[PR] Cloud Vendor Webinar Invite", ["[PR]", "Webinar"]), true);
+  assert.equal(matchesMuteKeywords("新製品発表の広告タイアップ記事", ["広告", "Sponsored"]), true);
+  assert.equal(matchesMuteKeywords("Linux 7.4 Kernel Scheduler Deep Dive", ["[PR]", "Sponsored", "広告"]), false);
+
+  // 2. Category quotas and GitHub trending cap
+  const categories = [
+    { id: "ai", short_ja: "AI / LLM", accent: "#2563eb" },
+    { id: "cloud", short_ja: "Cloud / AWS", accent: "#0891b2" },
+  ];
+  const candidates = [
+    { id: "a1", category: "ai", isTrending: true },
+    { id: "a2", category: "ai", isTrending: true },
+    { id: "a3", category: "ai", isTrending: true },
+    { id: "a4", category: "ai", isTrending: false },
+    { id: "a5", category: "ai", isTrending: false },
+    { id: "c1", category: "cloud", isTrending: false },
+    { id: "c2", category: "cloud", isTrending: false },
+    { id: "c3", category: "cloud", isTrending: false },
+  ];
+  const selected = selectBalancedCandidates(candidates, categories, 6, 36, { ai: 3, cloud: 1 }, 1);
+  const aiSelected = selected.filter((i) => i.category === "ai");
+  const cloudSelected = selected.filter((i) => i.category === "cloud");
+  assert.equal(aiSelected.length, 3);
+  assert.equal(aiSelected.filter((i) => i.isTrending).length, 1);
+  assert.equal(cloudSelected.length, 1);
+
+  // 3. Health telemetry + status.json + weekly analytics charts
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "daily-it-v4-"));
+  try {
+    const locale = resolveLocale("ja");
+    const dateInfo = formatDateInfo(locale, "Asia/Tokyo", new Date("2026-12-16T00:00:00Z"));
+    const healthFile = path.join(tmpDir, "feed_health.json");
+    const feeds = [
+      { name: "AWS News Blog", category: "cloud", region: "Global" },
+      { name: "Red Hat Blog", category: "infra", region: "Global" },
+    ];
+    const healthRes = updateFeedHealth(
+      healthFile,
+      feeds,
+      [{ name: "Red Hat Blog", error: "HTTP 503" }],
+      3,
+      true,
+      [
+        { name: "AWS News Blog", ok: true, fetchedCount: 5, durationMs: 320 },
+        { name: "Red Hat Blog", ok: false, fetchedCount: 0, durationMs: 1200 },
+      ]
+    );
+    assert.equal(healthRes.state["AWS News Blog"].lastFetchedCount, 5);
+    assert.equal(healthRes.state["AWS News Blog"].lastDurationMs, 320);
+
+    const docsDir = path.join(tmpDir, "docs");
+    renderAllOutputs({
+      docsDir,
+      dateInfo,
+      config: { settings: { search_index_retention_days: 180 }, categories, feeds },
+      digest: {
+        mode: "ai",
+        modelUsed: "gemini-3.5-flash-lite",
+        editorialIntro: "テスト",
+        highlights: [],
+        items: [
+          {
+            id: "i1",
+            category: "cloud",
+            title: "AWS 新機能",
+            originalTitle: "AWS New Feature",
+            summary: "概要",
+            url: "https://aws.amazon.com/1",
+            source: "AWS News Blog",
+            region: "Global",
+            publishedAt: "2026-12-16T01:00:00.000Z",
+            watchlistMatches: ["AWS", "Kubernetes"],
+          },
+        ],
+      },
+      fetchStats: { succeededFeeds: 1, totalFeeds: 2 },
+      locale,
+      siteBaseUrl: "https://example.github.io/daily-it-news",
+      healthAlerts: [],
+      feedHealthState: healthRes.state,
+    });
+
+    const statusJson = JSON.parse(fs.readFileSync(path.join(docsDir, "status.json"), "utf8"));
+    assert.equal(statusJson.totalFeeds, 2);
+    assert.equal(statusJson.healthyFeeds, 1);
+    assert.equal(statusJson.failingFeeds, 1);
+
+    const analytics = computeWeeklyAnalytics(
+      [
+        { category: "cloud", watchlist: ["AWS", "Kubernetes"] },
+        { category: "ai", watchlist: ["AWS", "Claude"] },
+        { category: "ai", watchlist: ["Claude"] },
+      ],
+      categories,
+      locale
+    );
+    assert.equal(analytics.totalItems, 3);
+    assert.equal(analytics.categoryBreakdown[0].id, "ai");
+    assert.equal(analytics.categoryBreakdown[0].pct, 67);
+    assert.equal(analytics.topKeywords[0].keyword, "AWS");
+    assert.equal(analytics.topKeywords[0].count, 2);
+
+    const weeklyOut = renderWeeklyOutputs({
+      docsDir,
+      weekSlug: "2026-W51",
+      dateInfo,
+      weekly: { weeklyIntro: "総括", trends: [], topPicks: [] },
+      locale,
+      siteBaseUrl: "https://example.github.io/daily-it-news",
+      analytics,
+    });
+    const weeklyHtml = fs.readFileSync(weeklyOut.weeklyFilePath, "utf8");
+    assert.ok(weeklyHtml.includes("analytics-grid"));
+    assert.ok(weeklyHtml.includes("Claude"));
+    assert.ok(weeklyOut.emailHtml.includes("AI / LLM"));
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

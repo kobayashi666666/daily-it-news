@@ -194,6 +194,7 @@ async function fetchXmlWithRetry(url, retries = 1) {
 }
 
 async function fetchSingleFeed(feedConfig, cutoffMs, maxItems) {
+  const startedAt = Date.now();
   try {
     const xml = await fetchXmlWithRetry(feedConfig.url, 1);
     const parsed = await parser.parseString(xml);
@@ -230,9 +231,22 @@ async function fetchSingleFeed(feedConfig, cutoffMs, maxItems) {
 
       if (items.length >= maxItems) break;
     }
-    return { feed: feedConfig.name, ok: true, items };
+    return {
+      feed: feedConfig.name,
+      ok: true,
+      items,
+      fetchedCount: items.length,
+      durationMs: Date.now() - startedAt,
+    };
   } catch (err) {
-    return { feed: feedConfig.name, ok: false, error: err.message, items: [] };
+    return {
+      feed: feedConfig.name,
+      ok: false,
+      error: err.message,
+      items: [],
+      fetchedCount: 0,
+      durationMs: Date.now() - startedAt,
+    };
   }
 }
 
@@ -277,6 +291,14 @@ export function matchWatchlist(text, watchlist = []) {
     }
   }
   return matched;
+}
+
+/**
+ * Check if article text matches any user-configured mute keywords (sponsored/PR/webinar noise).
+ */
+export function matchesMuteKeywords(text, muteKeywords = []) {
+  if (!text || !Array.isArray(muteKeywords) || muteKeywords.length === 0) return false;
+  return matchWatchlist(text, muteKeywords).length > 0;
 }
 
 /**
@@ -339,6 +361,7 @@ export async function fetchAllFeeds(config, seenMap = {}, extraItems = []) {
   const maxPerFeed = config.settings?.max_items_per_feed ?? 6;
   const concurrency = config.settings?.fetch_concurrency ?? 8;
   const watchlist = config.watchlist || [];
+  const muteKeywords = config.mute_keywords || [];
   const cutoffMs = Date.now() - lookbackHours * 60 * 60 * 1000;
 
   const results = await mapWithConcurrency(config.feeds, concurrency, (feed) =>
@@ -349,10 +372,19 @@ export async function fetchAllFeeds(config, seenMap = {}, extraItems = []) {
     totalFeeds: config.feeds.length,
     succeededFeeds: 0,
     failedFeeds: [],
+    mutedCount: 0,
+    feedDetails: [],
   };
 
   const collected = [...extraItems];
   for (const res of results) {
+    stats.feedDetails.push({
+      name: res.feed,
+      ok: res.ok,
+      fetchedCount: res.fetchedCount ?? res.items.length,
+      durationMs: res.durationMs ?? null,
+      error: res.error || null,
+    });
     if (res.ok) {
       stats.succeededFeeds += 1;
       collected.push(...res.items);
@@ -361,19 +393,26 @@ export async function fetchAllFeeds(config, seenMap = {}, extraItems = []) {
     }
   }
 
-  // Tag watchlist hits and sort watchlist hits slightly higher within fresh articles
+  // Filter out muted/sponsored items before watchlist scoring
+  const unmuted = [];
   for (const item of collected) {
-    item.watchlistMatches = matchWatchlist(`${item.title} ${item.snippet || ""}`, watchlist);
+    const combinedText = `${item.title} ${item.snippet || ""}`;
+    if (matchesMuteKeywords(combinedText, muteKeywords)) {
+      stats.mutedCount += 1;
+      continue;
+    }
+    item.watchlistMatches = matchWatchlist(combinedText, watchlist);
+    unmuted.push(item);
   }
 
-  collected.sort((a, b) => {
+  unmuted.sort((a, b) => {
     const aHit = a.watchlistMatches.length > 0 ? 1 : 0;
     const bHit = b.watchlistMatches.length > 0 ? 1 : 0;
     if (aHit !== bHit) return bHit - aHit;
     return (b.publishedMs || 0) - (a.publishedMs || 0);
   });
 
-  const deduped = deduplicateItems(collected, seenMap);
+  const deduped = deduplicateItems(unmuted, seenMap);
 
   if (config.settings?.enable_content_enrichment !== false) {
     stats.enrichedCount = await enrichSparseSnippets(deduped, 10);
