@@ -1,0 +1,67 @@
+name: Weekly IT Trend Recap
+
+on:
+  schedule:
+    # UTC 土曜 23:30 = 日本時間 (JST) 毎週日曜 08:30 実行
+    - cron: "30 23 * * 6"
+  workflow_dispatch:
+    inputs:
+      language:
+        description: "出力言語 / Output Language (未指定時は設定値または ja)"
+        required: false
+        type: choice
+        options:
+          - ""
+          - ja
+          - zh
+          - zh-TW
+          - en
+          - ko
+
+permissions:
+  contents: write
+
+jobs:
+  weekly-recap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Synthesize Weekly Trend Recap & send Gmail
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          DIGEST_LANGUAGE: ${{ inputs.language || secrets.DIGEST_LANGUAGE || vars.DIGEST_LANGUAGE || 'ja' }}
+          DIGEST_TIMEZONE: ${{ secrets.DIGEST_TIMEZONE || vars.DIGEST_TIMEZONE || 'Asia/Tokyo' }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
+          SITE_BASE_URL: ${{ secrets.SITE_BASE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+        run: npm run weekly
+
+      - name: Commit & push weekly archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/ data/
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            WEEK_JST=$(TZ=Asia/Tokyo date +'%G-W%V')
+            git commit -m "chore(weekly): publish weekly IT trend recap for ${WEEK_JST}"
+            git push
+          fi

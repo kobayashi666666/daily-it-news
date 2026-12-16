@@ -16,6 +16,32 @@ settings:
   target_total_items: 20
   # 历史去重记录保留天数
   seen_retention_days: 14
+  # 全历史搜索索引保留天数
+  search_index_retention_days: 180
+  # 源站连续失败达到该天数时在邮件底部给出健康提醒
+  health_alert_threshold_days: 3
+  # 是否启用 GitHub Trending 每日热门开源项目抓取
+  enable_github_trending: true
+  github_trending_limit: 5
+  # 是否对缺少摘要的条目（如 Hacker News）按需抓取网页前 1500 字正文补全
+  enable_content_enrichment: true
+
+# 关注关键词（命中文章会在分类内自动置顶并显示专属注目徽章）
+watchlist:
+  - AWS
+  - Linux
+  - RHEL
+  - Kubernetes
+  - Docker
+  - Terraform
+  - Cloudflare
+  - LLM
+  - Gemini
+  - Claude
+  - OpenAI
+  - Agent
+  - MCP
+  - RAG
 
 categories:
   - id: ai

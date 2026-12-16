@@ -69,6 +69,75 @@ function groupByCategory(items, categories, locale) {
 }
 
 /**
+ * Estimate reading time in minutes based on total character count (tuned for CJK + English).
+ */
+function estimateReadingMinutes(digest) {
+  const charCount =
+    (digest.editorialIntro || "").length +
+    (digest.items || []).reduce(
+      (sum, item) => sum + (item.title || "").length + (item.summary || "").length,
+      0
+    );
+  return Math.max(1, Math.round(charCount / 450));
+}
+
+/**
+ * Maintain incremental full-history search index in docs/search-index.json (up to retentionDays).
+ */
+export function updateSearchIndex(docsDir, dateSlug, items, retentionDays = 180) {
+  const indexPath = path.join(docsDir, "search-index.json");
+  let existing = [];
+  if (fs.existsSync(indexPath)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(indexPath, "utf8"));
+      if (Array.isArray(parsed)) existing = parsed;
+    } catch {
+      existing = [];
+    }
+  }
+
+  const cutoffDate = new Date(Date.now() - retentionDays * 24 * 60 * 60 * 1000)
+    .toISOString()
+    .slice(0, 10);
+
+  // Replace current date's entries cleanly and prune expired dates
+  const kept = existing.filter((entry) => entry.date && entry.date !== dateSlug && entry.date >= cutoffDate);
+  const fresh = items.map((item) => ({
+    date: dateSlug,
+    category: item.category,
+    source: item.source,
+    region: item.region,
+    title: item.title,
+    originalTitle: item.originalTitle || "",
+    summary: (item.summary || "").slice(0, 260),
+    url: item.url,
+    watchlist: item.watchlistMatches || [],
+  }));
+
+  const merged = [...fresh, ...kept].sort((a, b) => (a.date < b.date ? 1 : -1));
+  fs.writeFileSync(indexPath, JSON.stringify(merged, null, 2) + "\n", "utf8");
+  return merged;
+}
+
+/**
+ * Load past N days of archived items from docs/search-index.json for Weekly Recap.
+ */
+export function loadRecentSearchItems(docsDir, days = 7) {
+  const indexPath = path.join(docsDir, "search-index.json");
+  if (!fs.existsSync(indexPath)) return [];
+  try {
+    const parsed = JSON.parse(fs.readFileSync(indexPath, "utf8"));
+    if (!Array.isArray(parsed)) return [];
+    const cutoffDate = new Date(Date.now() - days * 24 * 60 * 60 * 1000)
+      .toISOString()
+      .slice(0, 10);
+    return parsed.filter((item) => item.date && item.date >= cutoffDate);
+  } catch {
+    return [];
+  }
+}
+
+/**
  * Maintain structured archive metadata in docs/archive.json alongside HTML files.
  */
 function updateArchiveMetadata(docsDir, currentEntry) {
@@ -83,25 +152,37 @@ function updateArchiveMetadata(docsDir, currentEntry) {
     }
   }
 
-  // Merge any pre-existing YYYY-MM-DD.html files not yet in metadata
-  const htmlDates = fs
+  const htmlEntries = fs
     .readdirSync(docsDir)
     .map((f) => {
-      const m = f.match(/^(\d{4}-\d{2}-\d{2})\.html$/);
-      return m ? m[1] : null;
+      const dm = f.match(/^(\d{4}-\d{2}-\d{2})\.html$/);
+      if (dm) return { id: dm[1], date: dm[1], file: f, type: "daily" };
+      const wm = f.match(/^(weekly-\d{4}-W\d{2})\.html$/);
+      if (wm) return { id: wm[1], date: wm[1].replace("weekly-", ""), file: f, type: "weekly" };
+      return null;
     })
     .filter(Boolean);
 
-  const byDate = new Map(existing.map((e) => [e.date, e]));
-  for (const d of htmlDates) {
-    if (!byDate.has(d)) {
-      byDate.set(d, { date: d, count: null, lang: null, intro: "" });
+  const byKey = new Map(
+    existing.map((e) => {
+      const type = e.type || "daily";
+      const file = e.file || `${e.date}.html`;
+      return [`${type}:${e.date}`, { ...e, type, file }];
+    })
+  );
+
+  for (const h of htmlEntries) {
+    const key = `${h.type}:${h.date}`;
+    if (!byKey.has(key)) {
+      byKey.set(key, { date: h.date, file: h.file, type: h.type, count: null, lang: null, intro: "" });
     }
   }
 
-  byDate.set(currentEntry.date, currentEntry);
+  const curType = currentEntry.type || "daily";
+  const curFile = currentEntry.file || `${currentEntry.date}.html`;
+  byKey.set(`${curType}:${currentEntry.date}`, { ...currentEntry, type: curType, file: curFile });
 
-  const sorted = Array.from(byDate.values()).sort((a, b) => (a.date < b.date ? 1 : -1));
+  const sorted = Array.from(byKey.values()).sort((a, b) => (a.date < b.date ? 1 : -1));
   fs.writeFileSync(metaPath, JSON.stringify(sorted, null, 2) + "\n", "utf8");
   return sorted;
 }
@@ -175,12 +256,15 @@ function renderWebReportHtml({ dateInfo, digest, grouped, fetchStats, locale, is
               const showOriginal =
                 item.originalTitle &&
                 item.originalTitle.trim().toLowerCase() !== item.title.trim().toLowerCase();
-              const searchBlob = `${item.title} ${item.originalTitle || ""} ${item.summary} ${item.source} ${item.region}`.toLowerCase();
+              const hasWatchlist = Array.isArray(item.watchlistMatches) && item.watchlistMatches.length > 0;
+              const searchBlob = `${item.title} ${item.originalTitle || ""} ${item.summary} ${item.source} ${item.region} ${(item.watchlistMatches || []).join(" ")} ${item.impactTag || ""}`.toLowerCase();
               return `
-            <article class="article-card" data-search="${escapeHtml(searchBlob)}">
+            <article class="article-card${hasWatchlist ? " is-watched" : ""}" data-search="${escapeHtml(searchBlob)}">
               <div class="meta-row">
                 <span class="source-badge" style="--badge-color:${escapeHtml(group.accent)};--badge-bg:${escapeHtml(group.bg_soft)}">${escapeHtml(item.source)}</span>
                 <span class="region-badge">${escapeHtml(item.region)}</span>
+                ${item.impactTag ? `<span class="impact-badge">${escapeHtml(item.impactTag)}</span>` : ""}
+                ${hasWatchlist ? `<span class="watchlist-badge">${escapeHtml(ui.watchlistBadge)}: ${escapeHtml(item.watchlistMatches.slice(0, 3).join(", "))}</span>` : ""}
                 <time class="time-stamp" datetime="${escapeHtml(item.publishedAt)}">${ICONS.clock}<span>${escapeHtml(formatPubTime(item.publishedAt, locale, dateInfo.timeZone))} ${escapeHtml(dateInfo.tzShort)}</span></time>
               </div>
               <h3 class="article-title">
@@ -219,6 +303,10 @@ function renderWebReportHtml({ dateInfo, digest, grouped, fetchStats, locale, is
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(ui.brandName)} — ${escapeHtml(dateInfo.dateLabel)}</title>
+  <meta name="theme-color" content="#111827" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="alternate" type="application/rss+xml" title="${escapeHtml(ui.brandName)} RSS" href="feed.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -737,6 +825,34 @@ function renderWebReportHtml({ dateInfo, digest, grouped, fetchStats, locale, is
       color: #93c5fd;
     }
 
+    .article-card.is-watched {
+      background: color-mix(in srgb, var(--accent-soft) 35%, var(--surface));
+      border-color: color-mix(in srgb, var(--accent) 32%, var(--border));
+    }
+
+    .impact-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+    }
+
+    .watchlist-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    [data-theme="dark"] .watchlist-badge {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+    }
+
     .region-badge {
       font-family: var(--font-mono);
       font-size: 11px;
@@ -913,9 +1029,10 @@ function renderWebReportHtml({ dateInfo, digest, grouped, fetchStats, locale, is
       <p class="edition-intro">${escapeHtml(digest.editorialIntro)}</p>
       <div class="edition-meta">
         <span class="meta-item">${ICONS.sparkles}<span>${digest.items.length} ${escapeHtml(ui.itemsUnit)}</span></span>
+        <span class="meta-item">${ICONS.clock}<span>${escapeHtml(ui.readingTimePrefix)} ${estimateReadingMinutes(digest)} ${escapeHtml(ui.readingTimeSuffix)}</span></span>
         <span class="meta-item">${ICONS.globe}<span>${escapeHtml(ui.sourcesLabel)} ${fetchStats.succeededFeeds}/${fetchStats.totalFeeds}</span></span>
         <span class="meta-item"><span>${modeLabel}</span></span>
-        <span class="meta-item">${ICONS.clock}<span>${escapeHtml(dateInfo.generatedTime)}</span></span>
+        <span class="meta-item"><span>${escapeHtml(dateInfo.generatedTime)}</span></span>
       </div>
       ${fallbackBanner}
     </section>
@@ -1006,11 +1123,18 @@ function renderWebReportHtml({ dateInfo, digest, grouped, fetchStats, locale, is
         fetch("archive.json", { cache: "no-store" })
           .then((r) => (r.ok ? r.json() : null))
           .then((list) => {
-            if (Array.isArray(list) && list.length > 0 && list[0].date && list[0].date !== currentSlug) {
-              latestBtn.style.display = "inline-flex";
+            if (Array.isArray(list)) {
+              const latestDaily = list.find((e) => (e.type || "daily") === "daily");
+              if (latestDaily && latestDaily.date && latestDaily.date !== currentSlug) {
+                latestBtn.style.display = "inline-flex";
+              }
             }
           })
           .catch(() => {});
+      }
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
       }
 
       const progressEl = document.getElementById("readingProgress");
@@ -1147,10 +1271,11 @@ function renderWebReportHtml({ dateInfo, digest, grouped, fetchStats, locale, is
 
 function renderArchiveHtml(entries, latestDateSlug, locale) {
   const ui = locale.ui;
-  const listHtml = entries
-    .map(
-      (entry, idx) => `
-      <a class="archive-card" href="${escapeHtml(entry.date)}.html">
+  const weeklyEntries = entries.filter((e) => e.type === "weekly");
+  const dailyEntries = entries.filter((e) => (e.type || "daily") === "daily");
+
+  const renderCard = (entry, idx) => `
+      <a class="archive-card" href="${escapeHtml(entry.file || `${entry.date}.html`)}">
         <div class="archive-top">
           <span class="archive-date">${escapeHtml(entry.date)}</span>
           <span class="archive-tag ${idx === 0 ? "is-latest" : ""}">${escapeHtml(idx === 0 ? ui.latestBadge : ui.archiveBadge)}</span>
@@ -1158,9 +1283,19 @@ function renderArchiveHtml(entries, latestDateSlug, locale) {
           <span class="archive-open">${escapeHtml(ui.openLabel)} ${ICONS.arrowRight}</span>
         </div>
         ${entry.intro ? `<p class="archive-intro">${escapeHtml(entry.intro)}</p>` : ""}
-      </a>`
-    )
-    .join("");
+      </a>`;
+
+  const weeklySectionHtml = weeklyEntries.length
+    ? `<section class="archive-section">
+        <h2 class="archive-section-title">${escapeHtml(ui.weeklySectionTitle)}</h2>
+        <div class="archive-list">${weeklyEntries.map(renderCard).join("")}</div>
+      </section>`
+    : "";
+
+  const dailySectionHtml = `<section class="archive-section">
+      <h2 class="archive-section-title">${escapeHtml(ui.dailySectionTitle)}</h2>
+      <div class="archive-list">${dailyEntries.map(renderCard).join("") || `<p>${escapeHtml(ui.emptyIntro)}</p>`}</div>
+    </section>`;
 
   return `<!DOCTYPE html>
 <html lang="${escapeHtml(locale.htmlLang)}">
@@ -1168,6 +1303,9 @@ function renderArchiveHtml(entries, latestDateSlug, locale) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(ui.archivePageTitle)} — ${escapeHtml(ui.brandName)}</title>
+  <meta name="theme-color" content="#111827" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -1207,7 +1345,7 @@ function renderArchiveHtml(entries, latestDateSlug, locale) {
       line-height: 1.7;
     }
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 820px; margin: 0 auto; padding: 28px 24px 72px; }
+    .container { max-width: 840px; margin: 0 auto; padding: 28px 24px 72px; }
     .header {
       display: flex;
       align-items: center;
@@ -1215,7 +1353,7 @@ function renderArchiveHtml(entries, latestDateSlug, locale) {
       gap: 12px;
       padding-bottom: 18px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
     h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
     .back-btn {
@@ -1231,7 +1369,51 @@ function renderArchiveHtml(entries, latestDateSlug, locale) {
       color: var(--text-secondary);
     }
     .back-btn:hover { border-color: var(--border-strong); color: var(--text); }
-    .subtitle { margin: 0 0 24px; font-size: 14.5px; color: var(--text-muted); }
+    .subtitle { margin: 0 0 18px; font-size: 14.5px; color: var(--text-muted); }
+    .history-search-wrap { position: relative; margin-bottom: 26px; }
+    .history-search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: inline-flex;
+    }
+    .history-search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 16px 10px 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14.5px;
+    }
+    .history-search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .search-results { display: none; margin-bottom: 28px; }
+    .search-results.visible { display: block; }
+    .search-status { font-size: 13px; font-weight: 700; color: var(--text-muted); margin: 0 0 12px; }
+    .hit-card {
+      display: block;
+      padding: 16px 18px;
+      margin-bottom: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .hit-card:hover { border-color: var(--accent); }
+    .hit-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; font-family: var(--font-mono); }
+    .hit-source { font-family: var(--font-sans); font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 1px 8px; border-radius: 5px; }
+    .hit-title { margin: 0 0 5px; font-size: 15.5px; font-weight: 700; line-height: 1.45; }
+    .hit-summary { margin: 0; font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; }
+    .archive-section { margin-bottom: 32px; }
+    .archive-section-title { margin: 0 0 14px; font-size: 16px; font-weight: 800; color: var(--text-secondary); }
     .archive-list { display: grid; gap: 12px; }
     .archive-card {
       display: block;
@@ -1292,15 +1474,85 @@ function renderArchiveHtml(entries, latestDateSlug, locale) {
     <p class="subtitle">
       ${escapeHtml(ui.archiveSubtitle)} (${escapeHtml(ui.totalIssuesPrefix)} ${entries.length} ${escapeHtml(ui.totalIssuesSuffix)})
     </p>
-    <div class="archive-list">
-      ${listHtml || `<p>${escapeHtml(ui.emptyIntro)}</p>`}
+    <div class="history-search-wrap">
+      <span class="history-search-icon">${ICONS.search}</span>
+      <input
+        id="historySearchInput"
+        class="history-search-input"
+        type="search"
+        placeholder="${escapeHtml(ui.archiveSearchPlaceholder)}"
+        aria-label="${escapeHtml(ui.archiveSearchPlaceholder)}"
+        autocomplete="off"
+      />
+    </div>
+    <section class="search-results" id="searchResults" aria-live="polite"></section>
+    <div id="archiveDirectory">
+      ${weeklySectionHtml}
+      ${dailySectionHtml}
     </div>
   </div>
   <script>
-    const saved = localStorage.getItem("daily-it-theme");
-    if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
-      document.documentElement.setAttribute("data-theme", "dark");
-    }
+    (function () {
+      const saved = localStorage.getItem("daily-it-theme");
+      if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+
+      const input = document.getElementById("historySearchInput");
+      const resultsBox = document.getElementById("searchResults");
+      const directory = document.getElementById("archiveDirectory");
+      let indexCache = null;
+
+      function esc(s) {
+        return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+
+      async function loadIndex() {
+        if (indexCache !== null) return indexCache;
+        try {
+          const res = await fetch("search-index.json", { cache: "no-store" });
+          indexCache = res.ok ? await res.json() : [];
+        } catch {
+          indexCache = [];
+        }
+        return indexCache;
+      }
+
+      input.addEventListener("input", async () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) {
+          resultsBox.classList.remove("visible");
+          resultsBox.innerHTML = "";
+          directory.style.display = "";
+          return;
+        }
+        const items = await loadIndex();
+        const hits = items
+          .filter((item) => {
+            const hay = (item.title + " " + (item.originalTitle || "") + " " + item.summary + " " + item.source + " " + item.category).toLowerCase();
+            return hay.includes(q);
+          })
+          .slice(0, 40);
+
+        directory.style.display = "none";
+        resultsBox.classList.add("visible");
+
+        if (!hits.length) {
+          resultsBox.innerHTML = '<p class="search-status">${escapeHtml(ui.noSearchMatches)}</p>';
+          return;
+        }
+
+        const header = '<p class="search-status">${escapeHtml(ui.archiveSearchMatchesPrefix)}: ' + hits.length + ' ${escapeHtml(ui.itemsUnit)}</p>';
+        const cards = hits.map((h) => (
+          '<a class="hit-card" href="' + esc(h.url) + '" target="_blank" rel="noopener noreferrer">' +
+            '<div class="hit-meta"><span class="hit-source">' + esc(h.source) + '</span><span>' + esc(h.date) + '</span></div>' +
+            '<h3 class="hit-title">' + esc(h.title) + '</h3>' +
+            '<p class="hit-summary">' + esc(h.summary) + '</p>' +
+          '</a>'
+        )).join("");
+        resultsBox.innerHTML = header + cards;
+      });
+    })();
   </script>
 </body>
 </html>`;
@@ -1309,8 +1561,17 @@ function renderArchiveHtml(entries, latestDateSlug, locale) {
 /**
  * Render Gmail-compatible HTML email (strictly inline styles + table outer container).
  */
-function renderEmailHtml({ dateInfo, digest, grouped, locale, dailyWebUrl, archiveWebUrl }) {
+function renderEmailHtml({ dateInfo, digest, grouped, locale, dailyWebUrl, archiveWebUrl, healthAlerts = [] }) {
   const ui = locale.ui;
+
+  const healthAlertBlock = healthAlerts.length
+    ? `<tr>
+        <td style="padding:14px 28px;background:#fffbeb;border-top:1px solid #fde68a;font-size:12px;color:#92400e;line-height:1.6;">
+          <strong>${escapeHtml(ui.healthWarningTitle)}:</strong> ${escapeHtml(ui.healthWarningPrefix)}
+          ${healthAlerts.map((a) => `${escapeHtml(a.name)} (${a.consecutiveFailures}d)`).join(", ")}
+        </td>
+      </tr>`
+    : "";
 
   const ctaBlock = dailyWebUrl
     ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:20px 0 4px;">
@@ -1424,6 +1685,7 @@ function renderEmailHtml({ dateInfo, digest, grouped, locale, dailyWebUrl, archi
           </tr>
           ${highlightsRows}
           ${categoryRows}
+          ${healthAlertBlock}
           <tr>
             <td style="padding:20px 28px 24px;background:#faf9f6;border-top:1px solid #e5e5e0;font-size:12px;color:#52525b;line-height:1.65;">
               ${escapeHtml(ui.footerSourceNote)}<br />
@@ -1519,6 +1781,7 @@ export function renderAllOutputs({
   fetchStats,
   locale,
   siteBaseUrl,
+  healthAlerts = [],
 }) {
   fs.mkdirSync(docsDir, { recursive: true });
 
@@ -1553,8 +1816,13 @@ export function renderAllOutputs({
   const rssXml = renderRssFeedXml({ dateInfo, digest, locale, siteBaseUrl });
   fs.writeFileSync(rssFilePath, rssXml, "utf8");
 
+  const retentionDays = config.settings?.search_index_retention_days ?? 180;
+  updateSearchIndex(docsDir, dateInfo.dateSlug, digest.items, retentionDays);
+
   const archiveEntries = updateArchiveMetadata(docsDir, {
     date: dateInfo.dateSlug,
+    file: dailyFileName,
+    type: "daily",
     count: digest.items.length,
     lang: locale.code,
     intro: digest.editorialIntro,
@@ -1572,6 +1840,7 @@ export function renderAllOutputs({
     locale,
     dailyWebUrl,
     archiveWebUrl,
+    healthAlerts,
   });
   const emailText = renderPlainText({
     dateInfo,
@@ -1589,5 +1858,187 @@ export function renderAllOutputs({
     dailyWebUrl,
     emailHtml,
     emailText,
+  };
+}
+
+/**
+ * Render Weekly Trend Recap HTML page (docs/weekly-YYYY-Www.html), update archive, and build Gmail HTML.
+ */
+export function renderWeeklyOutputs({
+  docsDir,
+  weekSlug,
+  dateInfo,
+  weekly,
+  locale,
+  siteBaseUrl,
+}) {
+  fs.mkdirSync(docsDir, { recursive: true });
+  const ui = locale.ui;
+  const weeklyFileName = `weekly-${weekSlug}.html`;
+  const weeklyFilePath = path.join(docsDir, weeklyFileName);
+
+  const trendsHtml = (weekly.trends || [])
+    .map(
+      (t) => `
+      <article class="trend-card">
+        <h3>${escapeHtml(t.theme)}</h3>
+        <p>${escapeHtml(t.analysis)}</p>
+        ${
+          t.sources?.length
+            ? `<div class="trend-sources">${t.sources
+                .map(
+                  (s) =>
+                    `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.source)}: ${escapeHtml(s.title)} &nearr;</a>`
+                )
+                .join("")}</div>`
+            : ""
+        }
+      </article>`
+    )
+    .join("");
+
+  const picksHtml = (weekly.topPicks || [])
+    .map(
+      (p) => `
+      <article class="pick-card">
+        <div class="pick-meta"><span>${escapeHtml(p.source)}</span> &middot; <span>${escapeHtml(p.date || "")}</span></div>
+        <h3><a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.title)}</a></h3>
+        <p>${escapeHtml(p.takeaway)}</p>
+      </article>`
+    )
+    .join("");
+
+  const weeklyWebHtml = `<!DOCTYPE html>
+<html lang="${escapeHtml(locale.htmlLang)}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(ui.weeklyHeroTitle)} (${escapeHtml(weekSlug)}) — ${escapeHtml(ui.brandName)}</title>
+  <meta name="theme-color" content="#111827" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#faf9f6; --surface:#fff; --surface-muted:#f3f2ee; --text:#111827; --text-secondary:#374151; --text-muted:#52525b; --border:#e5e5e0; --accent:#1d4ed8; --accent-soft:#eff6ff; }
+    [data-theme="dark"] { --bg:#0b0f17; --surface:#131926; --surface-muted:#1b2334; --text:#f1f5f9; --text-secondary:#cbd5e1; --text-muted:#94a3b8; --border:#232d42; --accent:#60a5fa; --accent-soft:rgba(96,165,250,0.14); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:"Plus Jakarta Sans","Noto Sans JP",-apple-system,sans-serif; line-height:1.74; }
+    a { color:inherit; text-decoration:none; }
+    .container { max-width:880px; margin:0 auto; padding:24px 24px 72px; }
+    .header { display:flex; justify-content:space-between; align-items:center; gap:12px; padding-bottom:18px; border-bottom:1px solid var(--border); margin-bottom:28px; }
+    .nav { display:flex; gap:8px; }
+    .btn { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; padding:7px 12px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text-secondary); }
+    h1 { margin:0 0 12px; font-size:clamp(24px,3vw,30px); font-weight:800; letter-spacing:-0.02em; }
+    .week-tag { font-family:"JetBrains Mono",monospace; font-size:13px; font-weight:600; color:var(--accent); }
+    .intro { margin:0 0 32px; max-width:68ch; font-size:15.5px; color:var(--text-secondary); }
+    h2 { margin:32px 0 16px; font-size:19px; font-weight:800; }
+    .trend-card, .pick-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:14px; }
+    .trend-card h3, .pick-card h3 { margin:0 0 8px; font-size:16.5px; font-weight:700; line-height:1.45; }
+    .pick-card h3 a:hover { color:var(--accent); text-decoration:underline; }
+    .trend-card p, .pick-card p { margin:0; font-size:14.5px; color:var(--text-secondary); }
+    .trend-sources { margin-top:12px; display:flex; flex-direction:column; gap:6px; padding-top:10px; border-top:1px solid var(--border); }
+    .trend-sources a { font-size:13px; font-weight:600; color:var(--accent); }
+    .pick-meta { font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--text-muted); margin-bottom:6px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <span class="week-tag">${escapeHtml(weekSlug)}</span>
+      <nav class="nav">
+        <a class="btn" href="index.html">${ICONS.arrowLeft}<span>${escapeHtml(ui.latestLink)}</span></a>
+        <a class="btn" href="archive.html">${ICONS.archive}<span>${escapeHtml(ui.archiveLink)}</span></a>
+      </nav>
+    </header>
+    <h1>${escapeHtml(ui.weeklyHeroTitle)}</h1>
+    <p class="intro">${escapeHtml(weekly.weeklyIntro)}</p>
+    ${trendsHtml ? `<h2>${escapeHtml(ui.weeklyTrendsTitle)}</h2>${trendsHtml}` : ""}
+    <h2>${escapeHtml(ui.weeklyTopPicksTitle)}</h2>
+    ${picksHtml}
+  </div>
+  <script>
+    const saved = localStorage.getItem("daily-it-theme");
+    if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  </script>
+</body>
+</html>`;
+
+  fs.writeFileSync(weeklyFilePath, weeklyWebHtml, "utf8");
+
+  const archiveEntries = updateArchiveMetadata(docsDir, {
+    date: weekSlug,
+    file: weeklyFileName,
+    type: "weekly",
+    count: (weekly.topPicks || []).length,
+    lang: locale.code,
+    intro: weekly.weeklyIntro,
+  });
+  const latestDaily = archiveEntries.find((e) => e.type === "daily")?.date || dateInfo.dateSlug;
+  fs.writeFileSync(path.join(docsDir, "archive.html"), renderArchiveHtml(archiveEntries, latestDaily, locale), "utf8");
+
+  const weeklyWebUrl = siteBaseUrl ? `${siteBaseUrl}/${weeklyFileName}` : "";
+  const weeklyEmailHtml = `<!DOCTYPE html>
+<html lang="${escapeHtml(locale.htmlLang)}">
+<body style="margin:0;padding:0;background:#f3f2ee;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f3f2ee;padding:24px 12px;">
+    <tr><td align="center">
+      <table role="presentation" width="660" cellspacing="0" cellpadding="0" style="max-width:660px;width:100%;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e5e5e0;">
+        <tr><td style="background:#111827;padding:28px;color:#fff;">
+          <div style="font-size:12px;font-weight:700;color:#93c5fd;margin-bottom:8px;">WEEKLY IT RECAP &middot; ${escapeHtml(weekSlug)}</div>
+          <h1 style="margin:0 0 12px;font-size:22px;color:#fff;">${escapeHtml(ui.weeklyHeroTitle)}</h1>
+          <p style="margin:0;font-size:14px;line-height:1.68;color:#d1d5db;">${escapeHtml(weekly.weeklyIntro)}</p>
+          ${weeklyWebUrl ? `<p style="margin:18px 0 0;"><a href="${escapeHtml(weeklyWebUrl)}" style="display:inline-block;background:#2563eb;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:11px 20px;border-radius:8px;">${escapeHtml(ui.openWebReport)} &rarr;</a></p>` : ""}
+        </td></tr>
+        ${
+          (weekly.trends || []).length
+            ? `<tr><td style="padding:24px 28px 8px;">
+                <h2 style="margin:0 0 14px;font-size:16px;color:#111827;">${escapeHtml(ui.weeklyTrendsTitle)}</h2>
+                ${weekly.trends
+                  .map(
+                    (t) => `<div style="background:#faf9f6;border:1px solid #e5e5e0;border-radius:10px;padding:14px 16px;margin-bottom:10px;">
+                      <div style="font-size:15px;font-weight:700;color:#111827;margin-bottom:6px;">${escapeHtml(t.theme)}</div>
+                      <div style="font-size:13.5px;color:#374151;line-height:1.65;">${escapeHtml(t.analysis)}</div>
+                    </div>`
+                  )
+                  .join("")}
+              </td></tr>`
+            : ""
+        }
+        <tr><td style="padding:18px 28px 24px;">
+          <h2 style="margin:0 0 14px;font-size:16px;color:#111827;">${escapeHtml(ui.weeklyTopPicksTitle)}</h2>
+          ${(weekly.topPicks || [])
+            .map(
+              (p) => `<div style="border-bottom:1px solid #f1f1ec;padding:10px 0 12px;">
+                <div style="font-size:11.5px;color:#52525b;margin-bottom:4px;">${escapeHtml(p.source)} &middot; ${escapeHtml(p.date || "")}</div>
+                <div style="font-size:15px;font-weight:700;margin-bottom:4px;"><a href="${escapeHtml(p.url)}" style="color:#111827;text-decoration:none;">${escapeHtml(p.title)}</a></div>
+                <div style="font-size:13.5px;color:#374151;line-height:1.65;">${escapeHtml(p.takeaway)}</div>
+              </div>`
+            )
+            .join("")}
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`;
+
+  const weeklyEmailText = [
+    `${ui.weeklyHeroTitle} (${weekSlug})`,
+    weeklyWebUrl ? `${ui.openWebReport}: ${weeklyWebUrl}` : "",
+    "",
+    weekly.weeklyIntro,
+    "",
+    ...(weekly.topPicks || []).map((p) => `- ${p.title} [${p.source}]\n  ${p.takeaway}\n  ${p.url}`),
+  ].join("\n");
+
+  return {
+    weeklyFilePath,
+    weeklyWebUrl,
+    emailHtml: weeklyEmailHtml,
+    emailText: weeklyEmailText,
   };
 }

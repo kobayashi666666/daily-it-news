@@ -1,0 +1,77 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const APP_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#111827"/>
+  <rect x="36" y="36" width="440" height="440" rx="84" fill="none" stroke="#3b82f6" stroke-width="14" stroke-opacity="0.35"/>
+  <text x="256" y="318" text-anchor="middle" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="210" font-weight="800" letter-spacing="-10">IT</text>
+</svg>
+`;
+
+const SERVICE_WORKER_JS = `const CACHE_NAME = "daily-it-news-v3";
+const CORE_ASSETS = ["./", "./index.html", "./archive.html", "./archive.json", "./manifest.json", "./icon.svg"];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+// Network-first strategy: always get latest edition online, fall back to cache offline (e.g. subway)
+self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
+  event.respondWith(
+    fetch(event.request)
+      .then((response) => {
+        if (response && response.status === 200) {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request).then((cached) => cached || caches.match("./index.html")))
+  );
+});
+`;
+
+/**
+ * Emit PWA assets (manifest.json, icon.svg, sw.js) into docs/ so users can
+ * install the digest to their phone home screen and read offline on commutes.
+ */
+export function writePwaAssets(docsDir, locale) {
+  fs.mkdirSync(docsDir, { recursive: true });
+
+  const manifest = {
+    name: locale.ui.brandName,
+    short_name: "Daily IT",
+    description: locale.ui.heroTitle,
+    start_url: "./index.html",
+    scope: "./",
+    display: "standalone",
+    background_color: "#faf9f6",
+    theme_color: "#111827",
+    icons: [
+      {
+        src: "./icon.svg",
+        sizes: "any",
+        type: "image/svg+xml",
+        purpose: "any maskable",
+      },
+    ],
+  };
+
+  fs.writeFileSync(path.join(docsDir, "icon.svg"), APP_ICON_SVG, "utf8");
+  fs.writeFileSync(path.join(docsDir, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n", "utf8");
+  fs.writeFileSync(path.join(docsDir, "sw.js"), SERVICE_WORKER_JS, "utf8");
+}

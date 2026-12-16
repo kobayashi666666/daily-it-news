@@ -15,14 +15,13 @@
 ## ✨ 核心特性 / Key Features
 
 - **完全 0 成本云端托管**：基于 GitHub Actions（定时运行）+ GitHub Pages（静态网页托管）+ Gemini API Free Tier + Gmail SMTP，无需购买服务器或域名。
-- **26+ 全球与日本权威 IT 一次信息源**：覆盖 **AI / LLM**、**Cloud / AWS**、**Infra / Linux**、**Security**、**Dev / OSS**、**Big Tech** 六大领域（OpenAI、DeepMind、AWS Blog、Cloudflare、Publickey、LWN、The Hacker News、Hacker News、GitHub Blog、TechCrunch、Zenn、ITmedia 等）。
-- **严格防编造（Anti-Hallucination）架构**：所有文章 URL、来源媒体和发布时间均由代码从真实 RSS 数据直接锁定；AI 仅通过引用真实文章 ID 完成精选、分类和翻译摘要，物理杜绝虚构新闻与假链接。
-- **多语言一键切换（i18n）**：默认日语（`ja`），开箱支持 **日本語 (`ja`)**、**简体中文 (`zh`)**、**繁體中文 (`zh-TW`)**、**English (`en`)**、**한국어 (`ko`)** —— 网页 UI、分类名、邮件标题、AI 翻译摘要全链路联动切换。
-- **编辑级阅读体验 + 永久历史归档 + 本站 RSS 输出**：
-  - 网页版支持实时关键词搜索（快捷键 `/`）、6 大分类筛选、**本地「稍后阅读」书签收藏夹**、明暗主题切换（快捷键 `T`）、阅读进度条及 `docs/archive.html` 永久日期归档。
-  - 自动输出标准 RSS 2.0 订阅源（`docs/feed.xml`），支持用 Inoreader / Feedly / NetNewsWire 等任意 RSS 阅读器订阅。
-  - 邮件版采用全内联 CSS 布局，在 Gmail 手机/桌面端均不乱版，同时内置「直达完整网页版」按钮与当日精选速览。
-- **双层去重 + 强容错 + 自动化测试**：内置 14 天 URL 去重（`data/seen_urls.json`）+ 跨媒体相似标题去重；RSS XML BOM 清洗与超时重试、SMTP 自动重试、Gemini API 异常降级兜底；每次 Actions 运行前自动执行 `npm test` 单元测试门禁。
+- **26+ 全球与日本权威 IT 一次信息源 + GitHub Trending + 按需正文补全**：覆盖 **AI / LLM**、**Cloud / AWS**、**Infra / Linux**、**Security**、**Dev / OSS**、**Big Tech** 六大领域，每日同步抓取 GitHub Trending 热门开源榜，并对缺少摘要的条目（如 Hacker News）按需提取网页正文前 1,500 字提升总结深度。
+- **关注关键词置顶（Watchlist）+ 周日趋势周报（Weekly Recap）**：在 `config/feeds.yaml` 自定义关注关键词（如 `AWS`、`Linux`、`Kubernetes`、`LLM`、`MCP`），命中文章自动置顶并高亮；每周日 08:30 自动汇总过去 7 天精华生成趋势周报 `docs/weekly-YYYY-Www.html` 并发送 `[Weekly IT]` 邮件。
+- **PWA 手机 App 化 + 跨全历史秒搜 + 本站 RSS 2.0**：
+  - 手机浏览器添加到主屏幕即变成独立全屏 App，支持 Service Worker 离线阅读（地铁通勤没网也能看）。
+  - 网页版支持预估阅读时长、实时关键词搜索（快捷键 `/`）、6 大分类筛选、本地「稍后阅读」书签收藏夹、明暗主题切换（快捷键 `T`），并在 `archive.html` 支持**跨全历史所有日报的全文检索**。
+  - 自动输出标准 RSS 2.0 订阅源（`docs/feed.xml`）。
+- **生产级运维容错**：双层去重（14 天 URL 去重 + 跨媒体相似标题去重）、RSS XML BOM 清洗与超时重试、SMTP 自动重试、**源站连续 3 天失败自动邮件告警**、**定时发信幂等防重发锁**、Gemini API 异常降级兜底及 `npm test` CI 单元测试门禁。
 
 ---
 
@@ -103,23 +102,23 @@ flowchart LR
 
 ```text
 daily-it-news/
-├── .github/workflows/daily-digest.yml  # GitHub Actions 定时 & 手动触发流水线
-├── config/feeds.yaml                   # 全球 + 日本权威 RSS 源与全局参数配置
+├── .github/workflows/
+│   ├── daily-digest.yml                # 每日 07:45 JST 自动抓取与发信流水线
+│   └── weekly-digest.yml               # 每周日 08:30 JST 趋势周报流水线
+├── config/feeds.yaml                   # 全球 + 日本权威 RSS 源、Watchlist 关键词与全局配置
 ├── src/
 │   ├── i18n.js                         # 多语言词典与日期本地化 (ja/zh/zh-TW/en/ko)
-│   ├── fetcher.js                      # 有界并发 RSS 抓取器 + 14 天 URL 去重
-│   ├── summarizer.js                   # Gemini API 强制翻译摘要 + 溯源锁定 + 降级兜底
-│   ├── renderer.js                     # 编辑级网页 HTML、归档页、Gmail 邮件 HTML 渲染
-│   ├── mailer.js                       # Gmail SMTP 发信模块
-│   └── main.js                         # 主流程编排
-├── tests/digest.test.js                # Node 原生单元测试套件（i18n/去重/安全/渲染/RSS）
-├── data/seen_urls.json                 # 自动维护的 14 天已发文章去重记录
-└── docs/                               # GitHub Pages 发布目录（每日自动更新与归档）
-    ├── index.html                      # 最新一期日报
-    ├── archive.html                    # 历史归档目录页
-    ├── archive.json                    # 归档元数据索引
-    ├── feed.xml                        # 标准 RSS 2.0 订阅源
-    └── YYYY-MM-DD.html                 # 每日永久归档 HTML
+│   ├── fetcher.js                      # 并发 RSS 抓取、BOM 清洗、正文补全、Watchlist 匹配与去重
+│   ├── trending.js                     # GitHub Trending 每日热门开源榜抓取
+│   ├── health.js                       # 源站健康度追踪告警 + 定时发信幂等锁
+│   ├── summarizer.js                   # Gemini 日报/周报摘要 + 强制全标题翻译 + 溯源锁定
+│   ├── renderer.js                     # 编辑级日报/周报/归档页/全历史搜索/RSS 2.0/邮件渲染
+│   ├── pwa.js                          # PWA manifest.json、Service Worker 与矢量图标生成
+│   ├── mailer.js                       # Gmail SMTP 发信（超时与重试）
+│   └── main.js                         # 日报 & 周报主流程编排
+├── tests/digest.test.js                # Node 原生单元测试套件
+├── data/                               # 自动维护的去重、源站健康度与幂等发信状态
+└── docs/                               # GitHub Pages 发布目录（含 PWA、全历史搜索索引与 RSS）
 ```
 
 ---

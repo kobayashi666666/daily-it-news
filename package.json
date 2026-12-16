@@ -1,11 +1,13 @@
 {
   "name": "daily-it-news",
-  "version": "2.0.0",
-  "description": "Global & Japan Daily IT News Digest with Multi-language i18n, GitHub Actions, GitHub Pages Archive, RSS Output, and Gmail HTML Delivery",
+  "version": "3.0.0",
+  "description": "Zero-cost Global & Japan Daily/Weekly IT News Digest with Watchlist, GitHub Trending, Full-History Search, PWA Offline Support, Feed Health Guard, and Gmail HTML Delivery",
   "type": "module",
   "scripts": {
     "start": "node src/main.js",
     "dry-run": "node src/main.js --dry-run",
+    "weekly": "node src/main.js --weekly",
+    "weekly:dry-run": "node src/main.js --weekly --dry-run",
     "test": "node --test tests/*.test.js"
   },
   "engines": {

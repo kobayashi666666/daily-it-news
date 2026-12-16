@@ -5,8 +5,11 @@ import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
 import { resolveLocale, formatDateInfo } from "./i18n.js";
 import { fetchAllFeeds, loadSeenUrls, saveSeenUrls } from "./fetcher.js";
-import { summarizeWithGemini } from "./summarizer.js";
-import { renderAllOutputs } from "./renderer.js";
+import { fetchGitHubTrending } from "./trending.js";
+import { updateFeedHealth, hasAlreadyDelivered, recordDelivery } from "./health.js";
+import { summarizeWithGemini, summarizeWeeklyWithGemini } from "./summarizer.js";
+import { renderAllOutputs, renderWeeklyOutputs, loadRecentSearchItems } from "./renderer.js";
+import { writePwaAssets } from "./pwa.js";
 import { sendDigestEmail } from "./mailer.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -14,35 +17,100 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 
 function parseCliArgs(argv) {
   const isDryRun = argv.includes("--dry-run");
+  const isWeekly = argv.includes("--weekly");
   const skipEmail = argv.includes("--no-email") || isDryRun;
   const langArg = argv.find((a) => a.startsWith("--lang="))?.split("=")[1];
-  return { isDryRun, skipEmail, langArg };
+  return { isDryRun, isWeekly, skipEmail, langArg };
 }
 
-async function run() {
-  const tStart = Date.now();
-  const { isDryRun, skipEmail, langArg } = parseCliArgs(process.argv);
+function getIsoWeekSlug(date = new Date()) {
+  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  const dayNum = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  const weekNo = Math.ceil(((d - yearStart) / 86400000 + 1) / 7);
+  return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, "0")}`;
+}
 
-  const configPath = path.join(ROOT_DIR, "config", "feeds.yaml");
-  const config = yaml.load(fs.readFileSync(configPath, "utf8"));
+async function runWeekly({ config, locale, dateInfo, docsDir, siteBaseUrl, isDryRun, skipEmail }) {
+  const weekSlug = getIsoWeekSlug();
+  const deliveryStatePath = path.join(ROOT_DIR, "data", "delivery_state.json");
+  const deliveryKey = `weekly:${weekSlug}`;
+  const isScheduled = process.env.GITHUB_EVENT_NAME === "schedule";
 
-  const rawLang = langArg || process.env.DIGEST_LANGUAGE || config.settings?.language || "ja";
-  const timeZone = process.env.DIGEST_TIMEZONE || config.settings?.timezone || "Asia/Tokyo";
-  const locale = resolveLocale(rawLang);
-  const dateInfo = formatDateInfo(locale, timeZone);
+  if (isScheduled && !isDryRun && hasAlreadyDelivered(deliveryStatePath, deliveryKey)) {
+    console.log(`[weekly] Already delivered ${deliveryKey} on scheduled run. Skipping duplicate.`);
+    return;
+  }
 
+  const recentItems = loadRecentSearchItems(docsDir, 7);
+  console.log(`[weekly] Loaded ${recentItems.length} archived items from past 7 days (${weekSlug}).`);
+
+  if (!recentItems.length) {
+    console.log("[weekly] No archived items available yet for weekly recap. Skipping.");
+    return;
+  }
+
+  const weekly = await summarizeWeeklyWithGemini(recentItems, locale);
   console.log(
-    `[daily-it-news] Starting run (date=${dateInfo.dateSlug}, lang=${locale.code}, tz=${timeZone}, dryRun=${isDryRun})...`
+    `[weekly] Mode=${weekly.mode}, trends=${weekly.trends.length}, topPicks=${weekly.topPicks.length}`
   );
+
+  writePwaAssets(docsDir, locale);
+  const rendered = renderWeeklyOutputs({
+    docsDir,
+    weekSlug,
+    dateInfo,
+    weekly,
+    locale,
+    siteBaseUrl,
+  });
+  console.log(`[weekly] Generated weekly report: ${rendered.weeklyFilePath}`);
+
+  if (isDryRun) {
+    fs.writeFileSync(path.join(docsDir, "weekly-email-preview.html"), rendered.emailHtml, "utf8");
+  }
+
+  if (!skipEmail) {
+    const subject = `${locale.ui.weeklyEmailSubjectPrefix} ${weekSlug} ${locale.ui.weeklyEmailSubjectSuffix}`;
+    const mailRes = await sendDigestEmail({
+      subject,
+      html: rendered.emailHtml,
+      text: rendered.emailText,
+    });
+    console.log(`[mailer] Weekly recap sent to ${mailRes.to} (id=${mailRes.messageId})`);
+    recordDelivery(deliveryStatePath, deliveryKey, { messageId: mailRes.messageId, lang: locale.code });
+  } else {
+    console.log("[mailer] Skipped sending weekly email (dry-run / --no-email mode).");
+  }
+}
+
+async function runDaily({ config, locale, dateInfo, docsDir, siteBaseUrl, isDryRun, skipEmail }) {
+  const deliveryStatePath = path.join(ROOT_DIR, "data", "delivery_state.json");
+  const deliveryKey = `daily:${dateInfo.dateSlug}`;
+  const isScheduled = process.env.GITHUB_EVENT_NAME === "schedule";
+
+  if (isScheduled && !isDryRun && hasAlreadyDelivered(deliveryStatePath, deliveryKey)) {
+    console.log(`[daily] Already delivered ${deliveryKey} on scheduled run. Skipping duplicate.`);
+    return;
+  }
 
   const seenPath = path.join(ROOT_DIR, "data", "seen_urls.json");
   const retentionDays = config.settings?.seen_retention_days ?? 14;
   const seenMap = isDryRun ? {} : loadSeenUrls(seenPath, retentionDays);
 
-  // 1. Fetch real RSS feeds with bounded concurrency
-  const { items: candidates, stats } = await fetchAllFeeds(config, seenMap);
+  // 1. Optional GitHub Trending + 26 RSS feeds
+  let trendingItems = [];
+  if (config.settings?.enable_github_trending !== false) {
+    const trendingLimit = config.settings?.github_trending_limit ?? 5;
+    const trendingRes = await fetchGitHubTrending(trendingLimit);
+    trendingItems = trendingRes.items;
+    console.log(`[trending] GitHub Trending OK=${trendingRes.ok}, repos=${trendingItems.length}`);
+  }
+
+  const { items: candidates, stats } = await fetchAllFeeds(config, seenMap, trendingItems);
   console.log(
-    `[fetcher] Feeds OK: ${stats.succeededFeeds}/${stats.totalFeeds}, fresh articles: ${candidates.length}`
+    `[fetcher] Feeds OK: ${stats.succeededFeeds}/${stats.totalFeeds}, fresh articles: ${candidates.length}, enriched: ${stats.enrichedCount ?? 0}`
   );
   if (stats.failedFeeds.length) {
     console.warn(
@@ -51,16 +119,31 @@ async function run() {
     );
   }
 
-  // 2. Summarize & translate into target locale via Gemini (with safe fallback)
+  // 2. Feed Health Guard (track consecutive failures across days)
+  const healthPath = path.join(ROOT_DIR, "data", "feed_health.json");
+  const alertThreshold = config.settings?.health_alert_threshold_days ?? 3;
+  const { alerts: healthAlerts } = updateFeedHealth(
+    healthPath,
+    config.feeds,
+    stats.failedFeeds,
+    alertThreshold,
+    !isDryRun
+  );
+  if (healthAlerts.length) {
+    console.warn(
+      `[health] Alerting ${healthAlerts.length} feeds with >=${alertThreshold} consecutive failures:`,
+      healthAlerts.map((a) => `${a.name} (${a.consecutiveFailures}d)`).join(", ")
+    );
+  }
+
+  // 3. Summarize & translate into target locale via Gemini (with safe fallback)
   const digest = await summarizeWithGemini(candidates, config, locale);
   console.log(
     `[summarizer] Mode=${digest.mode}, highlights=${digest.highlights.length}, items=${digest.items.length}`
   );
 
-  // 3. Render HTML pages (web report, archive, index) and Gmail HTML
-  const docsDir = path.join(ROOT_DIR, "docs");
-  const siteBaseUrl = (process.env.SITE_BASE_URL || "").replace(/\/$/, "");
-
+  // 4. Write PWA assets + Render HTML pages, search-index.json, feed.xml, archive.html, and Gmail HTML
+  writePwaAssets(docsDir, locale);
   const rendered = renderAllOutputs({
     docsDir,
     dateInfo,
@@ -69,10 +152,11 @@ async function run() {
     fetchStats: stats,
     locale,
     siteBaseUrl,
+    healthAlerts,
   });
 
   console.log(`[renderer] Generated web report: ${rendered.dailyFilePath}`);
-  console.log(`[renderer] Updated index & archive in: ${docsDir}`);
+  console.log(`[renderer] Updated index, archive, search-index, feed.xml & PWA assets in: ${docsDir}`);
 
   if (isDryRun) {
     const previewEmailPath = path.join(docsDir, "email-preview.html");
@@ -80,7 +164,7 @@ async function run() {
     console.log(`[renderer] Saved email preview: ${previewEmailPath}`);
   }
 
-  // 4. Persist seen URLs (only on real runs)
+  // 5. Persist seen URLs (only on real runs)
   if (!isDryRun && digest.items.length > 0) {
     saveSeenUrls(
       seenPath,
@@ -90,7 +174,7 @@ async function run() {
     console.log(`[state] Recorded ${digest.items.length} URLs into data/seen_urls.json`);
   }
 
-  // 5. Send Gmail HTML digest
+  // 6. Send Gmail HTML digest
   if (!skipEmail) {
     const subject = `${locale.ui.emailSubjectPrefix} ${dateInfo.dateLabel} ${locale.ui.emailSubjectSuffix}`;
     const mailRes = await sendDigestEmail({
@@ -99,8 +183,34 @@ async function run() {
       text: rendered.emailText,
     });
     console.log(`[mailer] Sent successfully to ${mailRes.to} (id=${mailRes.messageId})`);
+    recordDelivery(deliveryStatePath, deliveryKey, { messageId: mailRes.messageId, lang: locale.code });
   } else {
     console.log("[mailer] Skipped sending email (dry-run / --no-email mode).");
+  }
+}
+
+async function run() {
+  const tStart = Date.now();
+  const { isDryRun, isWeekly, skipEmail, langArg } = parseCliArgs(process.argv);
+
+  const configPath = path.join(ROOT_DIR, "config", "feeds.yaml");
+  const config = yaml.load(fs.readFileSync(configPath, "utf8"));
+
+  const rawLang = langArg || process.env.DIGEST_LANGUAGE || config.settings?.language || "ja";
+  const timeZone = process.env.DIGEST_TIMEZONE || config.settings?.timezone || "Asia/Tokyo";
+  const locale = resolveLocale(rawLang);
+  const dateInfo = formatDateInfo(locale, timeZone);
+  const docsDir = path.join(ROOT_DIR, "docs");
+  const siteBaseUrl = (process.env.SITE_BASE_URL || "").replace(/\/$/, "");
+
+  console.log(
+    `[daily-it-news] Starting ${isWeekly ? "WEEKLY" : "DAILY"} run (date=${dateInfo.dateSlug}, lang=${locale.code}, tz=${timeZone}, dryRun=${isDryRun})...`
+  );
+
+  if (isWeekly) {
+    await runWeekly({ config, locale, dateInfo, docsDir, siteBaseUrl, isDryRun, skipEmail });
+  } else {
+    await runDaily({ config, locale, dateInfo, docsDir, siteBaseUrl, isDryRun, skipEmail });
   }
 
   console.log(`[daily-it-news] Completed in ${((Date.now() - tStart) / 1000).toFixed(1)}s.`);

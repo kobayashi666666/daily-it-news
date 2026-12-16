@@ -260,12 +260,85 @@ export function deduplicateItems(rawItems, seenMap = {}, similarityThreshold = 0
 }
 
 /**
+ * Match user-defined watchlist keywords against article text (case-insensitive word boundary).
+ */
+export function matchWatchlist(text, watchlist = []) {
+  if (!text || !Array.isArray(watchlist) || watchlist.length === 0) return [];
+  const matched = [];
+  for (const rawKw of watchlist) {
+    const kw = String(rawKw || "").trim();
+    if (!kw) continue;
+    const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    // Use word boundaries for ASCII words; substring match for CJK/symbols
+    const isAsciiWord = /^[a-z0-9._-]+$/i.test(kw);
+    const pattern = isAsciiWord ? new RegExp(`\\b${escaped}\\b`, "i") : new RegExp(escaped, "i");
+    if (pattern.test(text)) {
+      matched.push(kw);
+    }
+  }
+  return matched;
+}
+
+/**
+ * Selectively fetch readable page text (up to 1500 chars) ONLY for articles
+ * with sparse RSS snippets (< 80 chars, e.g. Hacker News) to deepen AI summaries
+ * while keeping total runtime fast (4s timeout, bounded concurrency).
+ */
+export async function enrichSparseSnippets(items, maxToEnrich = 10) {
+  const targets = items.filter((item) => (item.snippet || "").length < 80).slice(0, maxToEnrich);
+  if (!targets.length) return 0;
+
+  let enrichedCount = 0;
+  await mapWithConcurrency(targets, 5, async (item) => {
+    try {
+      const res = await fetch(item.url, {
+        signal: AbortSignal.timeout(4000),
+        headers: {
+          "User-Agent": USER_AGENT,
+          Accept: "text/html,application/xhtml+xml",
+        },
+      });
+      if (!res.ok) return;
+      const contentType = res.headers.get("content-type") || "";
+      if (!contentType.includes("text/html")) return;
+
+      const html = await res.text();
+      // Prefer <article> or <main> content if present
+      const mainBlock =
+        html.match(/<article[\s\S]*?<\/article>/i)?.[0] ||
+        html.match(/<main[\s\S]*?<\/main>/i)?.[0] ||
+        html;
+
+      const stripped = mainBlock
+        .replace(/<(script|style|nav|header|footer|aside|noscript|svg)[\s\S]*?<\/\1>/gi, " ")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/&nbsp;/gi, " ")
+        .replace(/&amp;/gi, "&")
+        .replace(/&quot;/gi, '"')
+        .replace(/&#39;/gi, "'")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      if (stripped.length >= 120) {
+        item.snippet = stripped.slice(0, 1500);
+        enrichedCount += 1;
+      }
+    } catch {
+      // Soft fail: keep original snippet
+    }
+  });
+
+  return enrichedCount;
+}
+
+/**
  * Fetch all configured RSS feeds with bounded concurrency, BOM cleanup, and deduplication.
  */
-export async function fetchAllFeeds(config, seenMap = {}) {
+export async function fetchAllFeeds(config, seenMap = {}, extraItems = []) {
   const lookbackHours = config.settings?.lookback_hours ?? 36;
   const maxPerFeed = config.settings?.max_items_per_feed ?? 6;
   const concurrency = config.settings?.fetch_concurrency ?? 8;
+  const watchlist = config.watchlist || [];
   const cutoffMs = Date.now() - lookbackHours * 60 * 60 * 1000;
 
   const results = await mapWithConcurrency(config.feeds, concurrency, (feed) =>
@@ -278,7 +351,7 @@ export async function fetchAllFeeds(config, seenMap = {}) {
     failedFeeds: [],
   };
 
-  const collected = [];
+  const collected = [...extraItems];
   for (const res of results) {
     if (res.ok) {
       stats.succeededFeeds += 1;
@@ -288,8 +361,24 @@ export async function fetchAllFeeds(config, seenMap = {}) {
     }
   }
 
-  collected.sort((a, b) => b.publishedMs - a.publishedMs);
+  // Tag watchlist hits and sort watchlist hits slightly higher within fresh articles
+  for (const item of collected) {
+    item.watchlistMatches = matchWatchlist(`${item.title} ${item.snippet || ""}`, watchlist);
+  }
+
+  collected.sort((a, b) => {
+    const aHit = a.watchlistMatches.length > 0 ? 1 : 0;
+    const bHit = b.watchlistMatches.length > 0 ? 1 : 0;
+    if (aHit !== bHit) return bHit - aHit;
+    return (b.publishedMs || 0) - (a.publishedMs || 0);
+  });
+
   const deduped = deduplicateItems(collected, seenMap);
+
+  if (config.settings?.enable_content_enrichment !== false) {
+    stats.enrichedCount = await enrichSparseSnippets(deduped, 10);
+  }
+
   const numbered = deduped.map((item, idx) => ({
     id: `item_${idx + 1}`,
     ...item,
