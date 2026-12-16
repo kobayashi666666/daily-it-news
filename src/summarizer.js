@@ -1,6 +1,51 @@
 import { GoogleGenAI } from "@google/genai";
 
-const DEFAULT_MODEL = "gemini-4-hydrogen";
+const DEFAULT_MODEL = "gemini-3.5-flash-lite";
+const FALLBACK_MODEL = "gemini-4-hydrogen";
+const API_TIMEOUT_MS = 60_000;
+
+function withTimeout(promise, ms, label) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      reject(new Error(`${label} timed out after ${Math.round(ms / 1000)}s`));
+    }, ms);
+    promise.then(
+      (val) => {
+        clearTimeout(timer);
+        resolve(val);
+      },
+      (err) => {
+        clearTimeout(timer);
+        reject(err);
+      }
+    );
+  });
+}
+
+/**
+ * Pick a balanced slice of freshest candidates across all categories
+ * so no single noisy feed crowds out other domains and prompts stay fast.
+ */
+function selectBalancedCandidates(candidates, categories, maxPerCategory = 8, maxTotal = 45) {
+  const buckets = new Map(categories.map((c) => [c.id, []]));
+  for (const item of candidates) {
+    const bucket = buckets.get(item.category);
+    if (bucket && bucket.length < maxPerCategory) {
+      bucket.push(item);
+    }
+  }
+  const balanced = [];
+  for (let i = 0; i < maxPerCategory; i++) {
+    for (const cat of categories) {
+      const list = buckets.get(cat.id);
+      if (list && list[i]) {
+        balanced.push(list[i]);
+        if (balanced.length >= maxTotal) return balanced;
+      }
+    }
+  }
+  return balanced;
+}
 
 const DIGEST_JSON_SCHEMA = {
   type: "object",
@@ -130,15 +175,16 @@ export async function summarizeWithGemini(candidates, config) {
   const itemsById = new Map(candidates.map((item) => [item.id, item]));
   const validCatIds = new Set(config.categories.map((c) => c.id));
 
-  // Cap prompt payload to top 70 freshest items across categories for high signal & low token use
-  const promptItems = candidates.slice(0, 70).map((item) => ({
+  // Select balanced top candidates across all 6 categories for fast, high-signal summarization
+  const balancedCandidates = selectBalancedCandidates(candidates, config.categories, 8, 45);
+  const promptItems = balancedCandidates.map((item) => ({
     id: item.id,
     source: item.source,
     region: item.region,
     default_category: item.category,
     published_at: item.publishedAt,
     title: item.title,
-    snippet: item.snippet,
+    snippet: (item.snippet || "").slice(0, 220),
   }));
 
   const systemInstruction = [
@@ -160,82 +206,108 @@ export async function summarizeWithGemini(candidates, config) {
     JSON.stringify(promptItems),
   ].join("\n");
 
-  try {
-    const ai = new GoogleGenAI({ apiKey });
-    const interaction = await ai.interactions.create({
-      model,
-      system_instruction: systemInstruction,
-      input: userPrompt,
-      store: false,
-      response_format: {
-        type: "text",
-        mime_type: "application/json",
-        schema: DIGEST_JSON_SCHEMA,
-      },
-    });
+  const modelsToTry = model === FALLBACK_MODEL ? [model] : [model, FALLBACK_MODEL];
+  let lastError = null;
 
-    const rawText = interaction.output_text;
-    if (!rawText) {
-      throw new Error("Gemini returned empty output_text");
+  for (const currentModel of modelsToTry) {
+    try {
+      console.log(
+        `[summarizer] Calling Gemini API (model=${currentModel}, candidates=${promptItems.length})...`
+      );
+      const t0 = Date.now();
+      const ai = new GoogleGenAI({ apiKey });
+      const interaction = await withTimeout(
+        ai.interactions.create({
+          model: currentModel,
+          system_instruction: systemInstruction,
+          input: userPrompt,
+          store: false,
+          response_format: {
+            type: "text",
+            mime_type: "application/json",
+            schema: DIGEST_JSON_SCHEMA,
+          },
+        }),
+        API_TIMEOUT_MS,
+        `Gemini API (${currentModel})`
+      );
+
+      console.log(
+        `[summarizer] Gemini responded in ${((Date.now() - t0) / 1000).toFixed(1)}s (model=${currentModel})`
+      );
+
+      const rawText = interaction.output_text;
+      if (!rawText) {
+        throw new Error("Gemini returned empty output_text");
+      }
+
+      const parsed = JSON.parse(rawText);
+
+      // Strict verification: bind every item back to real fetched source & URL
+      const seenIds = new Set();
+      const verifiedItems = [];
+      for (const entry of parsed.items || []) {
+        const original = itemsById.get(entry.id);
+        if (!original || seenIds.has(entry.id)) continue;
+        seenIds.add(entry.id);
+
+        const category = validCatIds.has(entry.category) ? entry.category : original.category;
+        verifiedItems.push({
+          id: original.id,
+          category,
+          title_ja: (entry.title_ja || original.title).trim(),
+          summary_ja: (entry.summary_ja || original.snippet || "").trim(),
+          // Locked strictly from real RSS fetch:
+          url: original.url,
+          source: original.source,
+          region: original.region,
+          publishedAt: original.publishedAt,
+        });
+      }
+
+      const verifiedHighlights = [];
+      const hlSeen = new Set();
+      for (const hl of parsed.highlights || []) {
+        const original = itemsById.get(hl.id);
+        if (!original || hlSeen.has(hl.id)) continue;
+        hlSeen.add(hl.id);
+
+        const matchedItem = verifiedItems.find((i) => i.id === original.id);
+        verifiedHighlights.push({
+          id: original.id,
+          headline_ja: (hl.headline_ja || matchedItem?.title_ja || original.title).trim(),
+          reason_ja: (hl.reason_ja || matchedItem?.summary_ja || "").trim(),
+          url: original.url,
+          source: original.source,
+          region: original.region,
+          category: matchedItem?.category || original.category,
+        });
+      }
+
+      if (!verifiedItems.length) {
+        throw new Error("No valid item IDs matched fetched candidates");
+      }
+
+      return {
+        mode: "ai",
+        fallbackReason: null,
+        modelUsed: currentModel,
+        editorialIntroJa: (parsed.editorial_intro_ja || "").trim(),
+        highlights: verifiedHighlights,
+        items: verifiedItems,
+      };
+    } catch (err) {
+      lastError = err;
+      console.warn(`[summarizer] Attempt with ${currentModel} failed: ${err.message}`);
     }
-
-    const parsed = JSON.parse(rawText);
-
-    // Strict verification: bind every item back to real fetched source & URL
-    const seenIds = new Set();
-    const verifiedItems = [];
-    for (const entry of parsed.items || []) {
-      const original = itemsById.get(entry.id);
-      if (!original || seenIds.has(entry.id)) continue;
-      seenIds.add(entry.id);
-
-      const category = validCatIds.has(entry.category) ? entry.category : original.category;
-      verifiedItems.push({
-        id: original.id,
-        category,
-        title_ja: (entry.title_ja || original.title).trim(),
-        summary_ja: (entry.summary_ja || original.snippet || "").trim(),
-        // Locked strictly from real RSS fetch:
-        url: original.url,
-        source: original.source,
-        region: original.region,
-        publishedAt: original.publishedAt,
-      });
-    }
-
-    const verifiedHighlights = [];
-    const hlSeen = new Set();
-    for (const hl of parsed.highlights || []) {
-      const original = itemsById.get(hl.id);
-      if (!original || hlSeen.has(hl.id)) continue;
-      hlSeen.add(hl.id);
-
-      const matchedItem = verifiedItems.find((i) => i.id === original.id);
-      verifiedHighlights.push({
-        id: original.id,
-        headline_ja: (hl.headline_ja || matchedItem?.title_ja || original.title).trim(),
-        reason_ja: (hl.reason_ja || matchedItem?.summary_ja || "").trim(),
-        url: original.url,
-        source: original.source,
-        region: original.region,
-        category: matchedItem?.category || original.category,
-      });
-    }
-
-    if (!verifiedItems.length) {
-      throw new Error("No valid item IDs matched fetched candidates");
-    }
-
-    return {
-      mode: "ai",
-      fallbackReason: null,
-      modelUsed: model,
-      editorialIntroJa: (parsed.editorial_intro_ja || "").trim(),
-      highlights: verifiedHighlights,
-      items: verifiedItems,
-    };
-  } catch (err) {
-    console.warn(`[summarizer] Gemini API failed, falling back to RSS mode: ${err.message}`);
-    return buildFallbackDigest(candidates, config.categories, `Gemini API error: ${err.message}`);
   }
+
+  console.warn(
+    `[summarizer] All Gemini attempts failed, falling back to RSS mode: ${lastError?.message}`
+  );
+  return buildFallbackDigest(
+    candidates,
+    config.categories,
+    `Gemini API error: ${lastError?.message}`
+  );
 }
