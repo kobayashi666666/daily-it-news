@@ -18,10 +18,11 @@
 - **26+ 全球与日本权威 IT 一次信息源**：覆盖 **AI / LLM**、**Cloud / AWS**、**Infra / Linux**、**Security**、**Dev / OSS**、**Big Tech** 六大领域（OpenAI、DeepMind、AWS Blog、Cloudflare、Publickey、LWN、The Hacker News、Hacker News、GitHub Blog、TechCrunch、Zenn、ITmedia 等）。
 - **严格防编造（Anti-Hallucination）架构**：所有文章 URL、来源媒体和发布时间均由代码从真实 RSS 数据直接锁定；AI 仅通过引用真实文章 ID 完成精选、分类和翻译摘要，物理杜绝虚构新闻与假链接。
 - **多语言一键切换（i18n）**：默认日语（`ja`），开箱支持 **日本語 (`ja`)**、**简体中文 (`zh`)**、**繁體中文 (`zh-TW`)**、**English (`en`)**、**한국어 (`ko`)** —— 网页 UI、分类名、邮件标题、AI 翻译摘要全链路联动切换。
-- **编辑级阅读体验 + 永久历史归档**：
-  - 网页版支持实时关键词搜索（快捷键 `/`）、6 大分类筛选、明暗主题切换（快捷键 `T`）、阅读进度条及 `docs/archive.html` 永久日期归档。
+- **编辑级阅读体验 + 永久历史归档 + 本站 RSS 输出**：
+  - 网页版支持实时关键词搜索（快捷键 `/`）、6 大分类筛选、**本地「稍后阅读」书签收藏夹**、明暗主题切换（快捷键 `T`）、阅读进度条及 `docs/archive.html` 永久日期归档。
+  - 自动输出标准 RSS 2.0 订阅源（`docs/feed.xml`），支持用 Inoreader / Feedly / NetNewsWire 等任意 RSS 阅读器订阅。
   - 邮件版采用全内联 CSS 布局，在 Gmail 手机/桌面端均不乱版，同时内置「直达完整网页版」按钮与当日精选速览。
-- **跨天去重 + 异常降级兜底**：内置 14 天 URL 去重（`data/seen_urls.json`）；若某天 Gemini API 临时限流，自动降级为 RSS 一次信息直出模式，确保每日不断更。
+- **双层去重 + 强容错 + 自动化测试**：内置 14 天 URL 去重（`data/seen_urls.json`）+ 跨媒体相似标题去重；RSS XML BOM 清洗与超时重试、SMTP 自动重试、Gemini API 异常降级兜底；每次 Actions 运行前自动执行 `npm test` 单元测试门禁。
 
 ---
 
@@ -90,7 +91,8 @@ flowchart LR
 - **本地开发与调试**：
   ```bash
   npm install
-  npm run dry-run                    # 使用默认语言 (ja) 本地试跑，不发邮件，在 docs/ 生成预览
+  npm test                               # 运行自动化单元测试
+  npm run dry-run                        # 使用默认语言 (ja) 本地试跑，不发邮件，在 docs/ 生成预览
   node src/main.js --dry-run --lang=zh   # 预览简体中文版本
   node src/main.js --dry-run --lang=en   # 预览英文版本
   ```
@@ -110,11 +112,13 @@ daily-it-news/
 │   ├── renderer.js                     # 编辑级网页 HTML、归档页、Gmail 邮件 HTML 渲染
 │   ├── mailer.js                       # Gmail SMTP 发信模块
 │   └── main.js                         # 主流程编排
+├── tests/digest.test.js                # Node 原生单元测试套件（i18n/去重/安全/渲染/RSS）
 ├── data/seen_urls.json                 # 自动维护的 14 天已发文章去重记录
 └── docs/                               # GitHub Pages 发布目录（每日自动更新与归档）
     ├── index.html                      # 最新一期日报
     ├── archive.html                    # 历史归档目录页
     ├── archive.json                    # 归档元数据索引
+    ├── feed.xml                        # 标准 RSS 2.0 订阅源
     └── YYYY-MM-DD.html                 # 每日永久归档 HTML
 ```
 

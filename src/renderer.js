@@ -17,6 +17,8 @@ const ICONS = {
   clock: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
   clear: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
   check: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`,
+  bookmark: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>`,
+  rss: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>`,
 };
 
 function escapeHtml(str) {
@@ -187,6 +189,16 @@ function renderWebReportHtml({ dateInfo, digest, grouped, fetchStats, locale, is
               ${showOriginal ? `<p class="original-title">${escapeHtml(ui.originalTitleLabel)}: ${escapeHtml(item.originalTitle)}</p>` : ""}
               <p class="article-summary">${escapeHtml(item.summary)}</p>
               <div class="article-footer">
+                <button
+                  class="bookmark-btn"
+                  type="button"
+                  data-url="${escapeHtml(item.url)}"
+                  data-label-add="${escapeHtml(ui.bookmarkAdd)}"
+                  data-label-saved="${escapeHtml(ui.bookmarkSaved)}"
+                  aria-pressed="false"
+                >
+                  ${ICONS.bookmark}<span class="bm-label">${escapeHtml(ui.bookmarkAdd)}</span>
+                </button>
                 <a class="inline-action" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
                   <span>${escapeHtml(ui.readOriginal)}</span>${ICONS.arrowUpRight}
                 </a>
@@ -207,6 +219,7 @@ function renderWebReportHtml({ dateInfo, digest, grouped, fetchStats, locale, is
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(ui.brandName)} — ${escapeHtml(dateInfo.dateLabel)}</title>
+  <link rel="alternate" type="application/rss+xml" title="${escapeHtml(ui.brandName)} RSS" href="feed.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -776,7 +789,42 @@ function renderWebReportHtml({ dateInfo, digest, grouped, fetchStats, locale, is
 
     .article-footer {
       display: flex;
-      justify-content: flex-end;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bookmark-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 150ms var(--ease-out);
+    }
+
+    .bookmark-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-muted);
+    }
+
+    .bookmark-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .bookmark-btn[aria-pressed="true"] svg {
+      fill: currentColor;
     }
 
     .inline-action {
@@ -893,6 +941,11 @@ function renderWebReportHtml({ dateInfo, digest, grouped, fetchStats, locale, is
           <span class="chip-count">${digest.items.length}</span>
         </button>
         ${filterButtonsHtml}
+        <button class="filter-chip" type="button" role="tab" aria-selected="false" data-cat="saved" id="savedFilterChip">
+          ${ICONS.bookmark}
+          <span>${escapeHtml(ui.savedFilter)}</span>
+          <span class="chip-count" id="savedCount">0</span>
+        </button>
       </div>
     </div>
 
@@ -903,7 +956,10 @@ function renderWebReportHtml({ dateInfo, digest, grouped, fetchStats, locale, is
 
     <footer class="page-footer">
       <span>${escapeHtml(ui.footerSourceNote)}</span>
-      <a class="inline-action" href="archive.html"><span>${escapeHtml(ui.openArchive)}</span>${ICONS.arrowRight}</a>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <a class="inline-action" href="feed.xml">${ICONS.rss}<span>${escapeHtml(ui.rssFeedLabel)}</span></a>
+        <a class="inline-action" href="archive.html"><span>${escapeHtml(ui.openArchive)}</span>${ICONS.arrowRight}</a>
+      </div>
     </footer>
   </div>
 
@@ -969,7 +1025,54 @@ function renderWebReportHtml({ dateInfo, digest, grouped, fetchStats, locale, is
       const searchInput = document.getElementById("searchInput");
       const searchClear = document.getElementById("searchClear");
       const emptySearchState = document.getElementById("emptySearchState");
+      const bookmarkBtns = Array.from(document.querySelectorAll(".bookmark-btn"));
+      const savedCountEl = document.getElementById("savedCount");
+      const BOOKMARK_KEY = "daily-it-bookmarks-v1";
       let activeCat = "all";
+
+      function loadBookmarks() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(BOOKMARK_KEY) || "[]");
+          return new Set(Array.isArray(arr) ? arr : []);
+        } catch {
+          return new Set();
+        }
+      }
+
+      const bookmarks = loadBookmarks();
+
+      function syncBookmarksUi() {
+        let onPageCount = 0;
+        bookmarkBtns.forEach((btn) => {
+          const url = btn.getAttribute("data-url");
+          const isSaved = bookmarks.has(url);
+          if (isSaved) onPageCount += 1;
+          btn.setAttribute("aria-pressed", String(isSaved));
+          const label = btn.querySelector(".bm-label");
+          if (label) {
+            label.textContent = isSaved
+              ? btn.getAttribute("data-label-saved")
+              : btn.getAttribute("data-label-add");
+          }
+        });
+        if (savedCountEl) savedCountEl.textContent = String(onPageCount);
+      }
+
+      bookmarkBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const url = btn.getAttribute("data-url");
+          if (bookmarks.has(url)) {
+            bookmarks.delete(url);
+          } else {
+            bookmarks.add(url);
+          }
+          localStorage.setItem(BOOKMARK_KEY, JSON.stringify(Array.from(bookmarks)));
+          syncBookmarksUi();
+          if (activeCat === "saved") applyFilters();
+        });
+      });
+
+      syncBookmarksUi();
 
       function applyFilters() {
         const q = searchInput.value.trim().toLowerCase();
@@ -977,7 +1080,10 @@ function renderWebReportHtml({ dateInfo, digest, grouped, fetchStats, locale, is
         let visibleTotal = 0;
 
         sections.forEach((sec) => {
-          const catMatch = activeCat === "all" || sec.getAttribute("data-cat") === activeCat;
+          const catMatch =
+            activeCat === "all" ||
+            activeCat === "saved" ||
+            sec.getAttribute("data-cat") === activeCat;
           if (!catMatch) {
             sec.style.display = "none";
             return;
@@ -986,7 +1092,10 @@ function renderWebReportHtml({ dateInfo, digest, grouped, fetchStats, locale, is
           let visibleInCat = 0;
           cards.forEach((card) => {
             const hay = card.getAttribute("data-search") || "";
-            const hit = !q || hay.includes(q);
+            const btn = card.querySelector(".bookmark-btn");
+            const isSaved = btn ? bookmarks.has(btn.getAttribute("data-url")) : false;
+            const savedMatch = activeCat !== "saved" || isSaved;
+            const hit = savedMatch && (!q || hay.includes(q));
             card.style.display = hit ? "" : "none";
             if (hit) visibleInCat += 1;
           });
@@ -1354,6 +1463,54 @@ function renderPlainText({ dateInfo, digest, grouped, locale, dailyWebUrl }) {
   return lines.filter((l) => l !== undefined).join("\n");
 }
 
+function escapeXml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function renderRssFeedXml({ dateInfo, digest, locale, siteBaseUrl }) {
+  const ui = locale.ui;
+  const base = siteBaseUrl || "https://kobayashi666666.github.io/daily-it-news";
+  const channelLink = `${base}/`;
+  const selfLink = `${base}/feed.xml`;
+  const buildDate = new Date().toUTCString();
+
+  const itemsXml = digest.items
+    .map((item) => {
+      const pubDate = (() => {
+        const d = new Date(item.publishedAt);
+        return Number.isNaN(d.getTime()) ? buildDate : d.toUTCString();
+      })();
+      return `    <item>
+      <title>${escapeXml(`[${item.source}] ${item.title}`)}</title>
+      <link>${escapeXml(item.url)}</link>
+      <guid isPermaLink="true">${escapeXml(item.url)}</guid>
+      <pubDate>${pubDate}</pubDate>
+      <category>${escapeXml(item.category)}</category>
+      <description>${escapeXml(item.summary)}</description>
+    </item>`;
+    })
+    .join("\n");
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${escapeXml(ui.brandName)} — ${escapeXml(ui.heroTitle)}</title>
+    <link>${escapeXml(channelLink)}</link>
+    <atom:link href="${escapeXml(selfLink)}" rel="self" type="application/rss+xml" />
+    <description>${escapeXml(digest.editorialIntro || ui.heroTitle)}</description>
+    <language>${escapeXml(locale.htmlLang)}</language>
+    <lastBuildDate>${buildDate}</lastBuildDate>
+${itemsXml}
+  </channel>
+</rss>
+`;
+}
+
 export function renderAllOutputs({
   docsDir,
   dateInfo,
@@ -1371,6 +1528,7 @@ export function renderAllOutputs({
   const dailyFilePath = path.join(docsDir, dailyFileName);
   const indexFilePath = path.join(docsDir, "index.html");
   const archiveFilePath = path.join(docsDir, "archive.html");
+  const rssFilePath = path.join(docsDir, "feed.xml");
 
   const dailyHtml = renderWebReportHtml({
     dateInfo,
@@ -1391,6 +1549,9 @@ export function renderAllOutputs({
 
   fs.writeFileSync(dailyFilePath, dailyHtml, "utf8");
   fs.writeFileSync(indexFilePath, indexHtml, "utf8");
+
+  const rssXml = renderRssFeedXml({ dateInfo, digest, locale, siteBaseUrl });
+  fs.writeFileSync(rssFilePath, rssXml, "utf8");
 
   const archiveEntries = updateArchiveMetadata(docsDir, {
     date: dateInfo.dateSlug,
@@ -1424,6 +1585,7 @@ export function renderAllOutputs({
     dailyFilePath,
     indexFilePath,
     archiveFilePath,
+    rssFilePath,
     dailyWebUrl,
     emailHtml,
     emailText,
