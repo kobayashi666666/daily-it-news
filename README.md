@@ -100,7 +100,23 @@ Go to **Settings → Secrets and variables → Actions → New repository secret
 </details>
 
 ### Step 4: Trigger Your First Run
-Go to **Actions → Daily IT News Digest → Run workflow**, optionally pick a language (`en`, `ja`, `zh`, `zh-TW`, `ko`), and click **Run workflow**.
+Go to **Actions → Daily IT News Digest → Run workflow**:
+- Optionally pick a `language` (`en`, `ja`, `zh`, `zh-TW`, `ko`).
+- Check `skip_email: true` to preview web publishing without sending emails/webhooks, or set `lookback_hours` (e.g. `72`) for catch-up runs.
+- Click **Run workflow** and wait ~30–60s for the green check.
+
+<details>
+<summary>Webhook & Telegram examples (WEBHOOK_URL auto-detects platform)</summary>
+
+Set `WEBHOOK_URL` to one or more comma-separated URLs:
+- **Feishu / Lark**: `https://open.feishu.cn/open-apis/bot/v2/hook/xxxx` *(if using custom keyword security, add `Daily IT`)*
+- **DingTalk**: `https://oapi.dingtalk.com/robot/send?access_token=xxxx` *(add custom keyword `Daily IT`)*
+- **WeCom**: `https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxxx`
+- **Discord**: `https://discord.com/api/webhooks/<id>/<token>`
+- **Slack**: `https://hooks.slack.com/services/T000/B000/XXXX`
+- **Telegram**: Set `TELEGRAM_BOT_TOKEN` (from `@BotFather`) + `TELEGRAM_CHAT_ID` (from `@userinfobot`).
+
+</details>
 
 ---
 
@@ -111,6 +127,7 @@ Go to **Actions → Daily IT News Digest → Run workflow**, optionally pick a l
 - **Run locally**:
   ```bash
   npm install
+  cp .env.example .env                   # Fill in LLM / SMTP / Webhook settings
   npm run doctor                         # Validate feeds.yaml, LLM, SMTP handshake & webhooks
   npm test                               # Run unit & integration test suite
   npm run dry-run                        # Local daily preview (no email sent)

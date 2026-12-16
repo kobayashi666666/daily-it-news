@@ -71,8 +71,18 @@
 - **QQ 邮箱**：网页版 QQ 邮箱 → 设置 → 账号 → POP3/IMAP/SMTP 服务 → 开启「IMAP/SMTP 服务」获取 16 位授权码填入 `SMTP_PASS`（系统自动识别 `smtp.qq.com:465`）。
 - **网易 163 / 126 邮箱**：网页版设置 → POP3/SMTP/IMAP → 开启 IMAP/SMTP 服务获取授权密码填入 `SMTP_PASS`（系统自动识别 `smtp.163.com:465`）。
 
+#### 常见 IM 机器人 `WEBHOOK_URL` 示例（自动识别平台，支持英文逗号拼接多个）
+- **飞书（Feishu / Lark）**：`https://open.feishu.cn/open-apis/bot/v2/hook/xxxx`（安全设置选自定义关键词并填 `Daily IT`）
+- **企业微信（WeCom）**：`https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxxx`
+- **钉钉（DingTalk）**：`https://oapi.dingtalk.com/robot/send?access_token=xxxx`（安全设置选自定义关键词并填 `Daily IT`）
+- **Discord**：`https://discord.com/api/webhooks/<id>/<token>`
+- **Slack**：`https://hooks.slack.com/services/T000/B000/XXXX`
+- **Telegram**：单独配置 `TELEGRAM_BOT_TOKEN`（找 `@BotFather` 创建）+ `TELEGRAM_CHAT_ID`（找 `@userinfobot` 查看）。
+
 ### 第 4 步：手动测试运行
-进入 **Actions → Daily IT News Digest → Run workflow**，下拉选择 `zh`（或其他语言），点击 **Run workflow**，约 30~60 秒即可收到第一封日报！
+进入 **Actions → Daily IT News Digest → Run workflow**：
+- 下拉选择 `zh`（或其他语言），初次调试可先勾选 `skip_email: true`（仅生成网页归档，不发邮件/Webhook）；漏跑时可在 `lookback_hours` 填 `72` 补抓。
+- 点击 **Run workflow**，约 30~60 秒变绿即可验收！
 
 ---
 
@@ -83,6 +93,7 @@
 - **本地开发与测试**：
   ```bash
   npm install
+  cp .env.example .env                   # 复制模板并填入 AI Key / SMTP / Webhook
   npm run doctor                         # 一键自检 feeds.yaml、AI 配置、SMTP 握手与 Webhook
   npm test                               # 运行单元与集成测试
   npm run dry-run                        # 本地干跑（不发邮件）

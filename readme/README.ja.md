@@ -65,7 +65,22 @@
 > ※ 従来の `GMAIL_USER` / `GMAIL_APP_PASSWORD` もそのまま互換動作します。メール設定をすべて未入力にすると、メール送信をスキップして GitHub Pages と RSS のみ更新します。
 
 ### 4. 初回テスト実行
-**Actions → Daily IT News Digest → Run workflow** をクリックして実行し、緑チェック ✅ になれば完了です。
+**Actions → Daily IT News Digest → Run workflow** を開きます：
+- 必要に応じて `language`、`skip_email: true`（メール/Webhook 送信をスキップして Web のみ確認）、`lookback_hours`（例: `72` で過去分を遡及取得）を指定して **Run workflow** をクリック。
+- 30〜60 秒で緑チェック ✅ になれば完了です。
+
+<details>
+<summary>Webhook / Telegram の設定例（WEBHOOK_URL は自動判別）</summary>
+
+`WEBHOOK_URL` にはカンマ区切りで複数 URL を指定できます：
+- **Discord**: `https://discord.com/api/webhooks/<id>/<token>`
+- **Slack**: `https://hooks.slack.com/services/T000/B000/XXXX`
+- **Feishu / Lark**: `https://open.feishu.cn/open-apis/bot/v2/hook/xxxx`（※キーワード認証利用時は `Daily IT` を登録）
+- **DingTalk**: `https://oapi.dingtalk.com/robot/send?access_token=xxxx`（※キーワード認証に `Daily IT` を登録）
+- **WeCom**: `https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxxx`
+- **Telegram**: `TELEGRAM_BOT_TOKEN`（`@BotFather` で発行）と `TELEGRAM_CHAT_ID`（`@userinfobot` で確認）を設定。
+
+</details>
 
 ---
 
@@ -75,7 +90,8 @@
 - **ローカルテスト**:
   ```bash
   npm install
-  npm run doctor
+  cp .env.example .env                   # API キー・SMTP・Webhook を記入
+  npm run doctor                         # feeds.yaml・AI・SMTP 接続を一括診断
   npm test
   npm run dry-run
   npm run weekly:dry-run
