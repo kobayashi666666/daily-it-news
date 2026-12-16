@@ -125,6 +125,14 @@ export function renderDailyWebHtml({ dateInfo, digest, grouped, fetchStats, loca
                   >
                     ${ICONS.checkCircle}<span class="read-label">${escapeHtml(ui.markRead)}</span>
                   </button>
+                  <button
+                    class="action-pill copy-md-btn"
+                    type="button"
+                    data-label="${escapeHtml(ui.copyMarkdown)}"
+                    data-copied="${escapeHtml(ui.copiedMarkdown)}"
+                  >
+                    ${ICONS.copy}<span class="copy-md-label">${escapeHtml(ui.copyMarkdown)}</span>
+                  </button>
                 </div>
                 <a class="inline-action article-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
                   <span>${escapeHtml(ui.readOriginal)}</span>${ICONS.arrowUpRight}
@@ -688,10 +696,15 @@ ${SHARED_THEME_CSS}
     .article-summary {
       margin: 0 0 14px;
       max-width: 68ch;
-      font-size: 14.5px;
+      font-size: var(--summary-size, 14.5px);
       color: var(--text-secondary);
       line-height: 1.75;
     }
+
+    [data-font-size="compact"] { --summary-size: 13.5px; }
+    [data-font-size="large"] { --summary-size: 16.5px; }
+    [data-font-size="large"] .article-title { font-size: 19px; }
+    [data-font-size="compact"] .article-title { font-size: 16px; }
 
     .article-footer {
       display: flex;
@@ -884,6 +897,9 @@ ${SHARED_THEME_CSS}
           ${ICONS.link}<span class="copy-label">${escapeHtml(ui.copyLink)}</span>
         </button>
         <a class="nav-btn" href="archive.html">${ICONS.archive}<span>${escapeHtml(ui.archiveLink)}</span></a>
+        <button class="nav-btn icon-btn" id="fontSizeToggle" type="button" aria-label="${escapeHtml(ui.fontSizeLabel)}" title="${escapeHtml(ui.fontSizeLabel)}">
+          ${ICONS.typeSize}
+        </button>
         <button class="nav-btn icon-btn" id="shortcutsBtn" type="button" aria-label="${escapeHtml(ui.shortcutsHint)}" title="${escapeHtml(ui.shortcutsHint)} (?)">
           ${ICONS.keyboard}
         </button>
@@ -997,6 +1013,21 @@ ${SHARED_THEME_CSS}
       }
 
       document.getElementById("themeToggle").addEventListener("click", toggleTheme);
+
+      // Reading font-size cycler (normal -> large -> compact)
+      const fontSizes = ["normal", "large", "compact"];
+      const savedSize = localStorage.getItem("daily-it-font-size") || "normal";
+      if (savedSize !== "normal") root.setAttribute("data-font-size", savedSize);
+      const fontSizeBtn = document.getElementById("fontSizeToggle");
+      if (fontSizeBtn) {
+        fontSizeBtn.addEventListener("click", () => {
+          const cur = root.getAttribute("data-font-size") || "normal";
+          const next = fontSizes[(fontSizes.indexOf(cur) + 1) % fontSizes.length];
+          if (next === "normal") root.removeAttribute("data-font-size");
+          else root.setAttribute("data-font-size", next);
+          localStorage.setItem("daily-it-font-size", next);
+        });
+      }
 
       // Copy permanent date URL
       const copyBtn = document.getElementById("copyPermalinkBtn");
@@ -1151,6 +1182,19 @@ ${SHARED_THEME_CSS}
         card.querySelectorAll(".article-link").forEach((link) => {
           link.addEventListener("click", () => setRead(card.getAttribute("data-url"), true));
         });
+        const copyMdBtn = card.querySelector(".copy-md-btn");
+        if (copyMdBtn) {
+          copyMdBtn.addEventListener("click", async () => {
+            const md = "- **[" + card.getAttribute("data-title") + "](" + card.getAttribute("data-url") + ")** (" + card.getAttribute("data-source") + ")\\n  - " + card.getAttribute("data-summary");
+            try {
+              await navigator.clipboard.writeText(md);
+              const lbl = copyMdBtn.querySelector(".copy-md-label");
+              const orig = copyMdBtn.getAttribute("data-label");
+              lbl.textContent = copyMdBtn.getAttribute("data-copied");
+              setTimeout(() => { lbl.textContent = orig; }, 1600);
+            } catch {}
+          });
+        }
       });
 
       if (exportBtn) {

@@ -17,6 +17,16 @@ on:
           - zh-TW
           - en
           - ko
+      skip_email:
+        description: "Skip email & webhook delivery (web preview only)"
+        required: false
+        type: boolean
+        default: false
+      lookback_hours:
+        description: "Override lookback window in hours (e.g. 72 for catch-up)"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -46,6 +56,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          LLM_PROVIDER: ${{ secrets.LLM_PROVIDER || vars.LLM_PROVIDER }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL || vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL || vars.LLM_MODEL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          LOOKBACK_HOURS: ${{ inputs.lookback_hours }}
           DIGEST_LANGUAGE: ${{ inputs.language || secrets.DIGEST_LANGUAGE || vars.DIGEST_LANGUAGE || 'ja' }}
           DIGEST_TIMEZONE: ${{ secrets.DIGEST_TIMEZONE || vars.DIGEST_TIMEZONE || 'Asia/Tokyo' }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
@@ -57,8 +73,16 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SITE_BASE_URL: ${{ secrets.SITE_BASE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
-        run: npm start
+        run: |
+          if [ "${{ inputs.skip_email }}" = "true" ]; then
+            node src/main.js --no-email
+          else
+            npm start
+          fi
 
       - name: Commit & push daily HTML archive & state
         run: |

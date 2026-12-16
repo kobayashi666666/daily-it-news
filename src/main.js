@@ -16,6 +16,7 @@ import {
 } from "./renderer.js";
 import { writePwaAssets } from "./pwa.js";
 import { sendDigestEmail, hasEmailCredentials } from "./mailer.js";
+import { sendWebhookNotifications } from "./notifier.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
@@ -25,7 +26,8 @@ function parseCliArgs(argv) {
   const isWeekly = argv.includes("--weekly");
   const skipEmail = argv.includes("--no-email") || isDryRun;
   const langArg = argv.find((a) => a.startsWith("--lang="))?.split("=")[1];
-  return { isDryRun, isWeekly, skipEmail, langArg };
+  const lookbackArg = argv.find((a) => a.startsWith("--lookback="))?.split("=")[1];
+  return { isDryRun, isWeekly, skipEmail, langArg, lookbackArg };
 }
 
 function getIsoWeekSlug(date = new Date()) {
@@ -89,6 +91,21 @@ async function runWeekly({ config, locale, dateInfo, docsDir, siteBaseUrl, isDry
     recordDelivery(deliveryStatePath, deliveryKey, { messageId: mailRes.messageId, lang: locale.code });
   } else {
     console.log("[mailer] Skipped sending weekly email (dry-run / --no-email / no SMTP credentials).");
+  }
+
+  if (!skipEmail) {
+    const whResults = await sendWebhookNotifications({
+      title: `${locale.ui.weeklyEmailSubjectPrefix} ${weekSlug} ${locale.ui.weeklyHeroTitle}`,
+      intro: weekly.weeklyIntro,
+      items: weekly.topPicks || [],
+      webUrl: rendered.weeklyWebUrl,
+      dateLabel: weekSlug,
+    });
+    if (whResults.length) {
+      console.log(
+        `[notifier] Weekly webhooks: ${whResults.map((r) => `${r.channel}=${r.ok ? "ok" : "fail"}`).join(", ")}`
+      );
+    }
   }
 }
 
@@ -201,14 +218,38 @@ async function runDaily({ config, locale, dateInfo, docsDir, siteBaseUrl, isDryR
   } else {
     console.log("[mailer] Skipped sending email (dry-run / --no-email / no SMTP credentials).");
   }
+
+  if (!skipEmail) {
+    const notifyItems =
+      digest.highlights?.length > 0
+        ? digest.highlights.map((h) => ({ title: h.headline, source: h.source, url: h.url }))
+        : digest.items.slice(0, 6);
+    const whResults = await sendWebhookNotifications({
+      title: `${locale.ui.emailSubjectPrefix} ${dateInfo.dateLabel} ${locale.ui.emailSubjectSuffix}`,
+      intro: digest.editorialIntro,
+      items: notifyItems,
+      webUrl: rendered.dailyWebUrl,
+      dateLabel: dateInfo.dateLabel,
+    });
+    if (whResults.length) {
+      console.log(
+        `[notifier] Daily webhooks: ${whResults.map((r) => `${r.channel}=${r.ok ? "ok" : "fail"}`).join(", ")}`
+      );
+    }
+  }
 }
 
 async function run() {
   const tStart = Date.now();
-  const { isDryRun, isWeekly, skipEmail, langArg } = parseCliArgs(process.argv);
+  const { isDryRun, isWeekly, skipEmail, langArg, lookbackArg } = parseCliArgs(process.argv);
 
   const configPath = path.join(ROOT_DIR, "config", "feeds.yaml");
   const config = yaml.load(fs.readFileSync(configPath, "utf8"));
+
+  const lookbackOverride = Number(lookbackArg || process.env.LOOKBACK_HOURS || "");
+  if (Number.isFinite(lookbackOverride) && lookbackOverride > 0) {
+    config.settings = { ...(config.settings || {}), lookback_hours: lookbackOverride };
+  }
 
   const rawLang = langArg || process.env.DIGEST_LANGUAGE || config.settings?.language || "ja";
   const timeZone = process.env.DIGEST_TIMEZONE || config.settings?.timezone || "Asia/Tokyo";

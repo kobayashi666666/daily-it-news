@@ -50,12 +50,15 @@
 
 | Secret 名 | 説明 | 必須 |
 | :--- | :--- | :---: |
-| `GEMINI_API_KEY` | [Google AI Studio](https://aistudio.google.com/apikey) で無料取得した API キー | 推奨 |
+| `GEMINI_API_KEY` | [Google AI Studio](https://aistudio.google.com/apikey) で無料取得した API キー | AI 案 A |
+| `LLM_API_KEY` | OpenAI 互換 API キー（DeepSeek / OpenAI / OpenRouter / Groq 等） | AI 案 B |
+| `LLM_BASE_URL` | OpenAI 互換 API のエンドポイント（例: `https://api.deepseek.com/v1`） | 案 B 利用時 |
+| `LLM_MODEL` | モデル名（例: `deepseek-chat`, `gpt-4o-mini`） | 案 B 利用時 |
 | `SMTP_USER` | 送信元メールアドレス（例: `you@gmail.com` / `you@outlook.com`） | メール送信時 |
 | `SMTP_PASS` | アプリパスワード / SMTP 認証コード（通常のログインパスワードではありません） | メール送信時 |
 | `RECIPIENT_EMAIL` | 宛先メールアドレス（カンマ区切りで複数指定可・省略時は `SMTP_USER` 宛） | 任意 |
-| `SMTP_HOST` | 独自 SMTP サーバーを使う場合のみ指定（Gmail / Outlook / iCloud / Yahoo 等は自動判別） | 任意 |
-| `SMTP_PORT` | SMTP ポート（省略時は自動設定: `465` または `587`） | 任意 |
+| `WEBHOOK_URL` | Slack / Discord / 飛書 / DingTalk / WeCom 等の Webhook URL（自動判別） | 任意 |
+| `TELEGRAM_BOT_TOKEN` | Telegram Bot トークン（`TELEGRAM_CHAT_ID` と併用） | 任意 |
 | `DIGEST_LANGUAGE` | 出力言語: `ja` / `zh` / `zh-TW` / `en` / `ko`（デフォルト: `ja`） | 任意 |
 | `DIGEST_TIMEZONE` | タイムゾーン（デフォルト: `Asia/Tokyo`） | 任意 |
 
@@ -72,6 +75,7 @@
 - **ローカルテスト**:
   ```bash
   npm install
+  npm run doctor
   npm test
   npm run dry-run
   npm run weekly:dry-run

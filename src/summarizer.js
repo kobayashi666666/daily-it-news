@@ -2,7 +2,46 @@ import { GoogleGenAI } from "@google/genai";
 
 const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 const FALLBACK_MODEL = "gemini-4-hydrogen";
+const DEFAULT_OPENAI_BASE_URL = "https://api.openai.com/v1";
+const DEFAULT_OPENAI_MODEL = "gpt-4o-mini";
 const API_TIMEOUT_MS = 90_000;
+
+/**
+ * Resolve configured LLM providers in priority order.
+ * Supports Google Gemini (GEMINI_API_KEY) and any OpenAI-compatible endpoint
+ * (DeepSeek, OpenAI, OpenRouter, SiliconFlow, Groq, etc. via LLM_API_KEY / OPENAI_API_KEY).
+ */
+export function resolveLlmProviders(env = process.env) {
+  const geminiKey = (env.GEMINI_API_KEY || "").trim();
+  const geminiModel = (env.GEMINI_MODEL || DEFAULT_MODEL).trim();
+  const openaiKey = (env.LLM_API_KEY || env.OPENAI_API_KEY || "").trim();
+  const openaiBaseUrl = (env.LLM_BASE_URL || env.OPENAI_BASE_URL || DEFAULT_OPENAI_BASE_URL)
+    .trim()
+    .replace(/\/$/, "");
+  const openaiModel = (env.LLM_MODEL || env.OPENAI_MODEL || DEFAULT_OPENAI_MODEL).trim();
+  const preferred = (env.LLM_PROVIDER || "").trim().toLowerCase();
+
+  const providers = [];
+  const geminiCfg = geminiKey ? { type: "gemini", apiKey: geminiKey, model: geminiModel } : null;
+  const openaiCfg = openaiKey
+    ? { type: "openai", apiKey: openaiKey, baseUrl: openaiBaseUrl, model: openaiModel }
+    : null;
+
+  if (preferred === "openai" || preferred === "openai-compatible") {
+    if (openaiCfg) providers.push(openaiCfg);
+    if (geminiCfg) providers.push(geminiCfg);
+  } else {
+    if (geminiCfg) providers.push(geminiCfg);
+    if (openaiCfg) providers.push(openaiCfg);
+  }
+  return providers;
+}
+
+function stripJsonFence(raw) {
+  const trimmed = String(raw || "").trim();
+  const match = trimmed.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
+  return match ? match[1].trim() : trimmed;
+}
 
 function withTimeout(promise, ms, label) {
   return new Promise((resolve, reject) => {
@@ -277,12 +316,90 @@ async function callGeminiJson({ apiKey, preferredModel, systemInstruction, userP
   throw lastError || new Error("All Gemini API attempts failed");
 }
 
+async function callOpenAiCompatibleJson({
+  apiKey,
+  baseUrl,
+  model,
+  systemInstruction,
+  userPrompt,
+  schema,
+}) {
+  const endpoint = `${baseUrl}/chat/completions`;
+  console.log(`[summarizer] Calling OpenAI-compatible API (model=${model}, base=${baseUrl})...`);
+  const t0 = Date.now();
+  const schemaPrompt = `${systemInstruction}\n\nRespond ONLY with valid JSON strictly matching this JSON Schema:\n${JSON.stringify(schema)}`;
+
+  const res = await withTimeout(
+    fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model,
+        temperature: 0.2,
+        response_format: { type: "json_object" },
+        messages: [
+          { role: "system", content: schemaPrompt },
+          { role: "user", content: userPrompt },
+        ],
+      }),
+    }),
+    API_TIMEOUT_MS,
+    `OpenAI-compatible API (${model})`
+  );
+
+  if (!res.ok) {
+    const errBody = await res.text().catch(() => "");
+    throw new Error(`HTTP ${res.status}: ${errBody.slice(0, 200)}`);
+  }
+
+  const data = await res.json();
+  const content = data?.choices?.[0]?.message?.content;
+  if (!content) {
+    throw new Error("OpenAI-compatible API returned empty content");
+  }
+  console.log(
+    `[summarizer] OpenAI-compatible API responded in ${((Date.now() - t0) / 1000).toFixed(1)}s (model=${model})`
+  );
+  return { parsed: JSON.parse(stripJsonFence(content)), modelUsed: model };
+}
+
+async function callLlmJson({ providers, systemInstruction, userPrompt, schema }) {
+  let lastError = null;
+  for (const p of providers) {
+    try {
+      if (p.type === "gemini") {
+        return await callGeminiJson({
+          apiKey: p.apiKey,
+          preferredModel: p.model,
+          systemInstruction,
+          userPrompt,
+          schema,
+        });
+      }
+      return await callOpenAiCompatibleJson({
+        apiKey: p.apiKey,
+        baseUrl: p.baseUrl,
+        model: p.model,
+        systemInstruction,
+        userPrompt,
+        schema,
+      });
+    } catch (err) {
+      lastError = err;
+      console.warn(`[summarizer] Provider ${p.type} (${p.model}) failed: ${err.message}`);
+    }
+  }
+  throw lastError || new Error("All LLM providers failed");
+}
+
 /**
  * Summarize & curate daily fetched items in the target locale using Gemini API.
  */
 export async function summarizeWithGemini(candidates, config, locale) {
-  const apiKey = (process.env.GEMINI_API_KEY || "").trim();
-  const model = (process.env.GEMINI_MODEL || DEFAULT_MODEL).trim();
+  const providers = resolveLlmProviders(process.env);
   const targetCount = config.settings?.target_total_items ?? 20;
 
   if (!candidates.length) {
@@ -296,12 +413,12 @@ export async function summarizeWithGemini(candidates, config, locale) {
     };
   }
 
-  if (!apiKey) {
+  if (!providers.length) {
     return buildFallbackDigest(
       candidates,
       config.categories,
       locale,
-      "GEMINI_API_KEY is not set; running in direct RSS mode."
+      "No GEMINI_API_KEY or LLM_API_KEY is set; running in direct RSS mode."
     );
   }
 
@@ -350,9 +467,8 @@ export async function summarizeWithGemini(candidates, config, locale) {
   ].join("\n");
 
   try {
-    const { parsed, modelUsed } = await callGeminiJson({
-      apiKey,
-      preferredModel: model,
+    const { parsed, modelUsed } = await callLlmJson({
+      providers,
       systemInstruction,
       userPrompt,
       schema: buildDigestSchema(locale),
@@ -436,8 +552,7 @@ export async function summarizeWithGemini(candidates, config, locale) {
  * Synthesize a Weekly Trend Recap from the past 7 days of verified archive items.
  */
 export async function summarizeWeeklyWithGemini(weekItems, locale) {
-  const apiKey = (process.env.GEMINI_API_KEY || "").trim();
-  const model = (process.env.GEMINI_MODEL || DEFAULT_MODEL).trim();
+  const providers = resolveLlmProviders(process.env);
 
   const indexed = weekItems.slice(0, 80).map((item, idx) => ({
     id: `w_${idx + 1}`,
@@ -465,8 +580,8 @@ export async function summarizeWeeklyWithGemini(weekItems, locale) {
   if (!indexed.length) {
     return fallback("No archived articles found in the past 7 days.");
   }
-  if (!apiKey) {
-    return fallback("GEMINI_API_KEY is not set; weekly recap generated directly from archive.");
+  if (!providers.length) {
+    return fallback("No GEMINI_API_KEY or LLM_API_KEY is set; weekly recap generated directly from archive.");
   }
 
   const systemInstruction = [
@@ -494,9 +609,8 @@ export async function summarizeWeeklyWithGemini(weekItems, locale) {
   ].join("\n\n");
 
   try {
-    const { parsed, modelUsed } = await callGeminiJson({
-      apiKey,
-      preferredModel: model,
+    const { parsed, modelUsed } = await callLlmJson({
+      providers,
       systemInstruction,
       userPrompt,
       schema: buildWeeklySchema(locale),

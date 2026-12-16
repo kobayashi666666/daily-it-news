@@ -97,6 +97,9 @@ export const LOCALES = {
       feedStatusArticles: "直近取得",
       feedStatusLatency: "応答",
       feedStatusNoData: "稼働データは次回のデイリー実行後に表示されます。",
+      copyMarkdown: "MD コピー",
+      copiedMarkdown: "コピー済",
+      fontSizeLabel: "文字サイズを切り替え",
     },
     categories: {
       ai: { name: "AI・生成AI・LLM", short: "AI / LLM" },
@@ -199,6 +202,9 @@ export const LOCALES = {
       feedStatusArticles: "最近抓取",
       feedStatusLatency: "耗时",
       feedStatusNoData: "源站监控数据将在下次日报运行后显示。",
+      copyMarkdown: "复制 MD",
+      copiedMarkdown: "已复制",
+      fontSizeLabel: "切换阅读字号",
     },
     categories: {
       ai: { name: "AI · 生成式 AI · 大模型", short: "AI / LLM" },
@@ -301,6 +307,9 @@ export const LOCALES = {
       feedStatusArticles: "最近擷取",
       feedStatusLatency: "耗時",
       feedStatusNoData: "來源監控資料將於下次日報執行後顯示。",
+      copyMarkdown: "複製 MD",
+      copiedMarkdown: "已複製",
+      fontSizeLabel: "切換閱讀字號",
     },
     categories: {
       ai: { name: "AI・生成式 AI・大型語言模型", short: "AI / LLM" },
@@ -403,6 +412,9 @@ export const LOCALES = {
       feedStatusArticles: "Fetched",
       feedStatusLatency: "Latency",
       feedStatusNoData: "Feed telemetry will appear after the next daily run.",
+      copyMarkdown: "Copy MD",
+      copiedMarkdown: "Copied",
+      fontSizeLabel: "Cycle reading font size",
     },
     categories: {
       ai: { name: "AI, Generative AI & LLMs", short: "AI / LLM" },
@@ -505,6 +517,9 @@ export const LOCALES = {
       feedStatusArticles: "최근 수집",
       feedStatusLatency: "응답",
       feedStatusNoData: "상태 데이터는 다음 데일리 실행 후 표시됩니다.",
+      copyMarkdown: "MD 복사",
+      copiedMarkdown: "복사됨",
+      fontSizeLabel: "글자 크기 전환",
     },
     categories: {
       ai: { name: "AI · 생성형 AI · LLM", short: "AI / LLM" },

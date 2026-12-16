@@ -19,11 +19,14 @@ import {
 import { parseGitHubTrendingHtml } from "../src/trending.js";
 import { updateFeedHealth, hasAlreadyDelivered, recordDelivery } from "../src/health.js";
 import { resolveSmtpConfig, hasEmailCredentials } from "../src/mailer.js";
+import { detectWebhookPlatform, buildWebhookPayload } from "../src/notifier.js";
+import { runDiagnostics } from "../src/doctor.js";
 import { writePwaAssets } from "../src/pwa.js";
 import {
   summarizeWithGemini,
   summarizeWeeklyWithGemini,
   selectBalancedCandidates,
+  resolveLlmProviders,
 } from "../src/summarizer.js";
 import {
   renderAllOutputs,
@@ -301,6 +304,8 @@ test("renderer & pwa: escapes XSS, builds daily, weekly, search-index, feed.xml,
     assert.ok(dailyHtml.includes("exportBookmarksBtn"));
     assert.ok(dailyHtml.includes("unreadToggleChip"));
     assert.ok(dailyHtml.includes("shortcutsPopover"));
+    assert.ok(dailyHtml.includes("copy-md-btn"));
+    assert.ok(dailyHtml.includes("fontSizeToggle"));
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
@@ -467,4 +472,65 @@ test("mailer: resolves universal SMTP presets, custom hosts, legacy Gmail, and e
   });
   assert.equal(legacy.host, "smtp.gmail.com");
   assert.equal(legacy.pass, "abcdefghijklmnop");
+});
+
+test("llm, notifier & doctor: resolves OpenAI/Gemini failover, detects webhooks, and runs diagnostics", async () => {
+  // 1. LLM provider resolution & failover order
+  const deepseekOnly = resolveLlmProviders({
+    LLM_API_KEY: "sk-test",
+    LLM_BASE_URL: "https://api.deepseek.com/v1/",
+    LLM_MODEL: "deepseek-chat",
+  });
+  assert.equal(deepseekOnly.length, 1);
+  assert.equal(deepseekOnly[0].type, "openai");
+  assert.equal(deepseekOnly[0].baseUrl, "https://api.deepseek.com/v1");
+  assert.equal(deepseekOnly[0].model, "deepseek-chat");
+
+  const dualOpenAiFirst = resolveLlmProviders({
+    LLM_PROVIDER: "openai",
+    GEMINI_API_KEY: "gem-key",
+    OPENAI_API_KEY: "oa-key",
+  });
+  assert.deepEqual(
+    dualOpenAiFirst.map((p) => p.type),
+    ["openai", "gemini"]
+  );
+
+  // 2. Webhook platform detection & payload shaping
+  assert.equal(detectWebhookPlatform("https://open.feishu.cn/open-apis/bot/v2/hook/abc"), "feishu");
+  assert.equal(detectWebhookPlatform("https://oapi.dingtalk.com/robot/send?access_token=1"), "dingtalk");
+  assert.equal(detectWebhookPlatform("https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=1"), "wecom");
+  assert.equal(detectWebhookPlatform("https://discord.com/api/webhooks/1/2"), "discord");
+  assert.equal(detectWebhookPlatform("https://hooks.slack.com/services/T/B/X"), "slack");
+  assert.equal(detectWebhookPlatform("https://example.com/hook"), "generic");
+
+  const feishuPayload = buildWebhookPayload("feishu", {
+    title: "Daily IT",
+    intro: "Summary",
+    items: [{ title: "News 1", source: "AWS", url: "https://aws.amazon.com" }],
+    webUrl: "https://example.github.io/daily-it-news/",
+  });
+  assert.equal(feishuPayload.msg_type, "interactive");
+
+  const discordPayload = buildWebhookPayload("discord", {
+    title: "Daily IT",
+    intro: "Summary",
+    items: [{ title: "News 1", source: "AWS", url: "https://aws.amazon.com" }],
+    webUrl: "https://example.github.io/daily-it-news/",
+  });
+  assert.equal(discordPayload.embeds[0].title, "Daily IT");
+
+  // 3. Doctor self-diagnostics (offline mode)
+  const diag = await runDiagnostics({
+    env: {
+      LLM_API_KEY: "sk-test",
+      SMTP_USER: "12345@qq.com",
+      SMTP_PASS: "authcode",
+      WEBHOOK_URL: "https://open.feishu.cn/open-apis/bot/v2/hook/abc",
+    },
+    verifySmtpNetwork: false,
+  });
+  assert.equal(diag.ok, true);
+  assert.ok(diag.checks.some((c) => c.name === "config/feeds.yaml" && c.status === "ok"));
+  assert.ok(diag.checks.some((c) => c.name === "IM Notifiers" && c.detail.includes("feishu")));
 });

@@ -70,13 +70,16 @@ Go to **Settings → Secrets and variables → Actions → New repository secret
 
 | Secret | Description | Required |
 | :--- | :--- | :---: |
-| `GEMINI_API_KEY` | Free API key from [Google AI Studio](https://aistudio.google.com/apikey) | Recommended |
-| `SMTP_USER` | Sender email address (e.g. `you@gmail.com`, `you@outlook.com`, `12345@qq.com`, `you@163.com`) | For email* |
+| `GEMINI_API_KEY` | Free API key from [Google AI Studio](https://aistudio.google.com/apikey) | AI Option A |
+| `LLM_API_KEY` | Any OpenAI-compatible key (DeepSeek, OpenAI, OpenRouter, SiliconFlow, Groq) | AI Option B |
+| `LLM_BASE_URL` | Base URL for OpenAI-compatible API (e.g. `https://api.deepseek.com/v1`) | With Option B |
+| `LLM_MODEL` | Model name (e.g. `deepseek-chat`, `gpt-4o-mini`) | With Option B |
+| `SMTP_USER` | Sender email (e.g. `you@gmail.com`, `you@outlook.com`, `12345@qq.com`, `you@163.com`) | For email* |
 | `SMTP_PASS` | App Password / SMTP Authorization Code (NOT your login password) | For email* |
 | `RECIPIENT_EMAIL` | Recipient address(es), comma-separated (defaults to `SMTP_USER`; supports `+` aliases) | Optional |
-| `SMTP_HOST` | Custom SMTP host (only needed if your provider is not auto-detected, e.g. Resend / AWS SES) | Optional |
-| `SMTP_PORT` | Custom SMTP port (default auto-detected: `465` or `587`) | Optional |
-| `SMTP_SECURE` | `true` for implicit TLS (465), `false` for STARTTLS (587) | Optional |
+| `SMTP_HOST` | Custom SMTP host (only needed if provider is not auto-detected, e.g. Resend / AWS SES) | Optional |
+| `WEBHOOK_URL` | Feishu / DingTalk / WeCom / Discord / Slack webhook URL(s), comma-separated | Optional |
+| `TELEGRAM_BOT_TOKEN` | Telegram Bot token (pair with `TELEGRAM_CHAT_ID`) | Optional |
 | `DIGEST_LANGUAGE` | Output language: `ja` / `zh` / `zh-TW` / `en` / `ko` (default: `ja`) | Optional |
 | `DIGEST_TIMEZONE` | IANA timezone, e.g. `Asia/Tokyo`, `Asia/Shanghai`, `America/New_York` | Optional |
 
@@ -108,6 +111,7 @@ Go to **Actions → Daily IT News Digest → Run workflow**, optionally pick a l
 - **Run locally**:
   ```bash
   npm install
+  npm run doctor                         # Validate feeds.yaml, LLM, SMTP handshake & webhooks
   npm test                               # Run unit & integration test suite
   npm run dry-run                        # Local daily preview (no email sent)
   node src/main.js --dry-run --lang=en   # Preview in English

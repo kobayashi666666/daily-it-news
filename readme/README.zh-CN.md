@@ -51,12 +51,15 @@
 
 | Secret 名称 | 说明 | 必填 |
 | :--- | :--- | :---: |
-| `GEMINI_API_KEY` | 在 [Google AI Studio](https://aistudio.google.com/apikey) 免费申请的 API Key | 推荐 |
+| `GEMINI_API_KEY` | 在 [Google AI Studio](https://aistudio.google.com/apikey) 免费申请的 API Key | AI 方案 A |
+| `LLM_API_KEY` | 任意 OpenAI 兼容协议 Key（DeepSeek、OpenAI、硅基流动、OpenRouter、Groq 等） | AI 方案 B |
+| `LLM_BASE_URL` | OpenAI 兼容接口地址（如 `https://api.deepseek.com/v1`） | 方案 B 必填 |
+| `LLM_MODEL` | 模型名（如 `deepseek-chat`、`gpt-4o-mini`） | 方案 B 必填 |
 | `SMTP_USER` | 发件邮箱（如 `123456@qq.com`、`you@163.com`、`you@gmail.com`、`you@outlook.com`） | 发邮件必填* |
 | `SMTP_PASS` | 邮箱 **SMTP 授权码 / 应用专用密码**（注意：不是邮箱登录密码） | 发邮件必填* |
 | `RECIPIENT_EMAIL` | 收件邮箱（支持英文逗号分隔多个收件人；不填则默认发给 `SMTP_USER`） | 选填 |
-| `SMTP_HOST` | 自定义 SMTP 服务器地址（QQ / 163 / 126 / Gmail / Outlook / iCloud 等已自动识别，无需填写） | 选填 |
-| `SMTP_PORT` | 自定义端口（默认自动识别 `465` 或 `587`） | 选填 |
+| `WEBHOOK_URL` | 飞书 / 钉钉 / 企业微信 / Discord / Slack 机器人 Webhook（逗号分隔，自动识别格式） | 选填 |
+| `TELEGRAM_BOT_TOKEN` | Telegram 机器人 Token（配合 `TELEGRAM_CHAT_ID` 使用） | 选填 |
 | `DIGEST_LANGUAGE` | 输出语言：`zh` / `ja` / `zh-TW` / `en` / `ko`（默认 `ja`，中文用户请填 `zh`） | 选填 |
 | `DIGEST_TIMEZONE` | 时区：如 `Asia/Shanghai`、`Asia/Tokyo`（默认 `Asia/Tokyo`） | 选填 |
 | `SITE_BASE_URL` | 自定义网页访问根地址（不填则自动使用 GitHub Pages 地址） | 选填 |
@@ -80,6 +83,7 @@
 - **本地开发与测试**：
   ```bash
   npm install
+  npm run doctor                         # 一键自检 feeds.yaml、AI 配置、SMTP 握手与 Webhook
   npm test                               # 运行单元与集成测试
   npm run dry-run                        # 本地干跑（不发邮件）
   node src/main.js --dry-run --lang=zh   # 预览简体中文版本

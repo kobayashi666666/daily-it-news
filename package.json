@@ -8,6 +8,7 @@
     "dry-run": "node src/main.js --dry-run",
     "weekly": "node src/main.js --weekly",
     "weekly:dry-run": "node src/main.js --weekly --dry-run",
+    "doctor": "node src/doctor.js",
     "test": "node --test tests/*.test.js"
   },
   "engines": {
