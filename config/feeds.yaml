@@ -1,0 +1,161 @@
+# 全球 + 日本主流权威 IT 资讯 RSS 源配置
+# 以后想增删媒体源，直接在 GitHub 网页编辑本文件即可生效。
+
+settings:
+  # 抓取时间窗口（小时）：默认只看最近 36 小时内发布的新闻（配合 seen_urls.json 去重）
+  lookback_hours: 36
+  # 每个 RSS 源最多提取条数
+  max_items_per_feed: 6
+  # 最终日报精选总条数目标范围
+  target_total_items: 20
+  # 历史去重记录保留天数
+  seen_retention_days: 14
+
+categories:
+  - id: ai
+    name_ja: "AI・生成AI・LLM"
+    short_ja: "AI / LLM"
+    accent: "#2563eb"
+    bg_soft: "#eff6ff"
+  - id: cloud
+    name_ja: "クラウド・AWS・インフラサービス"
+    short_ja: "Cloud / AWS"
+    accent: "#0891b2"
+    bg_soft: "#ecfeff"
+  - id: infra
+    name_ja: "基盤・Linux・アーキテクチャ"
+    short_ja: "Infra / Linux"
+    accent: "#4f46e5"
+    bg_soft: "#eef2ff"
+  - id: security
+    name_ja: "サイバーセキュリティ"
+    short_ja: "Security"
+    accent: "#dc2626"
+    bg_soft: "#fef2f2"
+  - id: dev
+    name_ja: "ソフトウェア開発・OSS"
+    short_ja: "Dev / OSS"
+    accent: "#059669"
+    bg_soft: "#ecfdf5"
+  - id: bigtech
+    name_ja: "テック大手・業界動向"
+    short_ja: "Big Tech"
+    accent: "#d97706"
+    bg_soft: "#fffbeb"
+
+feeds:
+  # --- AI・生成AI・LLM ---
+  - name: "OpenAI News"
+    url: "https://openai.com/news/rss.xml"
+    category: "ai"
+    region: "Global"
+  - name: "Google DeepMind"
+    url: "https://deepmind.google/blog/rss.xml"
+    category: "ai"
+    region: "Global"
+  - name: "Hugging Face Blog"
+    url: "https://huggingface.co/blog/feed.xml"
+    category: "ai"
+    region: "Global"
+  - name: "The Verge AI"
+    url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+    category: "ai"
+    region: "Global"
+  - name: "ITmedia AI+"
+    url: "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml"
+    category: "ai"
+    region: "Japan"
+
+  # --- クラウド・AWS・インフラサービス ---
+  - name: "AWS News Blog"
+    url: "https://aws.amazon.com/blogs/aws/feed/"
+    category: "cloud"
+    region: "Global"
+  - name: "AWS What's New"
+    url: "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+    category: "cloud"
+    region: "Global"
+  - name: "Google Cloud Blog"
+    url: "https://cloudblog.withgoogle.com/rss/"
+    category: "cloud"
+    region: "Global"
+  - name: "Cloudflare Blog"
+    url: "https://blog.cloudflare.com/rss/"
+    category: "cloud"
+    region: "Global"
+  - name: "Publickey"
+    url: "https://www.publickey1.jp/atom.xml"
+    category: "cloud"
+    region: "Japan"
+
+  # --- 基盤・Linux・アーキテクチャ ---
+  - name: "Phoronix"
+    url: "https://www.phoronix.com/rss.php"
+    category: "infra"
+    region: "Global"
+  - name: "LWN.net"
+    url: "https://lwn.net/headlines/rss"
+    category: "infra"
+    region: "Global"
+  - name: "CNCF Blog"
+    url: "https://www.cncf.io/feed/"
+    category: "infra"
+    region: "Global"
+  - name: "InfoQ Japan"
+    url: "https://feed.infoq.com/jp/"
+    category: "infra"
+    region: "Japan"
+
+  # --- サイバーセキュリティ ---
+  - name: "The Hacker News"
+    url: "https://feeds.feedburner.com/TheHackersNews"
+    category: "security"
+    region: "Global"
+  - name: "BleepingComputer"
+    url: "https://www.bleepingcomputer.com/feed/"
+    category: "security"
+    region: "Global"
+  - name: "Krebs on Security"
+    url: "https://krebsonsecurity.com/feed/"
+    category: "security"
+    region: "Global"
+  - name: "JPCERT/CC Eyes"
+    url: "https://blogs.jpcert.or.jp/ja/atom.xml"
+    category: "security"
+    region: "Japan"
+
+  # --- ソフトウェア開発・OSS ---
+  - name: "Hacker News (Top)"
+    url: "https://hnrss.org/frontpage?points=100"
+    category: "dev"
+    region: "Global"
+  - name: "GitHub Blog"
+    url: "https://github.blog/feed/"
+    category: "dev"
+    region: "Global"
+  - name: "Zenn"
+    url: "https://zenn.dev/feed"
+    category: "dev"
+    region: "Japan"
+  - name: "Qiita Popular"
+    url: "https://qiita.com/popular-items/feed.atom"
+    category: "dev"
+    region: "Japan"
+
+  # --- テック大手・業界動向 ---
+  - name: "TechCrunch"
+    url: "https://techcrunch.com/feed/"
+    category: "bigtech"
+    region: "Global"
+  - name: "Ars Technica"
+    url: "https://feeds.arstechnica.com/arstechnica/technology-lab"
+    category: "bigtech"
+    region: "Global"
+  - name: "ITmedia NEWS"
+    url: "https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml"
+    category: "bigtech"
+    region: "Japan"
+  - name: "Impress Watch"
+    url: "https://www.watch.impress.co.jp/data/rss/1.0/ipw/feed.rdf"
+    category: "bigtech"
+    region: "Japan"

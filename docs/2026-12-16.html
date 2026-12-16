@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily IT News — 2026年12月16日（水）</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-subtle: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1f2937;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #0891b2);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+      letter-spacing: -0.02em;
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-link, .theme-btn {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .nav-link:hover, .theme-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .hero-date {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(22px, 3vw, 28px);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    .hero-intro {
+      margin: 0 0 16px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .stat-chip {
+      background: var(--surface-subtle);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .notice-banner {
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+    [data-theme="dark"] .notice-banner {
+      background: rgba(217, 119, 6, 0.15);
+      color: #fcd34d;
+      border-color: rgba(217, 119, 6, 0.35);
+    }
+    .highlights-section {
+      margin-bottom: 28px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .section-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .highlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .highlight-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hl-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .highlight-card h3 {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.45;
+    }
+    .highlight-card h3 a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .highlight-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--bg);
+      padding: 10px 0;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .filter-btn .count {
+      font-size: 11px;
+      opacity: 0.75;
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .category-section {
+      margin-bottom: 32px;
+    }
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .cat-bar {
+      width: 5px;
+      height: 22px;
+      border-radius: 4px;
+      background: var(--cat-accent, var(--accent));
+    }
+    .category-header h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .cat-count {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .cards-list {
+      display: grid;
+      gap: 12px;
+    }
+    .news-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .news-card:hover {
+      border-color: var(--accent);
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .source-pill {
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--pill-bg, var(--accent-soft));
+      color: var(--pill-accent, var(--accent));
+    }
+    [data-theme="dark"] .source-pill {
+      background: var(--surface-subtle);
+      color: #93c5fd;
+    }
+    .region-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+    }
+    .pub-time {
+      color: var(--text-muted);
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+    }
+    .news-title {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      line-height: 1.45;
+      font-weight: 700;
+    }
+    .news-title a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .news-summary {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .card-footer {
+      display: flex;
+      justify-content: flex-end;
+    }
+    .read-more {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .read-more:hover {
+      text-decoration: underline;
+    }
+    .page-footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 20px 18px; }
+      .news-card { padding: 15px 16px; }
+      .pub-time { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">IT</span>
+        <span class="brand-title">Daily IT News</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="index.html">最新号へ</a>
+        <a class="nav-link" href="archive.html">アーカイブ一覧</a>
+        <button class="theme-btn" id="themeToggle" type="button">🌓 テーマ切替</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-date">2026年12月16日（水）</div>
+      <h1>グローバル IT・テクノロジー デイリーダイジェスト</h1>
+      <p class="hero-intro">本日はグローバルおよび国内の主要ITメディアから自動収集した最新ニュースをお届けします。（AI要約を一時スキップし、一次情報ソースをそのまま整理しています）</p>
+      <div class="hero-stats">
+        <span class="stat-chip">📰 厳選 24 件</span>
+        <span class="stat-chip">🌐 取得ソース 26/26</span>
+        <span class="stat-chip">✨ RSS 一次情報モード</span>
+        <span class="stat-chip">🕒 生成 2026/12/16 16:49 JST</span>
+      </div>
+    </section>
+
+    <div class="notice-banner">
+          <strong>お知らせ:</strong> GEMINI_API_KEY が未設定のため、RSS一次情報モードで生成しました。
+        </div>
+    <section class="highlights-section" aria-label="本日のハイライト">
+        <div class="section-header">
+          <h2>本日のハイライト</h2>
+          <span class="section-meta">TOP 4</span>
+        </div>
+        <div class="highlights-grid">
+          
+            <article class="highlight-card">
+              <div class="highlight-top">
+                <span class="hl-num">01</span>
+                <span class="source-pill">ITmedia AI+</span>
+                <span class="region-tag region-japan">Japan</span>
+              </div>
+              <h3><a href="https://www.itmedia.co.jp/enterprise/articles/2612/16/news026.html" target="_blank" rel="noopener noreferrer">AIガバナンスを整備している企業は4割止まり Gartner調査で判明した「最大の障壁」</a></h3>
+              <p>ITmedia AI+ より配信された最新トピックです。リンク先で詳細を確認できます。</p>
+            </article>
+            <article class="highlight-card">
+              <div class="highlight-top">
+                <span class="hl-num">02</span>
+                <span class="source-pill">ITmedia AI+</span>
+                <span class="region-tag region-japan">Japan</span>
+              </div>
+              <h3><a href="https://www.itmedia.co.jp/news/article/2612/16/2000004074/" target="_blank" rel="noopener noreferrer">ChatGPT Plus、AIエージェント「dot」へのメールでの仕事依頼が可能に 読み上げ音声も改善</a></h3>
+              <p>ITmedia AI+ より配信された最新トピックです。リンク先で詳細を確認できます。</p>
+            </article>
+            <article class="highlight-card">
+              <div class="highlight-top">
+                <span class="hl-num">03</span>
+                <span class="source-pill">ITmedia AI+</span>
+                <span class="region-tag region-japan">Japan</span>
+              </div>
+              <h3><a href="https://www.itmedia.co.jp/news/article/2612/16/2000003915/" target="_blank" rel="noopener noreferrer">AIに実際に“起業”させてみた??7体のAIエージェントが実社会で会社経営 支出は1社平均80万円弱、利益は？</a></h3>
+              <p>ITmedia AI+ より配信された最新トピックです。リンク先で詳細を確認できます。</p>
+            </article>
+            <article class="highlight-card">
+              <div class="highlight-top">
+                <span class="hl-num">04</span>
+                <span class="source-pill">ITmedia AI+</span>
+                <span class="region-tag region-japan">Japan</span>
+              </div>
+              <h3><a href="https://www.itmedia.co.jp/news/article/2612/16/2000004070/" target="_blank" rel="noopener noreferrer">Google、Mac版「Gemini」のPC操作自動化機能「computer use」を日本でも無料提供開始</a></h3>
+              <p>ITmedia AI+ より配信された最新トピックです。リンク先で詳細を確認できます。</p>
+            </article>
+        </div>
+      </section>
+
+    <div class="filter-bar" role="tablist" aria-label="カテゴリフィルター">
+      <button class="filter-btn active" data-cat="all">すべて <span class="count">24</span></button>
+      <button class="filter-btn" data-cat="ai" style="--cat-accent:#2563eb">AI / LLM <span class="count">4</span></button><button class="filter-btn" data-cat="cloud" style="--cat-accent:#0891b2">Cloud / AWS <span class="count">4</span></button><button class="filter-btn" data-cat="infra" style="--cat-accent:#4f46e5">Infra / Linux <span class="count">4</span></button><button class="filter-btn" data-cat="security" style="--cat-accent:#dc2626">Security <span class="count">4</span></button><button class="filter-btn" data-cat="dev" style="--cat-accent:#059669">Dev / OSS <span class="count">4</span></button><button class="filter-btn" data-cat="bigtech" style="--cat-accent:#d97706">Big Tech <span class="count">4</span></button>
+    </div>
+
+    <main>
+      
+      <section class="category-section" id="cat-ai" data-cat="ai">
+        <div class="category-header" style="--cat-accent:#2563eb">
+          <span class="cat-bar"></span>
+          <h2>AI・生成AI・LLM</h2>
+          <span class="cat-count">4 件</span>
+        </div>
+        <div class="cards-list">
+          
+            <article class="news-card">
+              <div class="card-meta">
+                <span class="source-pill" style="--pill-accent:#2563eb;--pill-bg:#eff6ff">ITmedia AI+</span>
+                <span class="region-tag region-japan">Japan</span>
+                <time class="pub-time">12/16 16:00 JST</time>
+              </div>
+              <h3 class="news-title">
+                <a href="https://www.itmedia.co.jp/enterprise/articles/2612/16/news026.html" target="_blank" rel="noopener noreferrer">AIガバナンスを整備している企業は4割止まり Gartner調査で判明した「最大の障壁」</a>
+              </h3>
+              <p class="news-summary">業務でAIを利用する組織は92％に達する一方、正式なAIガバナンスのフレームワークを整備した組織は41％にとどまることがGartnerの調査で分かった。実効性のあるガバナンスを阻む最大の障壁として、組織の44％が挙げたのは技術以外の要素だった。</p>
+              <div class="card-footer">
+                <a class="read-more" href="https://www.itmedia.co.jp/enterprise/articles/2612/16/news026.html" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              </div>
+            </article>
+            <article class="news-card">
+              <div class="card-meta">
+                <span class="source-pill" style="--pill-accent:#2563eb;--pill-bg:#eff6ff">ITmedia AI+</span>
+                <span class="region-tag region-japan">Japan</span>
+                <time class="pub-time">12/16 12:29 JST</time>
+              </div>
+              <h3 class="news-title">
+                <a href="https://www.itmedia.co.jp/news/article/2612/16/2000004074/" target="_blank" rel="noopener noreferrer">ChatGPT Plus、AIエージェント「dot」へのメールでの仕事依頼が可能に 読み上げ音声も改善</a>
+              </h3>
+              <p class="news-summary">OpenAIは、ChatGPTのAIエージェント「dot」のメール機能を「ChatGPT Plus」にも段階的に提供すると発表した。専用メールアドレス宛てに転送やCCで仕事を依頼でき、代理で第三者へのメール送信も可能だ。あわせて回答の「読み上げ」音声の改善も発表し、2027年1月5日に旧音声を終了する。</p>
+              <div class="card-footer">
+                <a class="read-more" href="https://www.itmedia.co.jp/news/article/2612/16/2000004074/" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              </div>
+            </article>
+            <article class="news-card">
+              <div class="card-meta">
+                <span class="source-pill" style="--pill-accent:#2563eb;--pill-bg:#eff6ff">ITmedia AI+</span>
+                <span class="region-tag region-japan">Japan</span>
+                <time class="pub-time">12/16 12:00 JST</time>
+              </div>
+              <h3 class="news-title">
+                <a href="https://www.itmedia.co.jp/news/article/2612/16/2000003915/" target="_blank" rel="noopener noreferrer">AIに実際に“起業”させてみた??7体のAIエージェントが実社会で会社経営 支出は1社平均80万円弱、利益は？</a>
+              </h3>
+              <p class="news-summary">米国ニューヨークを拠点とするAIスタートアップ・The General Intelligence Company of New Yorkに所属する研究者らが発表した論文「Make no mistakes: Autonomous companies in the wild」は、AIエージェントが現実の市場で自律的に会社を立ち上げ運営し、利益を出せるのかを検証した研究報告だ。</p>
+              <div class="card-footer">
+                <a class="read-more" href="https://www.itmedia.co.jp/news/article/2612/16/2000003915/" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              </div>
+            </article>
+            <article class="news-card">
+              <div class="card-meta">
+                <span class="source-pill" style="--pill-accent:#2563eb;--pill-bg:#eff6ff">ITmedia AI+</span>
+                <span class="region-tag region-japan">Japan</span>
+                <time class="pub-time">12/16 11:22 JST</time>
+              </div>
+              <h3 class="news-title">
+                <a href="https://www.itmedia.co.jp/news/article/2612/16/2000004070/" target="_blank" rel="noopener noreferrer">Google、Mac版「Gemini」のPC操作自動化機能「computer use」を日本でも無料提供開始</a>
+              </h3>
+              <p class="news-summary">Googleは、デスクトップ版「Gemini」アプリの複数の新機能を発表した。Mac版ではPC操作自動化機能「computer use」を日本の無料ユーザーにも英語で開放するほか、米国向けにApple純正アプリ連携を追加。Windows版には「Alt＋G」で呼び出せるミニチャットやウィンドウ共有などを導入する。</p>
+              <div class="card-footer">
+                <a class="read-more" href="https://www.itmedia.co.jp/news/article/2612/16/2000004070/" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              </div>
+            </article>
+        </div>
+      </section>
+      <section class="category-section" id="cat-cloud" data-cat="cloud">
+        <div class="category-header" style="--cat-accent:#0891b2">
+          <span class="cat-bar"></span>
+          <h2>クラウド・AWS・インフラサービス</h2>
+          <span class="cat-count">4 件</span>
+        </div>
+        <div class="cards-list">
+          
+            <article class="news-card">
+              <div class="card-meta">
+                <span class="source-pill" style="--pill-accent:#0891b2;--pill-bg:#ecfeff">AWS What&#39;s New</span>
+                <span class="region-tag region-global">Global</span>
+                <time class="pub-time">12/16 07:56 JST</time>
+              </div>
+              <h3 class="news-title">
+                <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-healthomics-s3-requester-pays/" target="_blank" rel="noopener noreferrer">AWS HealthOmics private workflows now support Requester Pays for Amazon S3 buckets</a>
+              </h3>
+              <p class="news-summary">AWS HealthOmics now supports reading run inputs from Amazon S3 buckets that use a Requester Pays configuration, removing the need to copy shared genomics datasets into your own S3 buckets prior to your runs. AWS HealthOmics is a HIPAA-eligible service that helps healthcare and life sciences customers accelerate scientific breakthroughs with fully managed bioinformatics workflows. Data providers, research consortia, …</p>
+              <div class="card-footer">
+                <a class="read-more" href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-healthomics-s3-requester-pays/" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              </div>
+            </article>
+            <article class="news-card">
+              <div class="card-meta">
+                <span class="source-pill" style="--pill-accent:#0891b2;--pill-bg:#ecfeff">AWS What&#39;s New</span>
+                <span class="region-tag region-global">Global</span>
+                <time class="pub-time">12/16 05:00 JST</time>
+              </div>
+              <h3 class="news-title">
+                <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/private-ca-synchronous-issuance/" target="_blank" rel="noopener noreferrer">AWS Private CA now supports synchronous issuance and higher request rates</a>
+              </h3>
+              <p class="news-summary">AWS Private Certificate Authority (AWS Private CA) now supports synchronous certificate issuance and higher request rates for issuing certificates. Applications, workloads, and devices can get certificates when they need them, including during demand spikes from employee sign-ins, workload scale-outs, and device rollouts. With synchronous issuance, IssueCertificate returns the issued certificate and its certificate …</p>
+              <div class="card-footer">
+                <a class="read-more" href="https://aws.amazon.com/about-aws/whats-new/2026/12/private-ca-synchronous-issuance/" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              </div>
+            </article>
+            <article class="news-card">
+              <div class="card-meta">
+                <span class="source-pill" style="--pill-accent:#0891b2;--pill-bg:#ecfeff">AWS What&#39;s New</span>
+                <span class="region-tag region-global">Global</span>
+                <time class="pub-time">12/16 04:16 JST</time>
+              </div>
+              <h3 class="news-title">
+                <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-time-off-api/" target="_blank" rel="noopener noreferrer">Amazon Connect Customer now provides APIs to manage agent time-off requests and balances</a>
+              </h3>
+              <p class="news-summary">Amazon Connect Customer now provides APIs to manage agent time-off requests and balances, enabling you to build integrations between Connect Customer and your existing human resources (HR) systems. Using these APIs, you can programmatically create, view, approve, reject, and cancel agent time-off requests, and import agent time-off balances. For example, you can automatically import balances into Connect Customer at…</p>
+              <div class="card-footer">
+                <a class="read-more" href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-time-off-api/" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              </div>
+            </article>
+            <article class="news-card">
+              <div class="card-meta">
+                <span class="source-pill" style="--pill-accent:#0891b2;--pill-bg:#ecfeff">AWS What&#39;s New</span>
+                <span class="region-tag region-global">Global</span>
+                <time class="pub-time">12/16 04:04 JST</time>
+              </div>
+              <h3 class="news-title">
+                <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-time-off-event-stream/" target="_blank" rel="noopener noreferrer">Amazon Connect Customer now provides an event stream for agent time-off events</a>
+              </h3>
+              <p class="news-summary">Amazon Connect Customer now provides an event stream for agent time-off events, enabling you to keep your human resource (HR) systems in sync with time-off request activity in Connect Customer. Time-off request events including creation, approval, rejection, and cancellation, are published to Amazon EventBridge. You can use these events to update your HR systems automatically and to notify agents as soon as a reques…</p>
+              <div class="card-footer">
+                <a class="read-more" href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-time-off-event-stream/" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              </div>
+            </article>
+        </div>
+      </section>
+      <section class="category-section" id="cat-infra" data-cat="infra">
+        <div class="category-header" style="--cat-accent:#4f46e5">
+          <span class="cat-bar"></span>
+          <h2>基盤・Linux・アーキテクチャ</h2>
+          <span class="cat-count">4 件</span>
+        </div>
+        <div class="cards-list">
+          
+            <article class="news-card">
+              <div class="card-meta">
+                <span class="source-pill" style="--pill-accent:#4f46e5;--pill-bg:#eef2ff">Phoronix</span>
+                <span class="region-tag region-global">Global</span>
+                <time class="pub-time">12/16 10:32 JST</time>
+              </div>
+              <h3 class="news-title">
+                <a href="https://www.phoronix.com/news/Fedora-46-DRM-Log" target="_blank" rel="noopener noreferrer">Fedora 46 Looks To Default To DRM_Log In Place Of FBDEV Emulation For Boot Messages</a>
+              </h3>
+              <p class="news-summary">Following Fedora 45 switching to KMSCON as a replacement to the frame-buffer console (FBCON) for the normal virtual terminal (VT), Fedora 46 is looking to make use of the DRM Log code in place of having to enable FBDEV emulation...</p>
+              <div class="card-footer">
+                <a class="read-more" href="https://www.phoronix.com/news/Fedora-46-DRM-Log" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              </div>
+            </article>
+            <article class="news-card">
+              <div class="card-meta">
+                <span class="source-pill" style="--pill-accent:#4f46e5;--pill-bg:#eef2ff">InfoQ Japan</span>
+                <span class="region-tag region-japan">Japan</span>
+                <time class="pub-time">12/16 10:30 JST</time>
+              </div>
+              <h3 class="news-title">
+                <a href="https://www.infoq.com/jp/news/2026/12/cloudflare-kitesurf-browser/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener noreferrer">CloudflareがKitesurfを発表、エージェント向けブラウザエンジン</a>
+              </h3>
+              <p class="news-summary">Cloudflareは最近、自動化ワークロード向けに設計された軽量ブラウザ、Kitesurfを発表した。KitesurfはCloudflare Workers上の分離されたWebAssembly/Rust環境でブラウザコンポーネントを実行し、かつChrome DevTools Protocolをサポートしており、PlaywrightやPuppeteerなどのツールがフルChromiumブラウザより低いリソースオーバーヘッドで操作できるようにしている。 By Renato Losio Translated by 杉村 博章</p>
+              <div class="card-footer">
+                <a class="read-more" href="https://www.infoq.com/jp/news/2026/12/cloudflare-kitesurf-browser/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              </div>
+            </article>
+            <article class="news-card">
+              <div class="card-meta">
+                <span class="source-pill" style="--pill-accent:#4f46e5;--pill-bg:#eef2ff">Phoronix</span>
+                <span class="region-tag region-global">Global</span>
+                <time class="pub-time">12/16 06:11 JST</time>
+              </div>
+              <h3 class="news-title">
+                <a href="https://www.phoronix.com/news/FreeBSD-450k-AI-Bug-Hunting" target="_blank" rel="noopener noreferrer">FreeBSD Receiving $450k+ USD For Work On AI-Assisted Vulnerability Discovery</a>
+              </h3>
+              <p class="news-summary">The FreeBSD Foundation announced today (well, last week originally but a mistake led them to retract the announcement and re-announce today; in case you are experiencing deja vu) they are receiving more than $450k USD in additional funding to expand its use of AI to discover and prevent security vulnerabilities in FreeBSD...</p>
+              <div class="card-footer">
+                <a class="read-more" href="https://www.phoronix.com/news/FreeBSD-450k-AI-Bug-Hunting" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              </div>
+            </article>
+            <article class="news-card">
+              <div class="card-meta">
+                <span class="source-pill" style="--pill-accent:#4f46e5;--pill-bg:#eef2ff">LWN.net</span>
+                <span class="region-tag region-global">Global</span>
+                <time class="pub-time">12/16 04:11 JST</time>
+              </div>
+              <h3 class="news-title">
+                <a href="https://lwn.net/Articles/1114207/" target="_blank" rel="noopener noreferrer">Kdenlive 26.12 released</a>
+              </h3>
+              <p class="news-summary">Version 26.12 of the Kdenlive video editor has been released. Continuing the focus on stability, which has become a tradition in 2026, the team fixed 32 crashes and many bugs. This release comes with a lot of under-the-hood work, including code refactoring covering action management, project and file handling, audio processing, and monitor overlays as well as improvements to performance and resource usage optimizati…</p>
+              <div class="card-footer">
+                <a class="read-more" href="https://lwn.net/Articles/1114207/" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              </div>
+            </article>
+        </div>
+      </section>
+      <section class="category-section" id="cat-security" data-cat="security">
+        <div class="category-header" style="--cat-accent:#dc2626">
+          <span class="cat-bar"></span>
+          <h2>サイバーセキュリティ</h2>
+          <span class="cat-count">4 件</span>
+        </div>
+        <div class="cards-list">
+          
+            <article class="news-card">
+              <div class="card-meta">
+                <span class="source-pill" style="--pill-accent:#dc2626;--pill-bg:#fef2f2">BleepingComputer</span>
+                <span class="region-tag region-global">Global</span>
+                <time class="pub-time">12/16 16:19 JST</time>
+              </div>
+              <h3 class="news-title">
+                <a href="https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/" target="_blank" rel="noopener noreferrer">Insurance giant MetLife discloses breach of groups benefits portals</a>
+              </h3>
+              <p class="news-summary">MetLife, one of the world&#39;s largest financial services companies, confirmed Tuesday that it was forced to take some of its systems offline after a breach of its US group benefits portals. [...]</p>
+              <div class="card-footer">
+                <a class="read-more" href="https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              </div>
+            </article>
+            <article class="news-card">
+              <div class="card-meta">
+                <span class="source-pill" style="--pill-accent:#dc2626;--pill-bg:#fef2f2">The Hacker News</span>
+                <span class="region-tag region-global">Global</span>
+                <time class="pub-time">12/16 15:26 JST</time>
+              </div>
+              <h3 class="news-title">
+                <a href="https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html" target="_blank" rel="noopener noreferrer">24-Year-Old Oracle24Shell Database Flaw Lets Attackers Run Server Commands Without a Login</a>
+              </h3>
+              <p class="news-summary">A flaw in Oracle Database allows an attacker to run operating-system commands on the server that hosts it, with network access to the database but no account on the database. Oracle fixed the flaw yesterday in its monthly security update, and Xint, the security firm that discovered it, calls it &quot;Oracle24Shell&quot;. It lives in XML DB, a built-in part of the database that handles web requests and</p>
+              <div class="card-footer">
+                <a class="read-more" href="https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              </div>
+            </article>
+            <article class="news-card">
+              <div class="card-meta">
+                <span class="source-pill" style="--pill-accent:#dc2626;--pill-bg:#fef2f2">The Hacker News</span>
+                <span class="region-tag region-global">Global</span>
+                <time class="pub-time">12/16 14:46 JST</time>
+              </div>
+              <h3 class="news-title">
+                <a href="https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html" target="_blank" rel="noopener noreferrer">CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks</a>
+              </h3>
+              <p class="news-summary">The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-123903 (CVSS score: 9.8) - An improper authentication vulnerability in vCenter Server&#39;s</p>
+              <div class="card-footer">
+                <a class="read-more" href="https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              </div>
+            </article>
+            <article class="news-card">
+              <div class="card-meta">
+                <span class="source-pill" style="--pill-accent:#dc2626;--pill-bg:#fef2f2">Krebs on Security</span>
+                <span class="region-tag region-global">Global</span>
+                <time class="pub-time">12/16 12:00 JST</time>
+              </div>
+              <h3 class="news-title">
+                <a href="https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/" target="_blank" rel="noopener noreferrer">AI Attack Tools are Making Margin Calls on Tech Debt</a>
+              </h3>
+              <p class="news-summary">The recent proliferation of easy to use AI-based cyberattack platforms has unleashed a torrent of data breaches and tech outages across corporate America and the U.S. government in recent weeks. Security experts warn these attack platforms help to streamline and speed up intrusions, and that cybercriminals are finding rampant success with them not by exploiting novel &quot;zero-day&quot; vulnerabilities but by rapidly pinpoin…</p>
+              <div class="card-footer">
+                <a class="read-more" href="https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              </div>
+            </article>
+        </div>
+      </section>
+      <section class="category-section" id="cat-dev" data-cat="dev">
+        <div class="category-header" style="--cat-accent:#059669">
+          <span class="cat-bar"></span>
+          <h2>ソフトウェア開発・OSS</h2>
+          <span class="cat-count">4 件</span>
+        </div>
+        <div class="cards-list">
+          
+            <article class="news-card">
+              <div class="card-meta">
+                <span class="source-pill" style="--pill-accent:#059669;--pill-bg:#ecfdf5">Hacker News (Top)</span>
+                <span class="region-tag region-global">Global</span>
+                <time class="pub-time">12/16 13:54 JST</time>
+              </div>
+              <h3 class="news-title">
+                <a href="https://jaywamsted.substack.com/p/i-dont-want-to-brag-but-i-solved" target="_blank" rel="noopener noreferrer">I don&#39;t want to brag but I solved cell phones in the classroom</a>
+              </h3>
+              <p class="news-summary">Article URL: https://jaywamsted.substack.com/p/i-dont-want-to-brag-but-i-solved Comments URL: https://news.ycombinator.com/item?id=50915069 Points: 186 # Comments: 75</p>
+              <div class="card-footer">
+                <a class="read-more" href="https://jaywamsted.substack.com/p/i-dont-want-to-brag-but-i-solved" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              </div>
+            </article>
+            <article class="news-card">
+              <div class="card-meta">
+                <span class="source-pill" style="--pill-accent:#059669;--pill-bg:#ecfdf5">Hacker News (Top)</span>
+                <span class="region-tag region-global">Global</span>
+                <time class="pub-time">12/16 10:42 JST</time>
+              </div>
+              <h3 class="news-title">
+                <a href="https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/" target="_blank" rel="noopener noreferrer">Way faster lossless compression with LLMs</a>
+              </h3>
+              <p class="news-summary">Article URL: https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/ Comments URL: https://news.ycombinator.com/item?id=50913660 Points: 114 # Comments: 40</p>
+              <div class="card-footer">
+                <a class="read-more" href="https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              </div>
+            </article>
+            <article class="news-card">
+              <div class="card-meta">
+                <span class="source-pill" style="--pill-accent:#059669;--pill-bg:#ecfdf5">Hacker News (Top)</span>
+                <span class="region-tag region-global">Global</span>
+                <time class="pub-time">12/16 09:36 JST</time>
+              </div>
+              <h3 class="news-title">
+                <a href="https://openintelligence.foundation/protect-open-models/" target="_blank" rel="noopener noreferrer">We call upon Congress to protect open source and open-weight A.I.</a>
+              </h3>
+              <p class="news-summary">https://web.archive.org/web/20261216004833/https://openintel... Comments URL: https://news.ycombinator.com/item?id=50913048 Points: 697 # Comments: 250</p>
+              <div class="card-footer">
+                <a class="read-more" href="https://openintelligence.foundation/protect-open-models/" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              </div>
+            </article>
+            <article class="news-card">
+              <div class="card-meta">
+                <span class="source-pill" style="--pill-accent:#059669;--pill-bg:#ecfdf5">Hacker News (Top)</span>
+                <span class="region-tag region-global">Global</span>
+                <time class="pub-time">12/16 09:26 JST</time>
+              </div>
+              <h3 class="news-title">
+                <a href="https://www.youtube.com/watch?v=1Lka-hNXP74" target="_blank" rel="noopener noreferrer">Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]</a>
+              </h3>
+              <p class="news-summary">Article URL: https://www.youtube.com/watch?v=1Lka-hNXP74 Comments URL: https://news.ycombinator.com/item?id=50912948 Points: 557 # Comments: 116</p>
+              <div class="card-footer">
+                <a class="read-more" href="https://www.youtube.com/watch?v=1Lka-hNXP74" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              </div>
+            </article>
+        </div>
+      </section>
+      <section class="category-section" id="cat-bigtech" data-cat="bigtech">
+        <div class="category-header" style="--cat-accent:#d97706">
+          <span class="cat-bar"></span>
+          <h2>テック大手・業界動向</h2>
+          <span class="cat-count">4 件</span>
+        </div>
+        <div class="cards-list">
+          
+            <article class="news-card">
+              <div class="card-meta">
+                <span class="source-pill" style="--pill-accent:#d97706;--pill-bg:#fffbeb">TechCrunch</span>
+                <span class="region-tag region-global">Global</span>
+                <time class="pub-time">12/16 15:45 JST</time>
+              </div>
+              <h3 class="news-title">
+                <a href="https://techcrunch.com/2026/12/15/vanta-lays-off-%16-of-staff-ceo-says-company-got-more-sluggish-as-it-grew/" target="_blank" rel="noopener noreferrer">Vanta lays off 16% of staff, CEO says company got more sluggish as it grew</a>
+              </h3>
+              <p class="news-summary">Vanta said that as the company doubled headcount, it didn&#39;t see the revenue growth it expected.</p>
+              <div class="card-footer">
+                <a class="read-more" href="https://techcrunch.com/2026/12/15/vanta-lays-off-%16-of-staff-ceo-says-company-got-more-sluggish-as-it-grew/" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              </div>
+            </article>
+            <article class="news-card">
+              <div class="card-meta">
+                <span class="source-pill" style="--pill-accent:#d97706;--pill-bg:#fffbeb">Impress Watch</span>
+                <span class="region-tag region-japan">Japan</span>
+                <time class="pub-time">12/16 14:45 JST</time>
+              </div>
+              <h3 class="news-title">
+                <a href="https://www.watch.impress.co.jp/docs/news/2165301.html" target="_blank" rel="noopener noreferrer">電車の遅延・運休がLINEでわかる 「Yahoo!路線情報」LINEミニアプリに</a>
+              </h3>
+              <p class="news-summary">LINEヤフーは、「Yahoo!路線情報」のLINEミニアプリを提供開始した。追加のアプリダウンロード不要で、LINE上から全国の鉄道(新幹線・有料特急・普通列車)の遅延や運休などの運行情報をリアルタイムに確認できる。iOSおよびAndroid版LINEアプリのホームタブやアプリタブ、検索から利用可能。</p>
+              <div class="card-footer">
+                <a class="read-more" href="https://www.watch.impress.co.jp/docs/news/2165301.html" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              </div>
+            </article>
+            <article class="news-card">
+              <div class="card-meta">
+                <span class="source-pill" style="--pill-accent:#d97706;--pill-bg:#fffbeb">Impress Watch</span>
+                <span class="region-tag region-japan">Japan</span>
+                <time class="pub-time">12/16 13:59 JST</time>
+              </div>
+              <h3 class="news-title">
+                <a href="https://www.watch.impress.co.jp/docs/news/2165300.html" target="_blank" rel="noopener noreferrer">&quot;ポストペット&quot;30周年の記念ティザーサイト公開</a>
+              </h3>
+              <p class="news-summary">ソニーネットワークコミュニケーションズは、電子メールソフト「PostPet(ポストペット)」が2027年1月10日に誕生30周年を迎えることを記念し、30周年記念ティザーサイトを12月15日に公開した。サイトと公式SNSで、30周年に向けたカウントダウンを開始している。</p>
+              <div class="card-footer">
+                <a class="read-more" href="https://www.watch.impress.co.jp/docs/news/2165300.html" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              </div>
+            </article>
+            <article class="news-card">
+              <div class="card-meta">
+                <span class="source-pill" style="--pill-accent:#d97706;--pill-bg:#fffbeb">Impress Watch</span>
+                <span class="region-tag region-japan">Japan</span>
+                <time class="pub-time">12/16 13:36 JST</time>
+              </div>
+              <h3 class="news-title">
+                <a href="https://www.watch.impress.co.jp/docs/news/2165287.html" target="_blank" rel="noopener noreferrer">au PAYの決済リング「TaP RING」 24800円</a>
+              </h3>
+              <p class="news-summary">auフィナンシャルサービスは16日、指輪型の決済デバイス「TaP RING(タップリング)」を発売した。au PAYプリペイドカードと連携し、国内外のMastercardタッチ決済対応店舗や公共交通機関で利用できる。価格は24,800円で、Amazonで販売する。</p>
+              <div class="card-footer">
+                <a class="read-more" href="https://www.watch.impress.co.jp/docs/news/2165287.html" target="_blank" rel="noopener noreferrer">元記事を読む ↗</a>
+              </div>
+            </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>すべての記事URL・媒体名は公式RSS/一次情報ソースから直接取得しています。</span>
+      <span><a href="archive.html" style="color:var(--accent);font-weight:600;">過去のレポート一覧を見る →</a></span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const saved = localStorage.getItem("daily-it-theme");
+      if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        root.setAttribute("data-theme", "dark");
+      }
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("daily-it-theme", next);
+      });
+
+      const buttons = document.querySelectorAll(".filter-btn");
+      const sections = document.querySelectorAll(".category-section");
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          buttons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const cat = btn.getAttribute("data-cat");
+          sections.forEach((sec) => {
+            sec.style.display = cat === "all" || sec.getAttribute("data-cat") === cat ? "" : "none";
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

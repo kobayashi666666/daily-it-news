@@ -1,0 +1,20 @@
+{
+  "name": "daily-it-news",
+  "version": "1.0.0",
+  "description": "Global & Japan Daily IT News Digest (Japanese) with GitHub Actions, GitHub Pages Archive, and Gmail HTML Delivery",
+  "type": "module",
+  "scripts": {
+    "start": "node src/main.js",
+    "dry-run": "node src/main.js --dry-run"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@google/genai": "^3.5.0",
+    "dotenv": "^16.4.7",
+    "js-yaml": "^4.1.0",
+    "nodemailer": "^6.10.0",
+    "rss-parser": "^3.13.0"
+  }
+}
