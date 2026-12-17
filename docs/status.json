@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T01:57:16.462Z",
+  "updatedAt": "2026-12-17T02:13:23.027Z",
   "dateSlug": "2026-12-17",
   "totalFeeds": 31,
   "healthyFeeds": 31,
@@ -13,8 +13,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 102,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 317,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -25,8 +25,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 60,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 121,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -37,8 +37,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 1763,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 1649,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -49,8 +49,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 70,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 246,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -61,8 +61,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 57,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 485,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -73,8 +73,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 900,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 887,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -85,8 +85,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 651,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 824,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -97,8 +97,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 612,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 167,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -109,8 +109,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 106,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 134,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -121,8 +121,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 106,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 61,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -133,8 +133,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 369,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 706,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -145,8 +145,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 117,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 614,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -157,8 +157,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 64,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 269,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -169,8 +169,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 126,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 194,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -181,8 +181,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 30,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 330,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -193,8 +193,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 44,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 388,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -205,8 +205,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 5,
-      "lastDurationMs": 95,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 285,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -217,8 +217,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 4,
-      "lastDurationMs": 130,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 239,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -229,8 +229,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 4,
-      "lastDurationMs": 186,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 178,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -241,8 +241,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 4,
-      "lastDurationMs": 303,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 243,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -253,8 +253,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 4,
-      "lastDurationMs": 35,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 176,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -265,8 +265,20 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 3,
-      "lastDurationMs": 114,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 146,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
+      "lastError": null
+    },
+    {
+      "name": "AWS Security Blog",
+      "category": "security",
+      "region": "Global",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 2,
+      "lastDurationMs": 46,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -277,8 +289,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 2,
-      "lastDurationMs": 101,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 214,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -289,20 +301,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 2,
-      "lastDurationMs": 60,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
-      "lastError": null
-    },
-    {
-      "name": "AWS Security Blog",
-      "category": "security",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 1,
-      "lastDurationMs": 53,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 617,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -313,8 +313,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 1,
-      "lastDurationMs": 272,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 547,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -325,8 +325,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 1,
-      "lastDurationMs": 61,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 142,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -337,8 +337,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 1,
-      "lastDurationMs": 61,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 154,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -349,8 +349,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 50,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 339,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -361,8 +361,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 112,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 309,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     },
     {
@@ -373,8 +373,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 886,
-      "lastCheckedAt": "2026-12-17T01:56:56.335Z",
+      "lastDurationMs": 1226,
+      "lastCheckedAt": "2026-12-17T02:13:14.887Z",
       "lastError": null
     }
   ]
