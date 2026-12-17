@@ -62,7 +62,7 @@ export async function fetchGitHubTrending(limit = 12) {
     const res = await fetch(TRENDING_URL, {
       signal: AbortSignal.timeout(TRENDING_TIMEOUT_MS),
       headers: {
-        "User-Agent": "DailyITNewsDigest/3.0 (+https://github.com/kobayashi666666/daily-it-news)",
+        "User-Agent": "DailyITNewsDigest/4.0 (+https://github.com/kobayashi666666/daily-it-news)",
         Accept: "text/html,application/xhtml+xml",
         "Accept-Language": "en-US,en;q=0.9",
       },
@@ -90,7 +90,7 @@ export async function fetchGitHubTopicRadar(radarConfigs = []) {
 
   const token = (process.env.GITHUB_TOKEN || "").trim();
   const headers = {
-    "User-Agent": "DailyITNewsDigest/3.0 (+https://github.com/kobayashi666666/daily-it-news)",
+    "User-Agent": "DailyITNewsDigest/4.0 (+https://github.com/kobayashi666666/daily-it-news)",
     Accept: "application/vnd.github+json",
   };
   if (token) {

@@ -77,7 +77,7 @@ function renderWeeklyChartsEmail(analytics, ui) {
 
   const kwPills = (analytics.topKeywords || []).length
     ? `<div style="margin-top:12px;font-size:12px;color:#52525b;">
-        <strong style="color:#111827;">${escapeHtml(ui.weeklyKeywordsChartTitle)}:</strong>
+        <strong style="color:#1f1e1c;">${escapeHtml(ui.weeklyKeywordsChartTitle)}:</strong>
         ${analytics.topKeywords
           .map(
             (k) =>
@@ -88,7 +88,7 @@ function renderWeeklyChartsEmail(analytics, ui) {
     : "";
 
   return `<tr><td style="padding:20px 28px 6px;">
-    <h2 style="margin:0 0 12px;font-size:15px;font-weight:800;color:#111827;">${escapeHtml(ui.weeklyCategoryChartTitle)}</h2>
+    <h2 style="margin:0 0 12px;font-size:15px;font-weight:800;color:#1f1e1c;">${escapeHtml(ui.weeklyCategoryChartTitle)}</h2>
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0">${rows}</table>
     ${kwPills}
   </td></tr>`;
@@ -268,11 +268,11 @@ export function renderWeeklyEmailHtml({ weekSlug, weekly, locale, weeklyWebUrl, 
         ${
           (weekly.trends || []).length
             ? `<tr><td style="padding:20px 28px 8px;">
-                <h2 style="margin:0 0 14px;font-size:16px;color:#111827;">${escapeHtml(ui.weeklyTrendsTitle)}</h2>
+                <h2 style="margin:0 0 14px;font-size:16px;color:#1f1e1c;">${escapeHtml(ui.weeklyTrendsTitle)}</h2>
                 ${weekly.trends
                   .map(
                     (t) => `<div style="background:#faf9f6;border:1px solid #e5e5e0;border-radius:10px;padding:14px 16px;margin-bottom:10px;">
-                      <div style="font-size:15px;font-weight:700;color:#111827;margin-bottom:6px;">${escapeHtml(t.theme)}</div>
+                      <div style="font-size:15px;font-weight:700;color:#1f1e1c;margin-bottom:6px;">${escapeHtml(t.theme)}</div>
                       <div style="font-size:13.5px;color:#374151;line-height:1.65;">${escapeHtml(t.analysis)}</div>
                     </div>`
                   )
@@ -281,12 +281,12 @@ export function renderWeeklyEmailHtml({ weekSlug, weekly, locale, weeklyWebUrl, 
             : ""
         }
         <tr><td style="padding:18px 28px 24px;">
-          <h2 style="margin:0 0 14px;font-size:16px;color:#111827;">${escapeHtml(ui.weeklyTopPicksTitle)}</h2>
+          <h2 style="margin:0 0 14px;font-size:16px;color:#1f1e1c;">${escapeHtml(ui.weeklyTopPicksTitle)}</h2>
           ${(weekly.topPicks || [])
             .map(
               (p) => `<div style="border-bottom:1px solid #f1f1ec;padding:10px 0 12px;">
                 <div style="font-size:11.5px;color:#52525b;margin-bottom:4px;">${escapeHtml(p.source)} &middot; ${escapeHtml(p.date || "")}</div>
-                <div style="font-size:15px;font-weight:700;margin-bottom:4px;"><a href="${escapeHtml(p.url)}" style="color:#111827;text-decoration:none;">${escapeHtml(p.title)}</a></div>
+                <div style="font-size:15px;font-weight:700;margin-bottom:4px;"><a href="${escapeHtml(p.url)}" style="color:#1f1e1c;text-decoration:none;">${escapeHtml(p.title)}</a></div>
                 <div style="font-size:13.5px;color:#374151;line-height:1.65;">${escapeHtml(p.takeaway)}</div>
               </div>`
             )

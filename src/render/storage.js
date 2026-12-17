@@ -133,7 +133,7 @@ export function computeWeeklyAnalytics(recentItems = [], categories = [], locale
 
   const categoryBreakdown = (categories.length
     ? categories
-    : Array.from(catCounts.keys()).map((id) => ({ id, accent: "#1d4ed8" }))
+    : Array.from(catCounts.keys()).map((id) => ({ id, accent: "#b55233" }))
   )
     .map((cat) => {
       const count = catCounts.get(cat.id) || 0;
@@ -141,7 +141,7 @@ export function computeWeeklyAnalytics(recentItems = [], categories = [], locale
       return {
         id: cat.id,
         label: locCat?.short || cat.short_ja || cat.id,
-        accent: cat.accent || "#1d4ed8",
+        accent: cat.accent || "#b55233",
         count,
         pct: total > 0 ? Math.round((count / total) * 100) : 0,
       };

@@ -44,7 +44,7 @@ export function renderEmailHtml({
   const highlightsRows = digest.highlights.length
     ? `<tr>
         <td style="padding:24px 28px 8px;">
-          <h2 style="margin:0 0 14px;font-size:16px;font-weight:800;color:#111827;letter-spacing:-0.01em;">
+          <h2 style="margin:0 0 14px;font-size:16px;font-weight:800;color:#1f1e1c;letter-spacing:-0.01em;">
             ${escapeHtml(ui.highlightsTitle)} (TOP ${digest.highlights.length})
           </h2>
           ${digest.highlights
@@ -55,7 +55,7 @@ export function renderEmailHtml({
                 ${escapeHtml(hl.source)} &middot; ${escapeHtml(hl.region)}
               </div>
               <div style="font-size:15px;font-weight:700;line-height:1.45;margin-bottom:5px;">
-                <a href="${escapeHtml(hl.url)}" target="_blank" style="color:#111827;text-decoration:none;">${escapeHtml(hl.headline)}</a>
+                <a href="${escapeHtml(hl.url)}" target="_blank" style="color:#1f1e1c;text-decoration:none;">${escapeHtml(hl.headline)}</a>
               </div>
               <div style="font-size:13.5px;color:#374151;line-height:1.65;">
                 ${escapeHtml(hl.reason)}
@@ -72,7 +72,7 @@ export function renderEmailHtml({
       (group) => `
       <tr>
         <td style="padding:18px 28px 6px;">
-          <h2 style="margin:0 0 12px;font-size:16px;font-weight:800;color:#111827;padding-bottom:8px;border-bottom:2px solid ${escapeHtml(group.accent)};">
+          <h2 style="margin:0 0 12px;font-size:16px;font-weight:800;color:#1f1e1c;padding-bottom:8px;border-bottom:2px solid ${escapeHtml(group.accent)};">
             ${escapeHtml(group.displayName)} <span style="font-size:12px;color:#52525b;font-weight:600;">(${group.items.length} ${escapeHtml(ui.itemsUnit)})</span>
           </h2>
           ${group.items
@@ -98,7 +98,7 @@ export function renderEmailHtml({
                 <span>${escapeHtml(item.region)}</span> &middot; <span>${escapeHtml(formatPubTime(item.publishedAt, locale, dateInfo.timeZone))} ${escapeHtml(dateInfo.tzShort)}</span>
               </div>
               <div style="font-size:15px;font-weight:700;line-height:1.45;margin-bottom:4px;">
-                <a href="${escapeHtml(item.url)}" target="_blank" style="color:#111827;text-decoration:none;">${escapeHtml(item.title)}</a>
+                <a href="${escapeHtml(item.url)}" target="_blank" style="color:#1f1e1c;text-decoration:none;">${escapeHtml(item.title)}</a>
               </div>
               ${
                 showOriginal

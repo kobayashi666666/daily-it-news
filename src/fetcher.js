@@ -4,7 +4,7 @@ import Parser from "rss-parser";
 
 const FETCH_TIMEOUT_MS = 12_000;
 const USER_AGENT =
-  "DailyITNewsDigest/2.0 (+https://github.com/kobayashi666666/daily-it-news)";
+  "DailyITNewsDigest/4.0 (+https://github.com/kobayashi666666/daily-it-news)";
 
 const parser = new Parser();
 
