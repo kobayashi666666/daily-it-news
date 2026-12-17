@@ -30,57 +30,60 @@ export const ICONS = {
  */
 export const SHARED_THEME_CSS = `
     :root {
-      --bg: #faf9f6;
-      --surface: #ffffff;
-      --surface-muted: #f3f2ee;
-      --text: #111827;
-      --text-secondary: #374151;
-      --text-muted: #52525b;
-      --border: #e5e5e0;
-      --border-strong: #d4d4ce;
-      --accent: #1d4ed8;
-      --accent-hover: #1e40af;
-      --accent-soft: #eff6ff;
+      --bg: #f5f2eb;
+      --surface: #fdfcfa;
+      --surface-muted: #ece8df;
+      --text: #1f1e1c;
+      --text-secondary: #4a4741;
+      --text-muted: #736e65;
+      --border: rgba(31, 30, 28, 0.1);
+      --border-strong: rgba(31, 30, 28, 0.2);
+      --accent: #b55233;
+      --accent-hover: #9a4227;
+      --accent-soft: rgba(181, 82, 51, 0.11);
+      --accent-border: rgba(181, 82, 51, 0.36);
       --success: #059669;
       --success-soft: #ecfdf5;
       --danger: #dc2626;
       --danger-soft: #fef2f2;
       --warn-bg: #fef3c7;
       --warn-text: #92400e;
-      --selection-bg: #dbeafe;
-      --selection-text: #1e3a8a;
-      --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04);
-      --shadow-md: 0 4px 16px -4px rgba(17, 24, 39, 0.08), 0 2px 4px -2px rgba(17, 24, 39, 0.04);
+      --selection-bg: rgba(198, 97, 63, 0.2);
+      --selection-text: #1f1e1c;
+      --shadow-sm: 0 1px 2px rgba(31, 30, 28, 0.04);
+      --shadow-md: 0 8px 24px -8px rgba(31, 30, 28, 0.12), 0 2px 6px -2px rgba(31, 30, 28, 0.05);
       --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --font-serif: Georgia, "Hiragino Mincho ProN", "Yu Mincho", "Songti SC", "Noto Serif JP", serif;
       --font-sans: "Plus Jakarta Sans", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     [data-theme="dark"] {
-      --bg: #0b0f17;
-      --surface: #131926;
-      --surface-muted: #1b2334;
-      --text: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --border: #232d42;
-      --border-strong: #33415c;
-      --accent: #60a5fa;
-      --accent-hover: #93c5fd;
-      --accent-soft: rgba(96, 165, 250, 0.14);
+      --bg: #191816;
+      --surface: #23211e;
+      --surface-muted: #2e2b27;
+      --text: #f2efe9;
+      --text-secondary: #c7c2b8;
+      --text-muted: #969085;
+      --border: rgba(242, 239, 233, 0.1);
+      --border-strong: rgba(242, 239, 233, 0.2);
+      --accent: #e07a5f;
+      --accent-hover: #eb9178;
+      --accent-soft: rgba(224, 122, 95, 0.16);
+      --accent-border: rgba(224, 122, 95, 0.42);
       --success: #34d399;
       --success-soft: rgba(52, 211, 153, 0.14);
       --danger: #f87171;
       --danger-soft: rgba(248, 113, 113, 0.14);
       --warn-bg: rgba(245, 158, 11, 0.18);
       --warn-text: #fcd34d;
-      --selection-bg: rgba(96, 165, 250, 0.28);
-      --selection-text: #f8fafc;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.45);
+      --selection-bg: rgba(224, 122, 95, 0.28);
+      --selection-text: #f2efe9;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 26px -8px rgba(0, 0, 0, 0.52);
     }
 
     *, *::before, *::after { box-sizing: border-box; }

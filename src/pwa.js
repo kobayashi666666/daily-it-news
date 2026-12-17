@@ -2,9 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 
 const APP_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#111827"/>
-  <rect x="36" y="36" width="440" height="440" rx="84" fill="none" stroke="#3b82f6" stroke-width="14" stroke-opacity="0.35"/>
-  <text x="256" y="318" text-anchor="middle" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="210" font-weight="800" letter-spacing="-10">IT</text>
+  <rect width="512" height="512" rx="112" fill="#191816"/>
+  <rect x="36" y="36" width="440" height="440" rx="84" fill="none" stroke="#c6613f" stroke-width="14" stroke-opacity="0.5"/>
+  <text x="256" y="318" text-anchor="middle" fill="#f2efe9" font-family="Georgia, serif" font-size="210" font-weight="700" letter-spacing="-8">IT</text>
 </svg>
 `;
 
@@ -59,8 +59,8 @@ export function writePwaAssets(docsDir, locale) {
     start_url: "./index.html",
     scope: "./",
     display: "standalone",
-    background_color: "#faf9f6",
-    theme_color: "#111827",
+    background_color: "#f5f2eb",
+    theme_color: "#191816",
     icons: [
       {
         src: "./icon.svg",

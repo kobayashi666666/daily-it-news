@@ -81,7 +81,7 @@ function renderWeeklyChartsEmail(analytics, ui) {
         ${analytics.topKeywords
           .map(
             (k) =>
-              `<span style="display:inline-block;background:#eff6ff;color:#1d4ed8;font-weight:700;padding:2px 8px;border-radius:999px;margin:3px 4px 0 0;">${escapeHtml(k.keyword)} (${k.count})</span>`
+              `<span style="display:inline-block;background:#f7ebe6;color:#b55233;font-weight:700;padding:2px 8px;border-radius:999px;margin:3px 4px 0 0;">${escapeHtml(k.keyword)} (${k.count})</span>`
           )
           .join("")}
       </div>`
@@ -134,12 +134,12 @@ export function renderWeeklyWebHtml({ weekSlug, weekly, locale, analytics = null
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(ui.weeklyHeroTitle)} (${escapeHtml(weekSlug)}) — ${escapeHtml(ui.brandName)}</title>
-  <meta name="theme-color" content="#111827" />
+  <meta name="theme-color" content="#191816" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
 ${SHARED_THEME_CSS}
     .container { max-width: 880px; margin: 0 auto; padding: 24px 24px 72px; }
@@ -162,7 +162,7 @@ ${SHARED_THEME_CSS}
     }
     .btn:hover { border-color: var(--border-strong); color: var(--text); background: var(--surface-muted); }
     .icon-btn { width: 38px; padding: 0; justify-content: center; }
-    h1 { margin: 0 0 12px; font-size: clamp(24px, 3vw, 30px); font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+    h1 { margin: 0 0 12px; font-family: var(--font-serif); font-size: clamp(24px, 3vw, 32px); font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
     .week-tag { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--accent); }
     .intro { margin: 0 0 28px; max-width: 68ch; font-size: 15.5px; color: var(--text-secondary); }
     h2 { margin: 32px 0 16px; font-size: 19px; font-weight: 800; letter-spacing: -0.015em; }
@@ -254,15 +254,15 @@ export function renderWeeklyEmailHtml({ weekSlug, weekly, locale, weeklyWebUrl, 
   const ui = locale.ui;
   return `<!DOCTYPE html>
 <html lang="${escapeHtml(locale.htmlLang)}">
-<body style="margin:0;padding:0;background:#f3f2ee;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f3f2ee;padding:24px 12px;">
+<body style="margin:0;padding:0;background:#f5f2eb;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f5f2eb;padding:24px 12px;">
     <tr><td align="center">
-      <table role="presentation" width="660" cellspacing="0" cellpadding="0" style="max-width:660px;width:100%;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e5e5e0;">
-        <tr><td style="background:#111827;padding:28px;color:#fff;">
-          <div style="font-size:12px;font-weight:700;color:#93c5fd;margin-bottom:8px;">WEEKLY IT RECAP &middot; ${escapeHtml(weekSlug)}</div>
-          <h1 style="margin:0 0 12px;font-size:22px;color:#fff;">${escapeHtml(ui.weeklyHeroTitle)}</h1>
-          <p style="margin:0;font-size:14px;line-height:1.68;color:#d1d5db;">${escapeHtml(weekly.weeklyIntro)}</p>
-          ${weeklyWebUrl ? `<p style="margin:18px 0 0;"><a href="${escapeHtml(weeklyWebUrl)}" style="display:inline-block;background:#2563eb;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:11px 20px;border-radius:8px;">${escapeHtml(ui.openWebReport)} &rarr;</a></p>` : ""}
+      <table role="presentation" width="660" cellspacing="0" cellpadding="0" style="max-width:660px;width:100%;background:#fdfcfa;border-radius:14px;overflow:hidden;border:1px solid #e6e1d6;">
+        <tr><td style="background:#191816;padding:28px;color:#f2efe9;">
+          <div style="font-size:12px;font-weight:700;color:#e07a5f;margin-bottom:8px;">WEEKLY IT RECAP &middot; ${escapeHtml(weekSlug)}</div>
+          <h1 style="margin:0 0 12px;font-size:22px;color:#f2efe9;font-family:Georgia,'Hiragino Mincho ProN',serif;">${escapeHtml(ui.weeklyHeroTitle)}</h1>
+          <p style="margin:0;font-size:14px;line-height:1.68;color:#c7c2b8;">${escapeHtml(weekly.weeklyIntro)}</p>
+          ${weeklyWebUrl ? `<p style="margin:18px 0 0;"><a href="${escapeHtml(weeklyWebUrl)}" style="display:inline-block;background:#b55233;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;padding:11px 20px;border-radius:8px;">${escapeHtml(ui.openWebReport)} &rarr;</a></p>` : ""}
         </td></tr>
         ${renderWeeklyChartsEmail(analytics, ui)}
         ${

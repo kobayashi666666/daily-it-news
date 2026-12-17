@@ -152,14 +152,14 @@ export function renderDailyWebHtml({ dateInfo, digest, grouped, fetchStats, loca
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(ui.brandName)} — ${escapeHtml(dateInfo.dateLabel)}</title>
-  <meta name="theme-color" content="#111827" />
+  <meta name="theme-color" content="#191816" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="alternate" type="application/rss+xml" title="${escapeHtml(ui.brandName)} RSS" href="feed.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
 ${SHARED_THEME_CSS}
 
@@ -211,9 +211,10 @@ ${SHARED_THEME_CSS}
     }
 
     .brand-name {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
     }
 
     .masthead-nav {
@@ -269,10 +270,11 @@ ${SHARED_THEME_CSS}
 
     .edition-header h1 {
       margin: 0;
-      font-size: clamp(24px, 3.2vw, 32px);
-      font-weight: 800;
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3.4vw, 34px);
+      font-weight: 700;
       line-height: 1.25;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
       text-wrap: balance;
     }
 
@@ -371,17 +373,23 @@ ${SHARED_THEME_CSS}
       display: flex;
       flex-direction: column;
       gap: 10px;
-      transition: border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+      transition: transform 200ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 200ms var(--ease-out);
     }
 
     .highlight-card:hover {
-      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
       box-shadow: var(--shadow-md);
+    }
+
+    .highlight-card:hover .highlight-title a {
+      color: var(--accent);
     }
 
     .highlight-title {
       margin: 0;
-      font-size: 16px;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
       font-weight: 700;
       line-height: 1.45;
       text-wrap: balance;
@@ -592,12 +600,17 @@ ${SHARED_THEME_CSS}
       border-radius: var(--radius-md);
       padding: 20px 22px;
       box-shadow: var(--shadow-sm);
-      transition: border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out), opacity 180ms var(--ease-out);
+      transition: transform 200ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 200ms var(--ease-out), opacity 180ms var(--ease-out);
     }
 
     .article-card:hover {
-      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
       box-shadow: var(--shadow-md);
+    }
+
+    .article-card:hover .article-title a {
+      color: var(--accent);
     }
 
     .article-card.is-watched {
@@ -633,7 +646,7 @@ ${SHARED_THEME_CSS}
 
     [data-theme="dark"] .source-badge {
       background: var(--surface-muted);
-      color: #93c5fd;
+      color: var(--accent);
     }
 
     .impact-badge {

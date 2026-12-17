@@ -37,12 +37,12 @@ export function renderArchiveHtml(entries, latestDateSlug, locale) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(ui.archivePageTitle)} — ${escapeHtml(ui.brandName)}</title>
-  <meta name="theme-color" content="#111827" />
+  <meta name="theme-color" content="#191816" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
 ${SHARED_THEME_CSS}
     .container { max-width: 880px; margin: 0 auto; padding: 28px 24px 72px; }
@@ -55,7 +55,7 @@ ${SHARED_THEME_CSS}
       border-bottom: 1px solid var(--border);
       margin-bottom: 20px;
     }
-    h1 { margin: 0; font-size: clamp(22px, 3vw, 26px); font-weight: 800; letter-spacing: -0.02em; }
+    h1 { margin: 0; font-family: var(--font-serif); font-size: clamp(23px, 3vw, 28px); font-weight: 700; letter-spacing: -0.02em; }
     .header-actions { display: flex; align-items: center; gap: 8px; }
     .nav-btn {
       display: inline-flex;

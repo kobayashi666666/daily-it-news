@@ -28,12 +28,12 @@ export function renderEmailHtml({
     ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:18px 0 4px;">
         <tr>
           <td>
-            <a href="${escapeHtml(dailyWebUrl)}" target="_blank" style="display:inline-block;background:#2563eb;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;padding:11px 20px;border-radius:8px;">
+            <a href="${escapeHtml(dailyWebUrl)}" target="_blank" style="display:inline-block;background:#b55233;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;padding:11px 20px;border-radius:8px;">
               ${escapeHtml(ui.openWebReport)} &rarr;
             </a>
             ${
               archiveWebUrl
-                ? `<a href="${escapeHtml(archiveWebUrl)}" target="_blank" style="display:inline-block;margin-left:14px;color:#93c5fd;font-size:13px;font-weight:600;text-decoration:underline;">${escapeHtml(ui.openArchive)}</a>`
+                ? `<a href="${escapeHtml(archiveWebUrl)}" target="_blank" style="display:inline-block;margin-left:14px;color:#e07a5f;font-size:13px;font-weight:600;text-decoration:underline;">${escapeHtml(ui.openArchive)}</a>`
                 : ""
             }
           </td>
@@ -50,8 +50,8 @@ export function renderEmailHtml({
           ${digest.highlights
             .map(
               (hl) => `
-            <div style="background:#faf9f6;border:1px solid #e5e5e0;border-radius:10px;padding:14px 16px;margin-bottom:10px;">
-              <div style="font-size:11.5px;font-weight:700;color:#1d4ed8;margin-bottom:5px;">
+            <div style="background:#f5f2eb;border:1px solid #e6e1d6;border-radius:10px;padding:14px 16px;margin-bottom:10px;">
+              <div style="font-size:11.5px;font-weight:700;color:#b55233;margin-bottom:5px;">
                 ${escapeHtml(hl.source)} &middot; ${escapeHtml(hl.region)}
               </div>
               <div style="font-size:15px;font-weight:700;line-height:1.45;margin-bottom:5px;">
@@ -109,7 +109,7 @@ export function renderEmailHtml({
                 ${escapeHtml(item.summary)}
               </div>
               <div>
-                <a href="${escapeHtml(item.url)}" target="_blank" style="font-size:12.5px;font-weight:700;color:#1d4ed8;text-decoration:none;">${escapeHtml(ui.readOriginal)} &nearr;</a>
+                <a href="${escapeHtml(item.url)}" target="_blank" style="font-size:12.5px;font-weight:700;color:#b55233;text-decoration:none;">${escapeHtml(ui.readOriginal)} &nearr;</a>
               </div>
             </div>`;
             })
@@ -126,23 +126,23 @@ export function renderEmailHtml({
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(ui.brandName)} ${escapeHtml(dateInfo.dateSlug)}</title>
 </head>
-<body style="margin:0;padding:0;background-color:#f3f2ee;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN','Noto Sans JP','Segoe UI',sans-serif;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f3f2ee;padding:24px 12px;">
+<body style="margin:0;padding:0;background-color:#f5f2eb;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN','Noto Sans JP','Segoe UI',sans-serif;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f5f2eb;padding:24px 12px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="660" cellspacing="0" cellpadding="0" style="max-width:660px;width:100%;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e5e5e0;">
+        <table role="presentation" width="660" cellspacing="0" cellpadding="0" style="max-width:660px;width:100%;background:#fdfcfa;border-radius:14px;overflow:hidden;border:1px solid #e6e1d6;">
           <tr>
-            <td style="background:#111827;padding:28px 28px 24px;color:#ffffff;">
-              <div style="font-size:12px;font-weight:700;color:#93c5fd;letter-spacing:0.04em;margin-bottom:8px;">
+            <td style="background:#191816;padding:28px 28px 24px;color:#f2efe9;">
+              <div style="font-size:12px;font-weight:700;color:#e07a5f;letter-spacing:0.04em;margin-bottom:8px;">
                 ${escapeHtml(ui.brandName.toUpperCase())} &middot; ${escapeHtml(dateInfo.dateLabel)}
               </div>
-              <h1 style="margin:0 0 10px;font-size:22px;line-height:1.35;color:#ffffff;font-weight:800;">
+              <h1 style="margin:0 0 10px;font-size:22px;line-height:1.35;color:#f2efe9;font-weight:700;font-family:Georgia,'Hiragino Mincho ProN',serif;">
                 ${escapeHtml(ui.emailTitle)}
               </h1>
-              <div style="font-size:12px;color:#9ca3af;margin-bottom:12px;">
+              <div style="font-size:12px;color:#969085;margin-bottom:12px;">
                 ${digest.items.length} ${escapeHtml(ui.itemsUnit)} &middot; ${escapeHtml(ui.readingTimePrefix)} ${readingMins} ${escapeHtml(ui.readingTimeSuffix)}
               </div>
-              <p style="margin:0;font-size:14px;line-height:1.68;color:#d1d5db;">
+              <p style="margin:0;font-size:14px;line-height:1.68;color:#c7c2b8;">
                 ${escapeHtml(digest.editorialIntro)}
               </p>
               ${ctaBlock}
@@ -152,11 +152,11 @@ export function renderEmailHtml({
           ${categoryRows}
           ${healthAlertBlock}
           <tr>
-            <td style="padding:20px 28px 24px;background:#faf9f6;border-top:1px solid #e5e5e0;font-size:12px;color:#52525b;line-height:1.65;">
+            <td style="padding:20px 28px 24px;background:#f5f2eb;border-top:1px solid #e6e1d6;font-size:12px;color:#736e65;line-height:1.65;">
               ${escapeHtml(ui.footerSourceNote)}<br />
               ${
                 dailyWebUrl
-                  ? `${escapeHtml(ui.footerEmailPermalink)}: <a href="${escapeHtml(dailyWebUrl)}" style="color:#1d4ed8;">${escapeHtml(dailyWebUrl)}</a>`
+                  ? `${escapeHtml(ui.footerEmailPermalink)}: <a href="${escapeHtml(dailyWebUrl)}" style="color:#b55233;">${escapeHtml(dailyWebUrl)}</a>`
                   : ""
               }
             </td>
