@@ -2,8 +2,12 @@ name: Daily IT News Digest
 
 on:
   schedule:
-    # UTC 22:45 = 日本時間 (JST) 毎朝 07:45 実行（8:00頃までにGmailへお届け）
-    - cron: "45 22 * * *"
+    # 錯峰三重スケジュール（GitHub Actions の :00/:15/:30/:45 混雑によるドロップ対策）
+    # 冪等ロック (data/delivery_state.json) により、初回成功後の予備トリガーは1秒でスキップされ重複配信されません
+    # UTC 22:37 = JST 07:37 (メイン) / UTC 23:13 = JST 08:13 (予備1) / UTC 23:47 = JST 08:47 (予備2)
+    - cron: "37 22 * * *"
+    - cron: "13 23 * * *"
+    - cron: "47 23 * * *"
   workflow_dispatch:
     inputs:
       language:

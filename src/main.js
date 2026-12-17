@@ -87,6 +87,7 @@ async function runWeekly({ config, locale, dateInfo, docsDir, siteBaseUrl, isDry
     fs.writeFileSync(path.join(docsDir, "weekly-email-preview.html"), rendered.emailHtml, "utf8");
   }
 
+  let mailMessageId = null;
   if (!skipEmail && hasEmailCredentials()) {
     const subject = `${locale.ui.weeklyEmailSubjectPrefix} ${weekSlug} ${locale.ui.weeklyEmailSubjectSuffix}`;
     const mailRes = await sendDigestEmail({
@@ -94,12 +95,13 @@ async function runWeekly({ config, locale, dateInfo, docsDir, siteBaseUrl, isDry
       html: rendered.emailHtml,
       text: rendered.emailText,
     });
+    mailMessageId = mailRes.messageId;
     console.log(`[mailer] Weekly recap sent to ${mailRes.to} via ${mailRes.host} (id=${mailRes.messageId})`);
-    recordDelivery(deliveryStatePath, deliveryKey, { messageId: mailRes.messageId, lang: locale.code });
   } else {
     console.log("[mailer] Skipped sending weekly email (dry-run / --no-email / no SMTP credentials).");
   }
 
+  let webhookSent = false;
   if (!skipEmail) {
     const whResults = await sendWebhookNotifications({
       title: `${locale.ui.weeklyEmailSubjectPrefix} ${weekSlug} ${locale.ui.weeklyHeroTitle}`,
@@ -109,10 +111,19 @@ async function runWeekly({ config, locale, dateInfo, docsDir, siteBaseUrl, isDry
       dateLabel: weekSlug,
     });
     if (whResults.length) {
+      webhookSent = whResults.some((r) => r.ok);
       console.log(
         `[notifier] Weekly webhooks: ${whResults.map((r) => `${r.channel}=${r.ok ? "ok" : "fail"}`).join(", ")}`
       );
     }
+  }
+
+  if (!isDryRun && !skipEmail) {
+    recordDelivery(deliveryStatePath, deliveryKey, {
+      messageId: mailMessageId,
+      webhookSent,
+      lang: locale.code,
+    });
   }
 }
 
@@ -213,6 +224,7 @@ async function runDaily({ config, locale, dateInfo, docsDir, siteBaseUrl, isDryR
   }
 
   // 6. Send HTML digest email (auto-skips cleanly if no SMTP/Gmail secrets configured)
+  let mailMessageId = null;
   if (!skipEmail && hasEmailCredentials()) {
     const subject = `${locale.ui.emailSubjectPrefix} ${dateInfo.dateLabel} ${locale.ui.emailSubjectSuffix}`;
     const mailRes = await sendDigestEmail({
@@ -220,12 +232,13 @@ async function runDaily({ config, locale, dateInfo, docsDir, siteBaseUrl, isDryR
       html: rendered.emailHtml,
       text: rendered.emailText,
     });
+    mailMessageId = mailRes.messageId;
     console.log(`[mailer] Sent successfully to ${mailRes.to} via ${mailRes.host} (id=${mailRes.messageId})`);
-    recordDelivery(deliveryStatePath, deliveryKey, { messageId: mailRes.messageId, lang: locale.code });
   } else {
     console.log("[mailer] Skipped sending email (dry-run / --no-email / no SMTP credentials).");
   }
 
+  let webhookSent = false;
   if (!skipEmail) {
     const notifyItems =
       digest.highlights?.length > 0
@@ -239,10 +252,19 @@ async function runDaily({ config, locale, dateInfo, docsDir, siteBaseUrl, isDryR
       dateLabel: dateInfo.dateLabel,
     });
     if (whResults.length) {
+      webhookSent = whResults.some((r) => r.ok);
       console.log(
         `[notifier] Daily webhooks: ${whResults.map((r) => `${r.channel}=${r.ok ? "ok" : "fail"}`).join(", ")}`
       );
     }
+  }
+
+  if (!isDryRun && !skipEmail) {
+    recordDelivery(deliveryStatePath, deliveryKey, {
+      messageId: mailMessageId,
+      webhookSent,
+      lang: locale.code,
+    });
   }
 }
 

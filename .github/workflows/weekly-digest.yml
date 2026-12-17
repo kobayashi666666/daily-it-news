@@ -2,8 +2,11 @@ name: Weekly IT Trend Recap
 
 on:
   schedule:
-    # UTC 土曜 23:30 = 日本時間 (JST) 毎週日曜 08:30 実行
-    - cron: "30 23 * * 6"
+    # 錯峰三重スケジュール（日曜 JST 08:23 メイン / 08:53 予備1 / 09:27 予備2）
+    # 冪等ロック (data/delivery_state.json) により重複配信は一切発生しません
+    - cron: "23 23 * * 6"
+    - cron: "53 23 * * 6"
+    - cron: "27 0 * * 0"
   workflow_dispatch:
     inputs:
       language:
