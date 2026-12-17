@@ -3,5 +3,11 @@
     "deliveredAt": "2026-12-16T09:58:12.491Z",
     "messageId": "<db03a1e8-dd06-1160-4bbd-a9064ecee955@gmail.com>",
     "lang": "ja"
+  },
+  "daily:2026-12-17": {
+    "deliveredAt": "2026-12-17T01:57:17.646Z",
+    "messageId": "<20017f88-e5bf-33d7-9999-afd8860c15d3@gmail.com>",
+    "webhookSent": false,
+    "lang": "ja"
   }
 }

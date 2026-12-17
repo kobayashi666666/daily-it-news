@@ -1,217 +1,329 @@
 [
   {
-    "date": "2026-12-16",
-    "category": "bigtech",
-    "source": "ITmedia NEWS",
-    "region": "Japan",
-    "title": "DCMがセキュリティ対策とシステム老朽化を理由に通販サイトを閉店し全面刷新へ",
-    "originalTitle": "セキュリティ対策で通販サイト閉店→全面刷新へ ホームセンターのDCM「現行システムは老朽化」",
-    "summary": "ホームセンターを運営するDCMは、他社での個人情報漏えい事案などを踏まえ、セキュリティ対策と現行システムの老朽化に対応するため、通販サイトを一時閉店して全面刷新を行うことを発表しました。",
-    "url": "https://www.itmedia.co.jp/news/article/2612/16/2000004071/",
+    "date": "2026-12-17",
+    "category": "security",
+    "source": "BleepingComputer",
+    "region": "Global",
+    "title": "米司法省、AIを活用したサイバー攻撃による緊急通信システムの侵害を調査",
+    "originalTitle": "US Justice Department confirms cyberattack amid AI hacking wave",
+    "summary": "米司法省（DOJ）は、高度なAIハッキング手法を用いて緊急通信システムが侵害されたデータ漏洩インシデントの調査を行っています。",
+    "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
     "watchlist": []
   },
   {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "category": "bigtech",
-    "source": "ITmedia NEWS",
+    "source": "Impress Watch",
     "region": "Japan",
-    "title": "プログラミング未経験の税理士がAIで作った業務ツールで「保守地獄」に陥った背景",
-    "originalTitle": "プログラミング経験ゼロの税理士がAIで業務ツール自作 待っていたのは月100時間の“保守地獄” ……一体何が起きた？",
-    "summary": "プログラミング経験のない税理士がAIを使って記帳ツールを自作したものの、不具合の修正に追われて月100時間の保守作業が発生。それでも手入力に戻さなかった理由とは何だったのでしょうか。",
-    "url": "https://www.itmedia.co.jp/news/article/2612/16/2000004051/",
-    "watchlist": []
+    "title": "Anthropic、用途に適したモデルを自動選択する「モデルルーター(Auto)」をベータ版で提供開始",
+    "originalTitle": "アンソロピック、用途に適したモデルを自動選択する「モデルルーター(Auto)」",
+    "summary": "Anthropicは、タスクに応じて最適なモデルを自動的に選択する「モデルルーター(Auto)」機能を、Claude Enterpriseの組織向けにベータ版としてリリースしました。",
+    "url": "https://www.watch.impress.co.jp/docs/news/2165475.html",
+    "watchlist": [
+      "Claude"
+    ]
   },
   {
-    "date": "2026-12-16",
-    "category": "bigtech",
-    "source": "ITmedia NEWS",
-    "region": "Japan",
-    "title": "企業の約7割が2027年の「年賀状を出さない」と回答、個人情報リスクへの懸念も",
-    "originalTitle": "「年賀状離れ」加速か 2027年は企業の約7割が「出さない」 個人情報リスク懸念も",
-    "summary": "東京商工リサーチの調査によると、2027年の年賀状を出す企業は32.6％にとどまり、必要性の欠如や個人情報の取り扱いリスクが理由として挙げられています。",
-    "url": "https://www.itmedia.co.jp/news/article/2612/16/2000004073/",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "category": "bigtech",
     "source": "TechCrunch",
     "region": "Global",
-    "title": "MetaがWhatsAppでのInstinct終了後にインドで「Muse」を展開",
-    "originalTitle": "Meta brings Muse to India after forcing Instinct off WhatsApp",
-    "summary": "Metaは、米国でのデビューから3ヶ月以上経ち、WhatsAppでのサービス終了直後に、5億人以上のユーザーを持つ最大の市場であるインドでAIエージェント「Muse」を投入しました。",
-    "url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
-    "watchlist": []
+    "title": "元AI研究者らが、OpenAIとAnthropicが競争維持のために安全基準を曲げたと主張",
+    "originalTitle": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
+    "summary": "OpenAIやAnthropicの元研究者による宣誓供述書から、商業的なプレッシャーや従業員の経済的インセンティブが安全性の担保を揺るがしているのではないかという懸念が示されています。",
+    "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
+    "watchlist": [
+      "OpenAI"
+    ]
   },
   {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
+    "category": "bigtech",
+    "source": "TechCrunch",
+    "region": "Global",
+    "title": "Metaの「Muse」が画像や動画の生成に対応",
+    "originalTitle": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
+    "summary": "Metaのエージェント「Muse」のユーザーが、画像や動画を生成して同社の各種SNSアプリ間で簡単に共有できるようになりました。",
+    "url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/",
+    "watchlist": [
+      "Agent"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "category": "bigtech",
+    "source": "Impress Watch",
+    "region": "Japan",
+    "title": "Google、サイバー防御のための最上位モデル「Gemini Titanium」を発表",
+    "originalTitle": "グーグル、サイバー防御のための最上位モデル「Gemini Titanium」",
+    "summary": "Googleはサイバーセキュリティ対策に特化した最上位AIモデル「Gemini Titanium」を発表しました。承認されたパートナー向けに限定提供され、セキュリティ防衛の強化を支援します。",
+    "url": "https://www.watch.impress.co.jp/docs/news/2165491.html",
+    "watchlist": [
+      "Gemini"
+    ]
+  },
+  {
+    "date": "2026-12-17",
     "category": "dev",
     "source": "Zenn",
     "region": "Japan",
-    "title": "『エンジニアのための自己管理入門』が伝える燃え尽き防止の重要性",
-    "originalTitle": "『エンジニアのための自己管理入門』はいつか燃え尽きてしまうあなたのための一冊",
-    "summary": "多忙な日々を送るエンジニアに向けて、日々のメンタルケアや自己管理の重要性を説いた書籍のレビューが話題を集めています。",
-    "url": "https://zenn.dev/levtech/articles/for-you-who-will-burn-out-someday",
-    "watchlist": []
+    "title": "Orcaとworktreeを活用してClaude・Codex・Geminiのオーケストレーションを即座に開始する",
+    "originalTitle": "Orcaでworktreeを作るだけで、Claude・Codex・Geminiのオーケストレーションを始められるようにした",
+    "summary": "複数のAIモデルに作業を分担させる際の手間を削減し、Orcaを使ったworktree作成と同時に複数のAIエージェントの連携環境を構築できるようにするツールが紹介されています。",
+    "url": "https://zenn.dev/naokimat/articles/31d156a8b7f3fe",
+    "watchlist": [
+      "Gemini",
+      "Claude"
+    ]
   },
   {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "category": "dev",
-    "source": "Hacker News (Top)",
-    "region": "Global",
-    "title": "AI攻撃ツールが技術的負債へのマージコールを加速させる",
-    "originalTitle": "AI attack tools are making margin calls on tech debt",
-    "summary": "AIを活用した攻撃ツールの台頭により、企業が長年放置してきた技術的負債や脆弱性が、これまでにないスピードでセキュリティ上の重大なリスクとして顕在化しています。",
-    "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-16",
-    "category": "infra",
-    "source": "InfoQ Japan",
+    "source": "Zenn",
     "region": "Japan",
-    "title": "AIを用いた根本原因分析がモデル推論からコンテキストエンジニアリングへシフト",
-    "originalTitle": "AI根本原因分析がモデル推論からコンテキストエンジニアリングにシフト",
-    "summary": "オブザーバビリティエンジニアの間で、AI支援による根本原因分析のボトルネックはモデルの推論能力ではなく、適切なデータを供給するパイプラインの構築に移行しているという見方が広がっています。",
-    "url": "https://www.infoq.com/jp/news/2026/12/ai-rca-context-engineering/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
-    "watchlist": []
+    "title": "2001年当時のLinux仮想環境と技術だけでChatGPTを再現してみる試み",
+    "originalTitle": "平成13年生まれの僕が、赤ちゃんの時にChatGPTを作るなら",
+    "summary": "近年のAI全盛期において、あえて西暦2001年当時の技術と古いLinux環境のみを使って一からChatGPTを構築しようとするユニークな開発プロジェクトが投稿されました。",
+    "url": "https://zenn.dev/bocek/articles/037e2b8c79b53c",
+    "watchlist": [
+      "Linux",
+      "Claude"
+    ]
   },
   {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
+    "category": "dev",
+    "source": "GitHub Trending",
+    "region": "Global",
+    "title": "Claudeを活用したコーディングのベストプラクティス集が注目を集める",
+    "originalTitle": "shanraisshan/claude-code-best-practice (+753 stars today)",
+    "summary": "バイブコーディングからエージェント駆動エンジニアリングまで、Claudeを最大限に活用するための実践的なアプローチをまとめたリポジトリが話題となっています。",
+    "url": "https://github.com/shanraisshan/claude-code-best-practice",
+    "watchlist": [
+      "Claude"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "category": "dev",
+    "source": "GitHub Trending",
+    "region": "Global",
+    "title": "オープンソースのAI動画エディター「hyperframes」がGitHubで急上昇",
+    "originalTitle": "heygen-com/hyperframes (+2,118 stars today)",
+    "summary": "HeyGenによるオープンソースのAI動画エディターで、Claude CodeやCodex、Studioアプリを使用して独自の動画編集や再作成、HTMLの記述からMP4のレンダリングまでを行えます。",
+    "url": "https://github.com/heygen-com/hyperframes",
+    "watchlist": [
+      "Claude"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "category": "security",
+    "source": "The Hacker News",
+    "region": "Global",
+    "title": "Linuxパッケージ署名鍵を狙った攻撃で、2人のRedisエンジニアのGitHubアカウントが乗っ取り被害",
+    "originalTitle": "Two Redis Engineers' GitHub Accounts Hijacked in Attack Targeting Linux Package-Signing Key",
+    "summary": "攻撃者がRedisのエンジニアのGitHubアカウントを悪用し、同社のコードリポジトリに対して秘密情報をダンプするワークフローを不正にプッシュしました。",
+    "url": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html",
+    "watchlist": [
+      "Linux"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "category": "security",
+    "source": "The Hacker News",
+    "region": "Global",
+    "title": "Juliaプログラミング言語のCIシステムがハッキングされ、AWSキーとPyPIトークンが窃取される",
+    "originalTitle": "Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens",
+    "summary": "プログラミング言語Juliaをビルド・出荷するCIシステムが攻撃を受け、4つのAWSアクセスキーや2つのPyPI公開トークンを含む機密情報が盗み出されました。",
+    "url": "https://thehackernews.com/2026/12/hackers-breach-julia-programming.html",
+    "watchlist": [
+      "AWS"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "category": "security",
+    "source": "The Hacker News",
+    "region": "Global",
+    "title": "新しいLinuxの「Dirty Wrap」脆弱性により、特権を持たないユーザーが主要ディストリビューションでroot権限の取得が可能に",
+    "originalTitle": "New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions",
+    "summary": "Linuxカーネルに発見された新しい脆弱性「Dirty Wrap」により、ローカルの非特権ユーザーが影響を受けるシステムでroot権限を取得できることが判明しました。",
+    "url": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html",
+    "watchlist": [
+      "Linux",
+      "Docker"
+    ]
+  },
+  {
+    "date": "2026-12-17",
     "category": "infra",
     "source": "LWN.net",
     "region": "Global",
-    "title": "各種Linuxディストリビューションのセキュリティアップデート",
-    "originalTitle": "Security updates for Tuesday",
-    "summary": "AlmaLinux、Debian、Fedoraなどの各ディストリビューションから、dbusやgrafana、network-manager-sstpなどの脆弱性に対応するセキュリティアップデートが発行されました。",
-    "url": "https://lwn.net/Articles/1114183/",
-    "watchlist": []
+    "title": "Xenomai（シグマ・スター）入門",
+    "originalTitle": "A Gentle Introduction to Xenomai (Sigma Star)",
+    "summary": "LinuxをリアルタイムOS化するのではなく、Linuxを制御下においてリアルタイム性を実現するXenomaiシステムについての解説記事が公開されました。",
+    "url": "https://lwn.net/Articles/1114418/",
+    "watchlist": [
+      "Linux"
+    ]
   },
   {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "category": "infra",
     "source": "Phoronix",
     "region": "Global",
-    "title": "VirtIO環境でのRADVによるVulkanパフォーマンスの向上",
-    "originalTitle": "RADV Sees A Nice Performance Boost For VirtIO Usage With Few Lines Of Code",
-    "summary": "仮想マシン上のVirtIO環境でRadeon RADV Vulkanドライバを利用するユーザー向けに、Mesa 27.0に向けて大幅なパフォーマンス最適化パッチがマージされました。",
-    "url": "https://www.phoronix.com/news/RADV-VirtIO-More-2026-Perf",
-    "watchlist": []
+    "title": "Linux 7.5の暗号ライブラリ、AES-NIやAVX-2、AVX-512によるAES-GCM性能を強化",
+    "originalTitle": "Linux 7.5's Crypto Library To See Better AES-GCM Performance With AES-NI, AVX2, AVX-512",
+    "summary": "インテルおよびAMDプロセッサー上での暗号化処理を高速化するため、Linuxカーネルの暗号コードの最適化が継続的に進められています。",
+    "url": "https://www.phoronix.com/news/Linux-7.5-AVX2-AVX512-Crypto",
+    "watchlist": [
+      "Linux"
+    ]
   },
   {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "category": "infra",
-    "source": "LWN.net",
+    "source": "Phoronix",
     "region": "Global",
-    "title": "BPFにおけるキャンセルサポートの実装",
-    "originalTitle": "[$] Cancellation support in BPF",
-    "summary": "長すぎるループや再帰関数などにより異常終了するBPFプログラムに対し、新たにキャンセルサポート機能が統合され、安全な処理の制御が可能になります。",
-    "url": "https://lwn.net/Articles/1112695/",
-    "watchlist": []
+    "title": "RADV Vulkanドライバー、GCN 1.0 GPU向けのスパースサポート不具合を修正",
+    "originalTitle": "RADV Vulkan Driver Sees Fixes For Sparse Support On GCN 1.0 GPUs",
+    "summary": "Linux 6.19でレガシーなRadeonドライバーからAMDGPUドライバーへ移行したGCN 1.0/1.1 GPUを対象に、Vulkanドライバーの安定性とパフォーマンスが改善されました。",
+    "url": "https://www.phoronix.com/news/AMD-GFX6-RADV-Sparse",
+    "watchlist": [
+      "Linux"
+    ]
   },
   {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "category": "infra",
-    "source": "LWN.net",
+    "source": "Phoronix",
     "region": "Global",
-    "title": "AccountsServiceとshadow-utils経由のローカル特権昇格",
-    "originalTitle": "Local privilege escalation via AccountsService and shadow-utils",
-    "summary": "アレハンドロ・コロマール氏は、shadow-utilsをAccountsServiceのD-Busサービスと組み合わせて使用した際に発生するローカル特権昇格の脆弱性を発表し、修正版を公開しました。",
-    "url": "https://lwn.net/Articles/1114185/",
-    "watchlist": []
+    "title": "実験的研究によりLinuxのプログラムロード速度が2.7倍から11倍に高速化",
+    "originalTitle": "Linux Program Loading 2.7x To 11x Faster With Experimental Research",
+    "summary": "高速リンカーMoldの開発者や東京大学の研究者らにより、Linuxにおけるプログラムローディング性能を劇的に向上させる実験的アプローチが報告されました。",
+    "url": "https://www.phoronix.com/news/Linux-Faster-Program-Loading",
+    "watchlist": [
+      "Linux"
+    ]
   },
   {
-    "date": "2026-12-16",
-    "category": "cloud",
-    "source": "Publickey",
-    "region": "Japan",
-    "title": "日本国内のソフトウェアとクラウドサービスの市場規模、2029年には約6兆4000億円に到達",
-    "originalTitle": "日本国内のソフトウェアとクラウドサービスの市場規模、2029年には約6兆4000億円に。基幹業務アプリケーション市場が高成長を見込む。ITRが予想",
-    "summary": "ITRの予測によると、日本国内のソフトウェアおよびクラウドサービス市場は基幹業務システムのモダナイゼーションに牽引され、2029年には約6兆4200億円規模に成長すると見込まれています。",
-    "url": "https://www.publickey1.jp/blog/26/202964000itr.html",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-16",
-    "category": "cloud",
-    "source": "Publickey",
-    "region": "Japan",
-    "title": "RISC-Vの命令セットアーキテクチャ、ISO/IEC国際標準として正式承認される",
-    "originalTitle": "RISC-Vの命令セットアーキテクチャ、ISO/IEC国際標準として正式承認される",
-    "summary": "オープンなCPUアーキテクチャ「RISC-V」の仕様策定を推進するRISC-V Internationalは、その命令セットがISO/IEC国際標準として正式承認されたことを発表しました。",
-    "url": "https://www.publickey1.jp/blog/26/risc-visoiec.html",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "category": "cloud",
     "source": "Google Cloud Blog",
     "region": "Global",
-    "title": "セマンティックキャッシュによるトークン使用量の最適化",
-    "originalTitle": "Optimizing token usage with semantic caching",
-    "summary": "AIアプリケーションが開発から本番環境へ移行するにつれ、企業はパフォーマンス向上とコスト削減のために信頼性の高いインフラストラクチャとキャッシュ戦略を求めています。",
-    "url": "https://cloud.google.com/blog/products/databases/semantic-caching-with-memorystore-for-valkey-on-google-cloud/",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-16",
-    "category": "ai",
-    "source": "Hugging Face Blog",
-    "region": "Global",
-    "title": "NVIDIA Kumo-Labsの表形式言語予測モデルがLLMにインプレース学習をもたらす",
-    "originalTitle": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
-    "summary": "NVIDIAのKumo-Labsが発表した新しい表形式データ向けモデルにより、LLMにおけるコンテキスト内学習の可能性がさらに広がります。",
-    "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-16",
-    "category": "ai",
-    "source": "Google DeepMind",
-    "region": "Global",
-    "title": "Lyria 4：音楽生成を共同制作へと進化させる",
-    "originalTitle": "Lyria 4: Evolving music generation into co-production",
-    "summary": "DeepMindのLyria 4は、深い音楽的理解、優れた編集機能、そしてスタジオ品質のサウンドを提供し、音楽生成を次のステージへ進化させます。",
-    "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-16",
-    "category": "dev",
-    "source": "GitHub Trending",
-    "region": "Global",
-    "title": "自律型レッドチームエージェント「BitterSecurity/Decepticon」",
-    "originalTitle": "BitterSecurity/Decepticon (+1,685 stars today)",
-    "summary": "AIハッカーツールとして注目されるDecepticonは、コード全体をRustへ移植中で、Windows、Linux、macOS向けのデスクトップアプリも開発されています。",
-    "url": "https://github.com/BitterSecurity/Decepticon",
+    "title": "ADK、MCP、A2UIを使用してGeminiエージェントをあらゆるOracleデータベースに接続",
+    "originalTitle": "Connect Gemini agents to any Oracle database with ADK, MCP, and A2UI",
+    "summary": "多くの企業システムで利用されているOracleデータベースのデータを、最新のAIエージェントから安全に連携・活用するための手法が紹介されています。",
+    "url": "https://cloud.google.com/blog/topics/developers-practitioners/connect-agents-to-any-oracle-database-with-adk-mcp-and-a2ui/",
     "watchlist": [
-      "Agent"
+      "Gemini",
+      "MCP"
     ]
   },
   {
-    "date": "2026-12-16",
-    "category": "dev",
-    "source": "GitHub Trending",
+    "date": "2026-12-17",
+    "category": "cloud",
+    "source": "AWS What's New",
     "region": "Global",
-    "title": "NousResearchによる自己改善型AIエージェント「Hermes Agent」",
-    "originalTitle": "NousResearch/hermes-agent (+672 stars today)",
-    "summary": "Nous Researchが開発したHermes Agentは、経験からスキルを構築するビルトインの学習ループを備えた自己改善型のAIエージェントです。",
-    "url": "https://github.com/NousResearch/hermes-agent",
+    "title": "Amazon EC2 M8aインスタンスが欧州（ストックホルム）リージョンで利用可能に",
+    "originalTitle": "Amazon EC2 M8a instances now available in the Europe (Stockholm) Region",
+    "summary": "第5世代AMD EPYCプロセッサーを搭載した汎用Amazon EC2 M8aインスタンスが、新たにAWS欧州（ストックホルム）リージョンで提供開始されました。",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-m8a-europe-stockholm/",
     "watchlist": [
-      "Agent"
+      "AWS"
     ]
   },
   {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
+    "category": "cloud",
+    "source": "AWS What's New",
+    "region": "Global",
+    "title": "Amazon WorkSpaces Applicationsがネットワーク最適化機能を導入",
+    "originalTitle": "Amazon WorkSpaces Applications introduces WorkSpaces network optimization",
+    "summary": "Amazon WorkSpaces Applicationsは、インフラストラクチャから離れた場所にいるユーザー向けに、ストリーミングの応答性と安定性を向上させるネットワーク最適化機能を発表しました。",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-workspaces-applications-network-optimization/",
+    "watchlist": [
+      "AWS"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "category": "cloud",
+    "source": "AWS What's New",
+    "region": "Global",
+    "title": "AWS IAMがクロス組織委任およびアクセス機能（CODA）をリリース",
+    "originalTitle": "AWS Identity and Access Management launches Cross Organization Delegation and Access",
+    "summary": "AWSパートナー、マネージドサービスプロバイダー（MSP）、および中央ITチームが、AWS IAMの新機能であるCODAを利用できるようになりました。",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-crossorgdelegationaccess/",
+    "watchlist": [
+      "AWS"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "category": "ai",
+    "source": "The Verge AI",
+    "region": "Global",
+    "title": "複数の州が、危険性の高いAI開発の即時停止を求めてAI巨人を提訴",
+    "originalTitle": "States sue AI giants to halt ‘ultrahazardous’ AI development",
+    "summary": "アメリカの4つの州が、OpenAIやAnthropic、Google、Meta、SpaceXなどの主要AI企業を相手取り、強力になり続けるAIシステムの開発停止を求めて提訴しました。",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity",
+    "watchlist": [
+      "OpenAI"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "category": "ai",
+    "source": "The Verge AI",
+    "region": "Global",
+    "title": "OpenAI、AIエージェントのシンプル化の必要性を提唱",
+    "originalTitle": "OpenAI thinks AI agents need to get simpler",
+    "summary": "AIエージェントに関する誇大広告が落ち着きを見せる中、業界は技術発展のテーマとしてエージェントの複雑さを解消しシンプルにすることの重要性を議論しています。",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1057321/openai-ai-agents-chatgpt-thibault-sottiaux-interview",
+    "watchlist": [
+      "OpenAI"
+    ]
+  },
+  {
+    "date": "2026-12-17",
     "category": "ai",
     "source": "Google DeepMind",
     "region": "Global",
-    "title": "Gemini Decision 2：フロンティア決定モデル",
-    "originalTitle": "Gemini Decision 2: A frontier decision model",
-    "summary": "Gemini Decision 2はArtificial Analysis Decision Indexにおいてフロンティアモデルとなり、スコアを13ポイント伸ばしました。",
-    "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+    "title": "「Gemini Live 1」および「Gemini Live Duplex 1」で自然な会話のフロンティアを押し上げる",
+    "originalTitle": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+    "summary": "Google DeepMindが、リアルタイムでの自然な対話を実現する最新のモデル群に関する詳細を発表しました。音声や映像を統合したインタラクションの進化を牽引しています。",
+    "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
     "watchlist": [
       "Gemini"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "category": "ai",
+    "source": "ITmedia AI+",
+    "region": "Japan",
+    "title": "Google、話しながら聞き、見て反応する全二重AIモデル「Gemini Live Duplex 1」を発表",
+    "originalTitle": "Google、「Gemini Live Duplex 1」発表 話しながら聞き、見て反応する全二重AIモデル",
+    "summary": "Googleはリアルタイム音声・映像対話モデルの「Gemini Live 1」と、初の全二重モデル「Gemini Live Duplex 1」を発表しました。Duplex 1は会話しながら映像を見て反応することが可能で、第三者評価で1位を獲得しています。",
+    "url": "https://www.itmedia.co.jp/news/article/2612/17/2000004104/",
+    "watchlist": [
+      "Gemini"
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "category": "ai",
+    "source": "OpenAI News",
+    "region": "Global",
+    "title": "動的ウィアード・マシン・プログラミングによるNGINXの脆弱性評価",
+    "originalTitle": "Dynamic Weird Machine Programming",
+    "summary": "OpenAIはGPT-6 Cyberと動的ウィアード・マシン・プログラミングを利用してNGINXのHTTP/2脆弱性を評価しました。一部の欠陥は、従来考えられていたよりも確実に悪用可能である可能性があります。",
+    "url": "https://openai.com/index/dynamic-weird-machine-programming",
+    "watchlist": [
+      "OpenAI"
     ]
   },
   {
@@ -230,14 +342,216 @@
   {
     "date": "2026-12-16",
     "category": "ai",
-    "source": "OpenAI News",
+    "source": "Google DeepMind",
     "region": "Global",
-    "title": "動的ウィアード・マシン・プログラミングによるNGINXの脆弱性評価",
-    "originalTitle": "Dynamic Weird Machine Programming",
-    "summary": "OpenAIはGPT-6 Cyberと動的ウィアード・マシン・プログラミングを利用してNGINXのHTTP/2脆弱性を評価しました。一部の欠陥は、従来考えられていたよりも確実に悪用可能である可能性があります。",
-    "url": "https://openai.com/index/dynamic-weird-machine-programming",
+    "title": "Gemini Decision 2：フロンティア決定モデル",
+    "originalTitle": "Gemini Decision 2: A frontier decision model",
+    "summary": "Gemini Decision 2はArtificial Analysis Decision Indexにおいてフロンティアモデルとなり、スコアを13ポイント伸ばしました。",
+    "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
     "watchlist": [
-      "OpenAI"
+      "Gemini"
     ]
+  },
+  {
+    "date": "2026-12-16",
+    "category": "dev",
+    "source": "GitHub Trending",
+    "region": "Global",
+    "title": "NousResearchによる自己改善型AIエージェント「Hermes Agent」",
+    "originalTitle": "NousResearch/hermes-agent (+672 stars today)",
+    "summary": "Nous Researchが開発したHermes Agentは、経験からスキルを構築するビルトインの学習ループを備えた自己改善型のAIエージェントです。",
+    "url": "https://github.com/NousResearch/hermes-agent",
+    "watchlist": [
+      "Agent"
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "category": "dev",
+    "source": "GitHub Trending",
+    "region": "Global",
+    "title": "自律型レッドチームエージェント「BitterSecurity/Decepticon」",
+    "originalTitle": "BitterSecurity/Decepticon (+1,685 stars today)",
+    "summary": "AIハッカーツールとして注目されるDecepticonは、コード全体をRustへ移植中で、Windows、Linux、macOS向けのデスクトップアプリも開発されています。",
+    "url": "https://github.com/BitterSecurity/Decepticon",
+    "watchlist": [
+      "Agent"
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "category": "ai",
+    "source": "Google DeepMind",
+    "region": "Global",
+    "title": "Lyria 4：音楽生成を共同制作へと進化させる",
+    "originalTitle": "Lyria 4: Evolving music generation into co-production",
+    "summary": "DeepMindのLyria 4は、深い音楽的理解、優れた編集機能、そしてスタジオ品質のサウンドを提供し、音楽生成を次のステージへ進化させます。",
+    "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "ai",
+    "source": "Hugging Face Blog",
+    "region": "Global",
+    "title": "NVIDIA Kumo-Labsの表形式言語予測モデルがLLMにインプレース学習をもたらす",
+    "originalTitle": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
+    "summary": "NVIDIAのKumo-Labsが発表した新しい表形式データ向けモデルにより、LLMにおけるコンテキスト内学習の可能性がさらに広がります。",
+    "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "cloud",
+    "source": "Google Cloud Blog",
+    "region": "Global",
+    "title": "セマンティックキャッシュによるトークン使用量の最適化",
+    "originalTitle": "Optimizing token usage with semantic caching",
+    "summary": "AIアプリケーションが開発から本番環境へ移行するにつれ、企業はパフォーマンス向上とコスト削減のために信頼性の高いインフラストラクチャとキャッシュ戦略を求めています。",
+    "url": "https://cloud.google.com/blog/products/databases/semantic-caching-with-memorystore-for-valkey-on-google-cloud/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "cloud",
+    "source": "Publickey",
+    "region": "Japan",
+    "title": "RISC-Vの命令セットアーキテクチャ、ISO/IEC国際標準として正式承認される",
+    "originalTitle": "RISC-Vの命令セットアーキテクチャ、ISO/IEC国際標準として正式承認される",
+    "summary": "オープンなCPUアーキテクチャ「RISC-V」の仕様策定を推進するRISC-V Internationalは、その命令セットがISO/IEC国際標準として正式承認されたことを発表しました。",
+    "url": "https://www.publickey1.jp/blog/26/risc-visoiec.html",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "cloud",
+    "source": "Publickey",
+    "region": "Japan",
+    "title": "日本国内のソフトウェアとクラウドサービスの市場規模、2029年には約6兆4000億円に到達",
+    "originalTitle": "日本国内のソフトウェアとクラウドサービスの市場規模、2029年には約6兆4000億円に。基幹業務アプリケーション市場が高成長を見込む。ITRが予想",
+    "summary": "ITRの予測によると、日本国内のソフトウェアおよびクラウドサービス市場は基幹業務システムのモダナイゼーションに牽引され、2029年には約6兆4200億円規模に成長すると見込まれています。",
+    "url": "https://www.publickey1.jp/blog/26/202964000itr.html",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "infra",
+    "source": "LWN.net",
+    "region": "Global",
+    "title": "AccountsServiceとshadow-utils経由のローカル特権昇格",
+    "originalTitle": "Local privilege escalation via AccountsService and shadow-utils",
+    "summary": "アレハンドロ・コロマール氏は、shadow-utilsをAccountsServiceのD-Busサービスと組み合わせて使用した際に発生するローカル特権昇格の脆弱性を発表し、修正版を公開しました。",
+    "url": "https://lwn.net/Articles/1114185/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "infra",
+    "source": "LWN.net",
+    "region": "Global",
+    "title": "BPFにおけるキャンセルサポートの実装",
+    "originalTitle": "[$] Cancellation support in BPF",
+    "summary": "長すぎるループや再帰関数などにより異常終了するBPFプログラムに対し、新たにキャンセルサポート機能が統合され、安全な処理の制御が可能になります。",
+    "url": "https://lwn.net/Articles/1112695/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "infra",
+    "source": "Phoronix",
+    "region": "Global",
+    "title": "VirtIO環境でのRADVによるVulkanパフォーマンスの向上",
+    "originalTitle": "RADV Sees A Nice Performance Boost For VirtIO Usage With Few Lines Of Code",
+    "summary": "仮想マシン上のVirtIO環境でRadeon RADV Vulkanドライバを利用するユーザー向けに、Mesa 27.0に向けて大幅なパフォーマンス最適化パッチがマージされました。",
+    "url": "https://www.phoronix.com/news/RADV-VirtIO-More-2026-Perf",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "infra",
+    "source": "LWN.net",
+    "region": "Global",
+    "title": "各種Linuxディストリビューションのセキュリティアップデート",
+    "originalTitle": "Security updates for Tuesday",
+    "summary": "AlmaLinux、Debian、Fedoraなどの各ディストリビューションから、dbusやgrafana、network-manager-sstpなどの脆弱性に対応するセキュリティアップデートが発行されました。",
+    "url": "https://lwn.net/Articles/1114183/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "infra",
+    "source": "InfoQ Japan",
+    "region": "Japan",
+    "title": "AIを用いた根本原因分析がモデル推論からコンテキストエンジニアリングへシフト",
+    "originalTitle": "AI根本原因分析がモデル推論からコンテキストエンジニアリングにシフト",
+    "summary": "オブザーバビリティエンジニアの間で、AI支援による根本原因分析のボトルネックはモデルの推論能力ではなく、適切なデータを供給するパイプラインの構築に移行しているという見方が広がっています。",
+    "url": "https://www.infoq.com/jp/news/2026/12/ai-rca-context-engineering/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "dev",
+    "source": "Hacker News (Top)",
+    "region": "Global",
+    "title": "AI攻撃ツールが技術的負債へのマージコールを加速させる",
+    "originalTitle": "AI attack tools are making margin calls on tech debt",
+    "summary": "AIを活用した攻撃ツールの台頭により、企業が長年放置してきた技術的負債や脆弱性が、これまでにないスピードでセキュリティ上の重大なリスクとして顕在化しています。",
+    "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "dev",
+    "source": "Zenn",
+    "region": "Japan",
+    "title": "『エンジニアのための自己管理入門』が伝える燃え尽き防止の重要性",
+    "originalTitle": "『エンジニアのための自己管理入門』はいつか燃え尽きてしまうあなたのための一冊",
+    "summary": "多忙な日々を送るエンジニアに向けて、日々のメンタルケアや自己管理の重要性を説いた書籍のレビューが話題を集めています。",
+    "url": "https://zenn.dev/levtech/articles/for-you-who-will-burn-out-someday",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "bigtech",
+    "source": "TechCrunch",
+    "region": "Global",
+    "title": "MetaがWhatsAppでのInstinct終了後にインドで「Muse」を展開",
+    "originalTitle": "Meta brings Muse to India after forcing Instinct off WhatsApp",
+    "summary": "Metaは、米国でのデビューから3ヶ月以上経ち、WhatsAppでのサービス終了直後に、5億人以上のユーザーを持つ最大の市場であるインドでAIエージェント「Muse」を投入しました。",
+    "url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "bigtech",
+    "source": "ITmedia NEWS",
+    "region": "Japan",
+    "title": "企業の約7割が2027年の「年賀状を出さない」と回答、個人情報リスクへの懸念も",
+    "originalTitle": "「年賀状離れ」加速か 2027年は企業の約7割が「出さない」 個人情報リスク懸念も",
+    "summary": "東京商工リサーチの調査によると、2027年の年賀状を出す企業は32.6％にとどまり、必要性の欠如や個人情報の取り扱いリスクが理由として挙げられています。",
+    "url": "https://www.itmedia.co.jp/news/article/2612/16/2000004073/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "bigtech",
+    "source": "ITmedia NEWS",
+    "region": "Japan",
+    "title": "プログラミング未経験の税理士がAIで作った業務ツールで「保守地獄」に陥った背景",
+    "originalTitle": "プログラミング経験ゼロの税理士がAIで業務ツール自作 待っていたのは月100時間の“保守地獄” ……一体何が起きた？",
+    "summary": "プログラミング経験のない税理士がAIを使って記帳ツールを自作したものの、不具合の修正に追われて月100時間の保守作業が発生。それでも手入力に戻さなかった理由とは何だったのでしょうか。",
+    "url": "https://www.itmedia.co.jp/news/article/2612/16/2000004051/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "bigtech",
+    "source": "ITmedia NEWS",
+    "region": "Japan",
+    "title": "DCMがセキュリティ対策とシステム老朽化を理由に通販サイトを閉店し全面刷新へ",
+    "originalTitle": "セキュリティ対策で通販サイト閉店→全面刷新へ ホームセンターのDCM「現行システムは老朽化」",
+    "summary": "ホームセンターを運営するDCMは、他社での個人情報漏えい事案などを踏まえ、セキュリティ対策と現行システムの老朽化に対応するため、通販サイトを一時閉店して全面刷新を行うことを発表しました。",
+    "url": "https://www.itmedia.co.jp/news/article/2612/16/2000004071/",
+    "watchlist": []
   }
 ]

@@ -4,176 +4,200 @@
     <title>Daily IT News — グローバル IT・テクノロジー デイリーダイジェスト</title>
     <link>https://kobayashi666666.github.io/daily-it-news/</link>
     <atom:link href="https://kobayashi666666.github.io/daily-it-news/feed.xml" rel="self" type="application/rss+xml" />
-    <description>本日のIT業界およびテクノロジー市場では、AIモデルの進化やインフラストラクチャの最適化、セキュリティの脆弱性に関する重要な発表が相次いでいます。特にAIエージェントの実用化や新規格の標準化、システム保守に関する課題がエンジニアの注目を集めています。</description>
+    <description>本日のITおよびテック業界では、AIのリアルタイム音声・映像対話モデルの進化やサイバー防御特化モデルの発表が相次いでいます。一方で、Linuxカーネルの脆弱性や主要なオープンソースプロジェクトのCIシステムにおける認証情報流出など、セキュリティ面の重大なインシデントも報告されており、インフラやクラウドの堅牢性向上と安全対策が急務となっています。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 16 Dec 2026 09:58:11 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 01:57:16 GMT</lastBuildDate>
     <item>
-      <title>[OpenAI News] 動的ウィアード・マシン・プログラミングによるNGINXの脆弱性評価</title>
-      <link>https://openai.com/index/dynamic-weird-machine-programming</link>
-      <guid isPermaLink="true">https://openai.com/index/dynamic-weird-machine-programming</guid>
-      <pubDate>Tue, 15 Dec 2026 18:00:00 GMT</pubDate>
+      <title>[ITmedia AI+] Google、話しながら聞き、見て反応する全二重AIモデル「Gemini Live Duplex 1」を発表</title>
+      <link>https://www.itmedia.co.jp/news/article/2612/17/2000004104/</link>
+      <guid isPermaLink="true">https://www.itmedia.co.jp/news/article/2612/17/2000004104/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:05:30 GMT</pubDate>
       <category>ai</category>
-      <description>OpenAIはGPT-6 Cyberと動的ウィアード・マシン・プログラミングを利用してNGINXのHTTP/2脆弱性を評価しました。一部の欠陥は、従来考えられていたよりも確実に悪用可能である可能性があります。</description>
+      <description>Googleはリアルタイム音声・映像対話モデルの「Gemini Live 1」と、初の全二重モデル「Gemini Live Duplex 1」を発表しました。Duplex 1は会話しながら映像を見て反応することが可能で、第三者評価で1位を獲得しています。</description>
     </item>
     <item>
-      <title>[Google DeepMind] Gemini 4が科学者の研究加速をどのように支援しているか</title>
-      <link>https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/</link>
-      <guid isPermaLink="true">https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/</guid>
-      <pubDate>Tue, 15 Dec 2026 17:53:30 GMT</pubDate>
+      <title>[Google DeepMind] 「Gemini Live 1」および「Gemini Live Duplex 1」で自然な会話のフロンティアを押し上げる</title>
+      <link>https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/</link>
+      <guid isPermaLink="true">https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/</guid>
+      <pubDate>Wed, 16 Dec 2026 20:03:38 GMT</pubDate>
       <category>ai</category>
-      <description>Google DeepMindは、Gemini 4が形式検証された量子証明や高速なオープンソースシミュレーションを通じて、科学研究をどのように加速しているかを紹介しています。</description>
+      <description>Google DeepMindが、リアルタイムでの自然な対話を実現する最新のモデル群に関する詳細を発表しました。音声や映像を統合したインタラクションの進化を牽引しています。</description>
     </item>
     <item>
-      <title>[Google DeepMind] Gemini Decision 2：フロンティア決定モデル</title>
-      <link>https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/</link>
-      <guid isPermaLink="true">https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/</guid>
-      <pubDate>Tue, 15 Dec 2026 09:55:26 GMT</pubDate>
+      <title>[The Verge AI] OpenAI、AIエージェントのシンプル化の必要性を提唱</title>
+      <link>https://www.theverge.com/ai-artificial-intelligence/1057321/openai-ai-agents-chatgpt-thibault-sottiaux-interview</link>
+      <guid isPermaLink="true">https://www.theverge.com/ai-artificial-intelligence/1057321/openai-ai-agents-chatgpt-thibault-sottiaux-interview</guid>
+      <pubDate>Wed, 16 Dec 2026 16:33:19 GMT</pubDate>
       <category>ai</category>
-      <description>Gemini Decision 2はArtificial Analysis Decision Indexにおいてフロンティアモデルとなり、スコアを13ポイント伸ばしました。</description>
+      <description>AIエージェントに関する誇大広告が落ち着きを見せる中、業界は技術発展のテーマとしてエージェントの複雑さを解消しシンプルにすることの重要性を議論しています。</description>
     </item>
     <item>
-      <title>[GitHub Trending] NousResearchによる自己改善型AIエージェント「Hermes Agent」</title>
-      <link>https://github.com/NousResearch/hermes-agent</link>
-      <guid isPermaLink="true">https://github.com/NousResearch/hermes-agent</guid>
-      <pubDate>Wed, 16 Dec 2026 09:57:55 GMT</pubDate>
-      <category>dev</category>
-      <description>Nous Researchが開発したHermes Agentは、経験からスキルを構築するビルトインの学習ループを備えた自己改善型のAIエージェントです。</description>
-    </item>
-    <item>
-      <title>[GitHub Trending] 自律型レッドチームエージェント「BitterSecurity/Decepticon」</title>
-      <link>https://github.com/BitterSecurity/Decepticon</link>
-      <guid isPermaLink="true">https://github.com/BitterSecurity/Decepticon</guid>
-      <pubDate>Wed, 16 Dec 2026 09:57:55 GMT</pubDate>
-      <category>dev</category>
-      <description>AIハッカーツールとして注目されるDecepticonは、コード全体をRustへ移植中で、Windows、Linux、macOS向けのデスクトップアプリも開発されています。</description>
-    </item>
-    <item>
-      <title>[Google DeepMind] Lyria 4：音楽生成を共同制作へと進化させる</title>
-      <link>https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/</link>
-      <guid isPermaLink="true">https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/</guid>
-      <pubDate>Tue, 15 Dec 2026 18:01:30 GMT</pubDate>
+      <title>[The Verge AI] 複数の州が、危険性の高いAI開発の即時停止を求めてAI巨人を提訴</title>
+      <link>https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity</link>
+      <guid isPermaLink="true">https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity</guid>
+      <pubDate>Wed, 16 Dec 2026 13:13:06 GMT</pubDate>
       <category>ai</category>
-      <description>DeepMindのLyria 4は、深い音楽的理解、優れた編集機能、そしてスタジオ品質のサウンドを提供し、音楽生成を次のステージへ進化させます。</description>
+      <description>アメリカの4つの州が、OpenAIやAnthropic、Google、Meta、SpaceXなどの主要AI企業を相手取り、強力になり続けるAIシステムの開発停止を求めて提訴しました。</description>
     </item>
     <item>
-      <title>[Hugging Face Blog] NVIDIA Kumo-Labsの表形式言語予測モデルがLLMにインプレース学習をもたらす</title>
-      <link>https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model</guid>
-      <pubDate>Tue, 15 Dec 2026 18:00:53 GMT</pubDate>
-      <category>ai</category>
-      <description>NVIDIAのKumo-Labsが発表した新しい表形式データ向けモデルにより、LLMにおけるコンテキスト内学習の可能性がさらに広がります。</description>
-    </item>
-    <item>
-      <title>[Google Cloud Blog] セマンティックキャッシュによるトークン使用量の最適化</title>
-      <link>https://cloud.google.com/blog/products/databases/semantic-caching-with-memorystore-for-valkey-on-google-cloud/</link>
-      <guid isPermaLink="true">https://cloud.google.com/blog/products/databases/semantic-caching-with-memorystore-for-valkey-on-google-cloud/</guid>
-      <pubDate>Tue, 15 Dec 2026 17:00:00 GMT</pubDate>
+      <title>[AWS What&apos;s New] AWS IAMがクロス組織委任およびアクセス機能（CODA）をリリース</title>
+      <link>https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-crossorgdelegationaccess/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-crossorgdelegationaccess/</guid>
+      <pubDate>Wed, 16 Dec 2026 23:00:00 GMT</pubDate>
       <category>cloud</category>
-      <description>AIアプリケーションが開発から本番環境へ移行するにつれ、企業はパフォーマンス向上とコスト削減のために信頼性の高いインフラストラクチャとキャッシュ戦略を求めています。</description>
+      <description>AWSパートナー、マネージドサービスプロバイダー（MSP）、および中央ITチームが、AWS IAMの新機能であるCODAを利用できるようになりました。</description>
     </item>
     <item>
-      <title>[Publickey] RISC-Vの命令セットアーキテクチャ、ISO/IEC国際標準として正式承認される</title>
-      <link>https://www.publickey1.jp/blog/26/risc-visoiec.html</link>
-      <guid isPermaLink="true">https://www.publickey1.jp/blog/26/risc-visoiec.html</guid>
-      <pubDate>Tue, 15 Dec 2026 15:09:37 GMT</pubDate>
+      <title>[AWS What&apos;s New] Amazon WorkSpaces Applicationsがネットワーク最適化機能を導入</title>
+      <link>https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-workspaces-applications-network-optimization/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-workspaces-applications-network-optimization/</guid>
+      <pubDate>Wed, 16 Dec 2026 19:00:00 GMT</pubDate>
       <category>cloud</category>
-      <description>オープンなCPUアーキテクチャ「RISC-V」の仕様策定を推進するRISC-V Internationalは、その命令セットがISO/IEC国際標準として正式承認されたことを発表しました。</description>
+      <description>Amazon WorkSpaces Applicationsは、インフラストラクチャから離れた場所にいるユーザー向けに、ストリーミングの応答性と安定性を向上させるネットワーク最適化機能を発表しました。</description>
     </item>
     <item>
-      <title>[Publickey] 日本国内のソフトウェアとクラウドサービスの市場規模、2029年には約6兆4000億円に到達</title>
-      <link>https://www.publickey1.jp/blog/26/202964000itr.html</link>
-      <guid isPermaLink="true">https://www.publickey1.jp/blog/26/202964000itr.html</guid>
-      <pubDate>Tue, 15 Dec 2026 15:08:15 GMT</pubDate>
+      <title>[AWS What&apos;s New] Amazon EC2 M8aインスタンスが欧州（ストックホルム）リージョンで利用可能に</title>
+      <link>https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-m8a-europe-stockholm/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-m8a-europe-stockholm/</guid>
+      <pubDate>Wed, 16 Dec 2026 17:58:00 GMT</pubDate>
       <category>cloud</category>
-      <description>ITRの予測によると、日本国内のソフトウェアおよびクラウドサービス市場は基幹業務システムのモダナイゼーションに牽引され、2029年には約6兆4200億円規模に成長すると見込まれています。</description>
+      <description>第5世代AMD EPYCプロセッサーを搭載した汎用Amazon EC2 M8aインスタンスが、新たにAWS欧州（ストックホルム）リージョンで提供開始されました。</description>
     </item>
     <item>
-      <title>[LWN.net] AccountsServiceとshadow-utils経由のローカル特権昇格</title>
-      <link>https://lwn.net/Articles/1114185/</link>
-      <guid isPermaLink="true">https://lwn.net/Articles/1114185/</guid>
-      <pubDate>Tue, 15 Dec 2026 14:56:23 GMT</pubDate>
+      <title>[Google Cloud Blog] ADK、MCP、A2UIを使用してGeminiエージェントをあらゆるOracleデータベースに接続</title>
+      <link>https://cloud.google.com/blog/topics/developers-practitioners/connect-agents-to-any-oracle-database-with-adk-mcp-and-a2ui/</link>
+      <guid isPermaLink="true">https://cloud.google.com/blog/topics/developers-practitioners/connect-agents-to-any-oracle-database-with-adk-mcp-and-a2ui/</guid>
+      <pubDate>Wed, 16 Dec 2026 17:00:00 GMT</pubDate>
+      <category>cloud</category>
+      <description>多くの企業システムで利用されているOracleデータベースのデータを、最新のAIエージェントから安全に連携・活用するための手法が紹介されています。</description>
+    </item>
+    <item>
+      <title>[Phoronix] 実験的研究によりLinuxのプログラムロード速度が2.7倍から11倍に高速化</title>
+      <link>https://www.phoronix.com/news/Linux-Faster-Program-Loading</link>
+      <guid isPermaLink="true">https://www.phoronix.com/news/Linux-Faster-Program-Loading</guid>
+      <pubDate>Thu, 17 Dec 2026 00:33:41 GMT</pubDate>
       <category>infra</category>
-      <description>アレハンドロ・コロマール氏は、shadow-utilsをAccountsServiceのD-Busサービスと組み合わせて使用した際に発生するローカル特権昇格の脆弱性を発表し、修正版を公開しました。</description>
+      <description>高速リンカーMoldの開発者や東京大学の研究者らにより、Linuxにおけるプログラムローディング性能を劇的に向上させる実験的アプローチが報告されました。</description>
     </item>
     <item>
-      <title>[LWN.net] BPFにおけるキャンセルサポートの実装</title>
-      <link>https://lwn.net/Articles/1112695/</link>
-      <guid isPermaLink="true">https://lwn.net/Articles/1112695/</guid>
-      <pubDate>Tue, 15 Dec 2026 14:50:44 GMT</pubDate>
+      <title>[Phoronix] RADV Vulkanドライバー、GCN 1.0 GPU向けのスパースサポート不具合を修正</title>
+      <link>https://www.phoronix.com/news/AMD-GFX6-RADV-Sparse</link>
+      <guid isPermaLink="true">https://www.phoronix.com/news/AMD-GFX6-RADV-Sparse</guid>
+      <pubDate>Wed, 16 Dec 2026 19:14:22 GMT</pubDate>
       <category>infra</category>
-      <description>長すぎるループや再帰関数などにより異常終了するBPFプログラムに対し、新たにキャンセルサポート機能が統合され、安全な処理の制御が可能になります。</description>
+      <description>Linux 6.19でレガシーなRadeonドライバーからAMDGPUドライバーへ移行したGCN 1.0/1.1 GPUを対象に、Vulkanドライバーの安定性とパフォーマンスが改善されました。</description>
     </item>
     <item>
-      <title>[Phoronix] VirtIO環境でのRADVによるVulkanパフォーマンスの向上</title>
-      <link>https://www.phoronix.com/news/RADV-VirtIO-More-2026-Perf</link>
-      <guid isPermaLink="true">https://www.phoronix.com/news/RADV-VirtIO-More-2026-Perf</guid>
-      <pubDate>Tue, 15 Dec 2026 14:38:00 GMT</pubDate>
+      <title>[Phoronix] Linux 7.5の暗号ライブラリ、AES-NIやAVX-2、AVX-512によるAES-GCM性能を強化</title>
+      <link>https://www.phoronix.com/news/Linux-7.5-AVX2-AVX512-Crypto</link>
+      <guid isPermaLink="true">https://www.phoronix.com/news/Linux-7.5-AVX2-AVX512-Crypto</guid>
+      <pubDate>Wed, 16 Dec 2026 17:32:33 GMT</pubDate>
       <category>infra</category>
-      <description>仮想マシン上のVirtIO環境でRadeon RADV Vulkanドライバを利用するユーザー向けに、Mesa 27.0に向けて大幅なパフォーマンス最適化パッチがマージされました。</description>
+      <description>インテルおよびAMDプロセッサー上での暗号化処理を高速化するため、Linuxカーネルの暗号コードの最適化が継続的に進められています。</description>
     </item>
     <item>
-      <title>[LWN.net] 各種Linuxディストリビューションのセキュリティアップデート</title>
-      <link>https://lwn.net/Articles/1114183/</link>
-      <guid isPermaLink="true">https://lwn.net/Articles/1114183/</guid>
-      <pubDate>Tue, 15 Dec 2026 14:18:49 GMT</pubDate>
+      <title>[LWN.net] Xenomai（シグマ・スター）入門</title>
+      <link>https://lwn.net/Articles/1114418/</link>
+      <guid isPermaLink="true">https://lwn.net/Articles/1114418/</guid>
+      <pubDate>Wed, 16 Dec 2026 15:07:32 GMT</pubDate>
       <category>infra</category>
-      <description>AlmaLinux、Debian、Fedoraなどの各ディストリビューションから、dbusやgrafana、network-manager-sstpなどの脆弱性に対応するセキュリティアップデートが発行されました。</description>
+      <description>LinuxをリアルタイムOS化するのではなく、Linuxを制御下においてリアルタイム性を実現するXenomaiシステムについての解説記事が公開されました。</description>
     </item>
     <item>
-      <title>[InfoQ Japan] AIを用いた根本原因分析がモデル推論からコンテキストエンジニアリングへシフト</title>
-      <link>https://www.infoq.com/jp/news/2026/12/ai-rca-context-engineering/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global</link>
-      <guid isPermaLink="true">https://www.infoq.com/jp/news/2026/12/ai-rca-context-engineering/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global</guid>
-      <pubDate>Tue, 15 Dec 2026 05:30:00 GMT</pubDate>
-      <category>infra</category>
-      <description>オブザーバビリティエンジニアの間で、AI支援による根本原因分析のボトルネックはモデルの推論能力ではなく、適切なデータを供給するパイプラインの構築に移行しているという見方が広がっています。</description>
+      <title>[The Hacker News] 新しいLinuxの「Dirty Wrap」脆弱性により、特権を持たないユーザーが主要ディストリビューションでroot権限の取得が可能に</title>
+      <link>https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html</guid>
+      <pubDate>Wed, 16 Dec 2026 19:26:51 GMT</pubDate>
+      <category>security</category>
+      <description>Linuxカーネルに発見された新しい脆弱性「Dirty Wrap」により、ローカルの非特権ユーザーが影響を受けるシステムでroot権限を取得できることが判明しました。</description>
     </item>
     <item>
-      <title>[Hacker News (Top)] AI攻撃ツールが技術的負債へのマージコールを加速させる</title>
-      <link>https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/</link>
-      <guid isPermaLink="true">https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/</guid>
-      <pubDate>Wed, 16 Dec 2026 03:26:39 GMT</pubDate>
+      <title>[The Hacker News] Juliaプログラミング言語のCIシステムがハッキングされ、AWSキーとPyPIトークンが窃取される</title>
+      <link>https://thehackernews.com/2026/12/hackers-breach-julia-programming.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2026/12/hackers-breach-julia-programming.html</guid>
+      <pubDate>Wed, 16 Dec 2026 16:56:17 GMT</pubDate>
+      <category>security</category>
+      <description>プログラミング言語Juliaをビルド・出荷するCIシステムが攻撃を受け、4つのAWSアクセスキーや2つのPyPI公開トークンを含む機密情報が盗み出されました。</description>
+    </item>
+    <item>
+      <title>[The Hacker News] Linuxパッケージ署名鍵を狙った攻撃で、2人のRedisエンジニアのGitHubアカウントが乗っ取り被害</title>
+      <link>https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html</guid>
+      <pubDate>Wed, 16 Dec 2026 12:54:08 GMT</pubDate>
+      <category>security</category>
+      <description>攻撃者がRedisのエンジニアのGitHubアカウントを悪用し、同社のコードリポジトリに対して秘密情報をダンプするワークフローを不正にプッシュしました。</description>
+    </item>
+    <item>
+      <title>[GitHub Trending] オープンソースのAI動画エディター「hyperframes」がGitHubで急上昇</title>
+      <link>https://github.com/heygen-com/hyperframes</link>
+      <guid isPermaLink="true">https://github.com/heygen-com/hyperframes</guid>
+      <pubDate>Thu, 17 Dec 2026 01:56:52 GMT</pubDate>
       <category>dev</category>
-      <description>AIを活用した攻撃ツールの台頭により、企業が長年放置してきた技術的負債や脆弱性が、これまでにないスピードでセキュリティ上の重大なリスクとして顕在化しています。</description>
+      <description>HeyGenによるオープンソースのAI動画エディターで、Claude CodeやCodex、Studioアプリを使用して独自の動画編集や再作成、HTMLの記述からMP4のレンダリングまでを行えます。</description>
     </item>
     <item>
-      <title>[Zenn] 『エンジニアのための自己管理入門』が伝える燃え尽き防止の重要性</title>
-      <link>https://zenn.dev/levtech/articles/for-you-who-will-burn-out-someday</link>
-      <guid isPermaLink="true">https://zenn.dev/levtech/articles/for-you-who-will-burn-out-someday</guid>
-      <pubDate>Wed, 16 Dec 2026 01:19:45 GMT</pubDate>
+      <title>[GitHub Trending] Claudeを活用したコーディングのベストプラクティス集が注目を集める</title>
+      <link>https://github.com/shanraisshan/claude-code-best-practice</link>
+      <guid isPermaLink="true">https://github.com/shanraisshan/claude-code-best-practice</guid>
+      <pubDate>Thu, 17 Dec 2026 01:56:52 GMT</pubDate>
       <category>dev</category>
-      <description>多忙な日々を送るエンジニアに向けて、日々のメンタルケアや自己管理の重要性を説いた書籍のレビューが話題を集めています。</description>
+      <description>バイブコーディングからエージェント駆動エンジニアリングまで、Claudeを最大限に活用するための実践的なアプローチをまとめたリポジトリが話題となっています。</description>
     </item>
     <item>
-      <title>[TechCrunch] MetaがWhatsAppでのInstinct終了後にインドで「Muse」を展開</title>
-      <link>https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/</link>
-      <guid isPermaLink="true">https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/</guid>
-      <pubDate>Wed, 16 Dec 2026 03:42:00 GMT</pubDate>
-      <category>bigtech</category>
-      <description>Metaは、米国でのデビューから3ヶ月以上経ち、WhatsAppでのサービス終了直後に、5億人以上のユーザーを持つ最大の市場であるインドでAIエージェント「Muse」を投入しました。</description>
+      <title>[Zenn] 2001年当時のLinux仮想環境と技術だけでChatGPTを再現してみる試み</title>
+      <link>https://zenn.dev/bocek/articles/037e2b8c79b53c</link>
+      <guid isPermaLink="true">https://zenn.dev/bocek/articles/037e2b8c79b53c</guid>
+      <pubDate>Wed, 16 Dec 2026 23:00:07 GMT</pubDate>
+      <category>dev</category>
+      <description>近年のAI全盛期において、あえて西暦2001年当時の技術と古いLinux環境のみを使って一からChatGPTを構築しようとするユニークな開発プロジェクトが投稿されました。</description>
     </item>
     <item>
-      <title>[ITmedia NEWS] 企業の約7割が2027年の「年賀状を出さない」と回答、個人情報リスクへの懸念も</title>
-      <link>https://www.itmedia.co.jp/news/article/2612/16/2000004073/</link>
-      <guid isPermaLink="true">https://www.itmedia.co.jp/news/article/2612/16/2000004073/</guid>
-      <pubDate>Wed, 16 Dec 2026 03:08:12 GMT</pubDate>
-      <category>bigtech</category>
-      <description>東京商工リサーチの調査によると、2027年の年賀状を出す企業は32.6％にとどまり、必要性の欠如や個人情報の取り扱いリスクが理由として挙げられています。</description>
+      <title>[Zenn] Orcaとworktreeを活用してClaude・Codex・Geminiのオーケストレーションを即座に開始する</title>
+      <link>https://zenn.dev/naokimat/articles/31d156a8b7f3fe</link>
+      <guid isPermaLink="true">https://zenn.dev/naokimat/articles/31d156a8b7f3fe</guid>
+      <pubDate>Wed, 16 Dec 2026 21:35:07 GMT</pubDate>
+      <category>dev</category>
+      <description>複数のAIモデルに作業を分担させる際の手間を削減し、Orcaを使ったworktree作成と同時に複数のAIエージェントの連携環境を構築できるようにするツールが紹介されています。</description>
     </item>
     <item>
-      <title>[ITmedia NEWS] プログラミング未経験の税理士がAIで作った業務ツールで「保守地獄」に陥った背景</title>
-      <link>https://www.itmedia.co.jp/news/article/2612/16/2000004051/</link>
-      <guid isPermaLink="true">https://www.itmedia.co.jp/news/article/2612/16/2000004051/</guid>
-      <pubDate>Wed, 16 Dec 2026 03:01:15 GMT</pubDate>
+      <title>[Impress Watch] Google、サイバー防御のための最上位モデル「Gemini Titanium」を発表</title>
+      <link>https://www.watch.impress.co.jp/docs/news/2165491.html</link>
+      <guid isPermaLink="true">https://www.watch.impress.co.jp/docs/news/2165491.html</guid>
+      <pubDate>Thu, 17 Dec 2026 01:41:29 GMT</pubDate>
       <category>bigtech</category>
-      <description>プログラミング経験のない税理士がAIを使って記帳ツールを自作したものの、不具合の修正に追われて月100時間の保守作業が発生。それでも手入力に戻さなかった理由とは何だったのでしょうか。</description>
+      <description>Googleはサイバーセキュリティ対策に特化した最上位AIモデル「Gemini Titanium」を発表しました。承認されたパートナー向けに限定提供され、セキュリティ防衛の強化を支援します。</description>
     </item>
     <item>
-      <title>[ITmedia NEWS] DCMがセキュリティ対策とシステム老朽化を理由に通販サイトを閉店し全面刷新へ</title>
-      <link>https://www.itmedia.co.jp/news/article/2612/16/2000004071/</link>
-      <guid isPermaLink="true">https://www.itmedia.co.jp/news/article/2612/16/2000004071/</guid>
-      <pubDate>Wed, 16 Dec 2026 02:28:23 GMT</pubDate>
+      <title>[TechCrunch] Metaの「Muse」が画像や動画の生成に対応</title>
+      <link>https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/</link>
+      <guid isPermaLink="true">https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/</guid>
+      <pubDate>Thu, 17 Dec 2026 01:09:22 GMT</pubDate>
       <category>bigtech</category>
-      <description>ホームセンターを運営するDCMは、他社での個人情報漏えい事案などを踏まえ、セキュリティ対策と現行システムの老朽化に対応するため、通販サイトを一時閉店して全面刷新を行うことを発表しました。</description>
+      <description>Metaのエージェント「Muse」のユーザーが、画像や動画を生成して同社の各種SNSアプリ間で簡単に共有できるようになりました。</description>
+    </item>
+    <item>
+      <title>[TechCrunch] 元AI研究者らが、OpenAIとAnthropicが競争維持のために安全基準を曲げたと主張</title>
+      <link>https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/</link>
+      <guid isPermaLink="true">https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:21:58 GMT</pubDate>
+      <category>bigtech</category>
+      <description>OpenAIやAnthropicの元研究者による宣誓供述書から、商業的なプレッシャーや従業員の経済的インセンティブが安全性の担保を揺るがしているのではないかという懸念が示されています。</description>
+    </item>
+    <item>
+      <title>[Impress Watch] Anthropic、用途に適したモデルを自動選択する「モデルルーター(Auto)」をベータ版で提供開始</title>
+      <link>https://www.watch.impress.co.jp/docs/news/2165475.html</link>
+      <guid isPermaLink="true">https://www.watch.impress.co.jp/docs/news/2165475.html</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <category>bigtech</category>
+      <description>Anthropicは、タスクに応じて最適なモデルを自動的に選択する「モデルルーター(Auto)」機能を、Claude Enterpriseの組織向けにベータ版としてリリースしました。</description>
+    </item>
+    <item>
+      <title>[BleepingComputer] 米司法省、AIを活用したサイバー攻撃による緊急通信システムの侵害を調査</title>
+      <link>https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/</link>
+      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/</guid>
+      <pubDate>Thu, 17 Dec 2026 01:34:34 GMT</pubDate>
+      <category>security</category>
+      <description>米司法省（DOJ）は、高度なAIハッキング手法を用いて緊急通信システムが侵害されたデータ漏洩インシデントの調査を行っています。</description>
     </item>
   </channel>
 </rss>

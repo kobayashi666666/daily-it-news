@@ -1,4 +1,4 @@
-const CACHE_NAME = "daily-it-news-v3";
+const CACHE_NAME = "daily-it-news-v4";
 const CORE_ASSETS = ["./", "./index.html", "./archive.html", "./archive.json", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
