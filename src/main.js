@@ -50,10 +50,11 @@ async function runWeekly({ config, locale, dateInfo, docsDir, siteBaseUrl, isDry
   const weekSlug = getIsoWeekSlug(dateInfo?.dateSlug);
   const deliveryStatePath = path.join(ROOT_DIR, "data", "delivery_state.json");
   const deliveryKey = `weekly:${weekSlug}`;
-  const isScheduled = process.env.GITHUB_EVENT_NAME === "schedule";
+  const isScheduled =
+    process.env.GITHUB_EVENT_NAME === "schedule" || process.env.RESPECT_IDEMPOTENCY === "true";
 
   if (isScheduled && !isDryRun && hasAlreadyDelivered(deliveryStatePath, deliveryKey)) {
-    console.log(`[weekly] Already delivered ${deliveryKey} on scheduled run. Skipping duplicate.`);
+    console.log(`[weekly] Already delivered ${deliveryKey}. Skipping duplicate.`);
     return;
   }
 
@@ -130,10 +131,11 @@ async function runWeekly({ config, locale, dateInfo, docsDir, siteBaseUrl, isDry
 async function runDaily({ config, locale, dateInfo, docsDir, siteBaseUrl, isDryRun, skipEmail }) {
   const deliveryStatePath = path.join(ROOT_DIR, "data", "delivery_state.json");
   const deliveryKey = `daily:${dateInfo.dateSlug}`;
-  const isScheduled = process.env.GITHUB_EVENT_NAME === "schedule";
+  const isScheduled =
+    process.env.GITHUB_EVENT_NAME === "schedule" || process.env.RESPECT_IDEMPOTENCY === "true";
 
   if (isScheduled && !isDryRun && hasAlreadyDelivered(deliveryStatePath, deliveryKey)) {
-    console.log(`[daily] Already delivered ${deliveryKey} on scheduled run. Skipping duplicate.`);
+    console.log(`[daily] Already delivered ${deliveryKey}. Skipping duplicate.`);
     return;
   }
 

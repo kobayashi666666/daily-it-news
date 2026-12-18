@@ -2,12 +2,10 @@ name: Daily IT News Digest
 
 on:
   schedule:
-    # 避峰三重スケジュール（GitHub Actions の UTC 22:00-00:00 混雑による最大3時間遅延を回避）
-    # 冪等ロック (data/delivery_state.json) により、初回成功後の予備トリガーは即スキップされ重複配信されません
-    # UTC 20:17 = JST 05:17 (メイン) / UTC 21:43 = JST 06:43 (予備1) / UTC 22:53 = JST 07:53 (予備2)
-    - cron: "17 20 * * *"
-    - cron: "43 21 * * *"
-    - cron: "53 22 * * *"
+    # 外部精密タイマー (cron-job.org 等による workflow_dispatch) 向けの無料フォールバック
+    # 外部トリガーが成功済みの場合、冪等ロック (data/delivery_state.json) により即スキップされ重複配信されません
+    # UTC 23:37 = JST 08:37 (フォールバック)
+    - cron: "37 23 * * *"
   workflow_dispatch:
     inputs:
       language:
@@ -31,6 +29,11 @@ on:
         required: false
         type: string
         default: ""
+      respect_idempotency:
+        description: "Skip if already delivered today (set true for external cron triggers)"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -61,6 +64,7 @@ jobs:
       - name: Fetch, summarize, render HTML & send email
         env:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
+          RESPECT_IDEMPOTENCY: ${{ inputs.respect_idempotency }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}

@@ -2,11 +2,9 @@ name: Weekly IT Trend Recap
 
 on:
   schedule:
-    # 避峰三重スケジュール（日曜 JST 06:17 メイン / 07:43 予備1 / 08:23 予備2）
-    # 冪等ロック (data/delivery_state.json) により重複配信は一切発生しません
-    - cron: "17 21 * * 6"
-    - cron: "43 22 * * 6"
-    - cron: "23 23 * * 6"
+    # 外部精密タイマー (cron-job.org 等による workflow_dispatch) 向けの無料フォールバック
+    # UTC 00:07 日曜 = JST 09:07 日曜 (フォールバック)
+    - cron: "7 0 * * 0"
   workflow_dispatch:
     inputs:
       language:
@@ -22,6 +20,11 @@ on:
           - ko
       skip_email:
         description: "Skip email & webhook delivery (web preview only)"
+        required: false
+        type: boolean
+        default: false
+      respect_idempotency:
+        description: "Skip if already delivered this week (set true for external cron triggers)"
         required: false
         type: boolean
         default: false
@@ -55,6 +58,7 @@ jobs:
       - name: Synthesize Weekly Trend Recap & send email
         env:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
+          RESPECT_IDEMPOTENCY: ${{ inputs.respect_idempotency }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
           LLM_PROVIDER: ${{ secrets.LLM_PROVIDER || vars.LLM_PROVIDER }}
