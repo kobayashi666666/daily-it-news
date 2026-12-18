@@ -4,208 +4,200 @@
     <title>Daily IT News — グローバル IT・テクノロジー デイリーダイジェスト</title>
     <link>https://kobayashi666666.github.io/daily-it-news/</link>
     <atom:link href="https://kobayashi666666.github.io/daily-it-news/feed.xml" rel="self" type="application/rss+xml" />
-    <description>本日は、AIによる音声・デスクトップ連携の進化や主要クラウドベンダーによる高度なデータパイプライン機能の拡張、さらにインフラストラクチャ領域におけるシステム管理の自動化など、エンジニアリングに直結する重要ニュースが多数発表されています。セキュリティや開発ツールの最新動向も交え、各領域の最新トレンドをお届けします。</description>
+    <description>本日のIT業界では、AI分野における高速・低コストな新モデル発表や、主要クラウドサービスおよびLinuxカーネルの最新アップデートが相次いでいます。また、セキュリティ脅威や大規模なデータ流出インシデントへの対策が急務となっています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 18 Dec 2026 01:40:27 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 23:42:34 GMT</lastBuildDate>
     <item>
-      <title>[ITmedia AI+] Claude、ほぼ全てのPCアプリに声で文章を入力できる「クイック入力」 対面会話の音声翻訳も</title>
-      <link>https://www.itmedia.co.jp/news/article/2612/18/2000004168/</link>
-      <guid isPermaLink="true">https://www.itmedia.co.jp/news/article/2612/18/2000004168/</guid>
-      <pubDate>Thu, 17 Dec 2026 22:10:50 GMT</pubDate>
+      <title>[ITmedia AI+] Google、「Gemini Helium」発表 高速・低コストで複雑なタスクを処理、無料ユーザーにも提供</title>
+      <link>https://www.itmedia.co.jp/news/article/2612/19/2000004199/</link>
+      <guid isPermaLink="true">https://www.itmedia.co.jp/news/article/2612/19/2000004199/</guid>
+      <pubDate>Fri, 18 Dec 2026 22:33:36 GMT</pubDate>
       <category>ai</category>
-      <description>Anthropicは、デスクトップ版Claudeにほぼ全てのPCアプリやWebサイトで音声入力や文章編集ができるベータ版機能「クイック入力」を追加しました。無料プランでも利用可能で、スマホアプリには50言語対応の対面リアルタイム翻訳機能も追加されています。</description>
+      <description>Googleは、処理速度とコスト効率を重視した新AIモデル「Gemini Helium」を発表しました。「Gemini 4 Hydrogen」の後継として出力トークン数を抑えつつ複雑なタスクを高速化し、料金は据え置きで無料版でも利用可能です。</description>
     </item>
     <item>
-      <title>[The Verge AI] 人々がGPT-6.3 Astraを監視マシンに変えてバイラル化</title>
-      <link>https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine</link>
-      <guid isPermaLink="true">https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine</guid>
-      <pubDate>Thu, 17 Dec 2026 18:53:08 GMT</pubDate>
+      <title>[The Verge AI] Anthropic、科学者に対してClaudeによる数千件の生物学的「発見」の検証を要請</title>
+      <link>https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses</link>
+      <guid isPermaLink="true">https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses</guid>
+      <pubDate>Fri, 18 Dec 2026 13:00:03 GMT</pubDate>
       <category>ai</category>
-      <description>OpenAIの最新フラグシップモデルにおいて、暗証番号の推測や読唇術、破砕されたドキュメントの復元などを実行する様子が話題となっています。モデルの驚異的な認識能力と、それに伴うセキュリティリスクへの懸念が広がっています。</description>
+      <description>Anthropicは、ClaudeのAIエージェントが生物学の分野で数万件に及ぶ潜在的な発見を生成したと発表しました。今後は人間の科学者と協力してこれらの仮説を検証していく方針です。</description>
     </item>
     <item>
-      <title>[OpenAI News] 選挙後のグローバルレポート</title>
-      <link>https://openai.com/index/global-post-election-report</link>
-      <guid isPermaLink="true">https://openai.com/index/global-post-election-report</guid>
-      <pubDate>Thu, 17 Dec 2026 17:00:00 GMT</pubDate>
+      <title>[OpenAI News] AIを活用した研究における人間による監視の測定手法について</title>
+      <link>https://openai.com/index/human-oversight-of-ai-research</link>
+      <guid isPermaLink="true">https://openai.com/index/human-oversight-of-ai-research</guid>
+      <pubDate>Fri, 18 Dec 2026 11:30:00 GMT</pubDate>
       <category>ai</category>
-      <description>OpenAIは、2026年の選挙期間中においてChatGPTが有権者の信頼できる情報収集をどのように支援したかをレビューしました。AIの悪用抑制や選挙システムの保護に向けた取り組みが報告されています。</description>
+      <description>OpenAIは、AI研究における人間の監視体制を測定し、Codexが実験設計を行う際の判断や研究者がそれをどの程度正確に特定できるかを追跡しています。</description>
     </item>
     <item>
-      <title>[Simon Willison&apos;s Weblog] datasette-enrichments-re2 0.2a0</title>
-      <link>https://simonwillison.net/2026/Dec/17/datasette-enrichments-re2/</link>
-      <guid isPermaLink="true">https://simonwillison.net/2026/Dec/17/datasette-enrichments-re2/</guid>
-      <pubDate>Thu, 17 Dec 2026 01:02:01 GMT</pubDate>
+      <title>[ITmedia AI+] AIは相場を読み、賭け、稼げるのか？ ClaudeのMMORPG「EVE」試遊で分かったエージェントの限界</title>
+      <link>https://atmarkit.itmedia.co.jp/ait/articles/2612/18/news052.html</link>
+      <guid isPermaLink="true">https://atmarkit.itmedia.co.jp/ait/articles/2612/18/news052.html</guid>
+      <pubDate>Fri, 18 Dec 2026 03:45:00 GMT</pubDate>
       <category>ai</category>
-      <description>SQLiteに保存されたデータに対して、Googleのre2ライブラリを用いた正規表現変換を実行するためのエンリッチメントプラグインがリリースされました。データ処理の柔軟性が向上します。</description>
+      <description>Anthropicの公式ブログにおいて、ClaudeモデルにMMORPGをプレイさせた結果についての考察が報告されました。模擬市場での取引やサバイバルSFゲームでのチームプレイを通じてエージェントの限界を探っています。</description>
     </item>
     <item>
-      <title>[OpenAI News] PerfectTedがAIをすべての人の強みに活用</title>
-      <link>https://openai.com/business/customer-stories/perfectted</link>
-      <guid isPermaLink="true">https://openai.com/business/customer-stories/perfectted</guid>
-      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
-      <category>ai</category>
-      <description>PerfectTedがChatGPTやCodex、OpenAI APIを活用して創造性を引き出し、ワークフローの自動化とグローバルブランドのスケールをどのように実現しているのかを紹介しています。</description>
-    </item>
-    <item>
-      <title>[AWS What&apos;s New] Apache IcebergのマテリアライズドビューによりSQLでデータレイクパイプライン全体の構築と最大9倍の高速クエリが可能に</title>
-      <link>https://aws.amazon.com/about-aws/whats-new/2026/12/iceberg-materialized-views-for-data-pipelines/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/about-aws/whats-new/2026/12/iceberg-materialized-views-for-data-pipelines/</guid>
-      <pubDate>Thu, 17 Dec 2026 22:56:00 GMT</pubDate>
+      <title>[AWS What&apos;s New] AWS Control Tower AFT 1.25.0がAWS European Sovereign Cloudおよびセキュリティコントロールに対応</title>
+      <link>https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft/</guid>
+      <pubDate>Fri, 18 Dec 2026 22:43:00 GMT</pubDate>
       <category>cloud</category>
-      <description>AWSは、Apache Icebergのマテリアライズドビューを使用してSQLでデータレイクパイプライン全体を構築し、クエリを最大9倍高速に実行できる機能を発表しました。事前計算によってクエリ処理の効率が飛躍的に向上します。</description>
+      <description>AWS Control Tower Account Factory for Terraform (AFT) がAWS European Sovereign Cloudで利用可能になりました。アカウントのプロビジョニングとカスタマイズを自動化します。</description>
     </item>
     <item>
-      <title>[AWS What&apos;s New] AWS CloudFormation、スタック名を簡単に変更できるスタックエイリアスを導入</title>
-      <link>https://aws.amazon.com/about-aws/whats-new/2026/12/cloudformation-stack-aliases/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/about-aws/whats-new/2026/12/cloudformation-stack-aliases/</guid>
-      <pubDate>Thu, 17 Dec 2026 22:00:00 GMT</pubDate>
+      <title>[Google Cloud Blog] Spanner Graphを活用したAIコストの削減とコーディングエージェント開発の加速</title>
+      <link>https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner/</link>
+      <guid isPermaLink="true">https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner/</guid>
+      <pubDate>Fri, 18 Dec 2026 21:30:00 GMT</pubDate>
       <category>cloud</category>
-      <description>AWS CloudFormationがスタックエイリアスをサポートし、管理しているリソースに影響を与えることなく既存のスタック名をシンプルに変更できるようになりました。環境整理や命名規則の変更が容易になります。</description>
+      <description>大規模なコードベースを扱う企業チーム向けに、AIコーディングエージェントの拡大に伴うトークンコストの削減と効率化を支援するSpanner Graphの活用法が紹介されています。</description>
     </item>
     <item>
-      <title>[AWS What&apos;s New] Amazon Connect、すべての発信コールに留守番電話検知を拡大</title>
-      <link>https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-answering-machine-detection/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-answering-machine-detection/</guid>
-      <pubDate>Thu, 17 Dec 2026 21:10:00 GMT</pubDate>
+      <title>[AWS What&apos;s New] Amazon EC2 G7 インスタンスがAWS GovCloud（米国西部）リージョンで利用可能に</title>
+      <link>https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-govcloud-west/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-govcloud-west/</guid>
+      <pubDate>Fri, 18 Dec 2026 18:00:00 GMT</pubDate>
       <category>cloud</category>
-      <description>Amazon Connectが、エージェント発信によるアウトバウンドコールやコールバックに対して留守番電話検知（AMD）の提供を開始しました。従来限定的だった機能が全体で利用可能になります。</description>
+      <description>NVIDIA RTX PRO 4500 Blackwell Server Edition GPUを搭載したAmazon EC2 G7インスタンスが、AWS GovCloud（米国西部）リージョンに導入されました。</description>
     </item>
     <item>
-      <title>[AWS What&apos;s New] Amazon Connect、セルフサービスチャット向けのAIエージェントトレースとフローログの可視化を提供</title>
-      <link>https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-visibility-ai-agents-self-service-chat-traces-flow-logs/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-visibility-ai-agents-self-service-chat-traces-flow-logs/</guid>
-      <pubDate>Thu, 17 Dec 2026 18:00:00 GMT</pubDate>
+      <title>[AWS What&apos;s New] AWS Lambda durable functionsが一括での実行停止をサポート</title>
+      <link>https://aws.amazon.com/about-aws/whats-new/2026/12/lambda-bulk-stop-executions/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/about-aws/whats-new/2026/12/lambda-bulk-stop-executions/</guid>
+      <pubDate>Fri, 18 Dec 2026 17:37:00 GMT</pubDate>
       <category>cloud</category>
-      <description>Amazon Connect Customerにおいて、セルフサービスチャットにおけるAIエージェントの動作やフローログが確認できるようになりました。管理者はAIの挙動レビューや問題診断をスムーズに行えます。</description>
+      <description>AWS Lambda durable functionsが複数の一過性または耐久性のある実行の同時停止をサポートしました。不具合や障害発生時に複数の実行をまとめて停止できます。</description>
     </item>
     <item>
-      <title>[Google Cloud Blog] 24時間から6秒へ：ADKとCloud SQLによるサポートエージェントの支援</title>
-      <link>https://cloud.google.com/blog/topics/developers-practitioners/from-24-hours-to-6-seconds-support-agents-with-adk-and-cloud-sql/</link>
-      <guid isPermaLink="true">https://cloud.google.com/blog/topics/developers-practitioners/from-24-hours-to-6-seconds-support-agents-with-adk-and-cloud-sql/</guid>
-      <pubDate>Thu, 17 Dec 2026 17:00:00 GMT</pubDate>
-      <category>cloud</category>
-      <description>イベント駆動型のマークダウン取り込み、トランザクショナルなPostgreSQLベクトルインデックス、Agent Development Kitを活用することで、インシデント対応時の知識レイテンシを劇的に削減する方法が紹介されています。</description>
-    </item>
-    <item>
-      <title>[Phoronix] Ubuntu 27.04 スナップショット2のテスト版がリリース</title>
-      <link>https://www.phoronix.com/news/Ubuntu-27.04-Snapshot-2</link>
-      <guid isPermaLink="true">https://www.phoronix.com/news/Ubuntu-27.04-Snapshot-2</guid>
-      <pubDate>Thu, 17 Dec 2026 19:43:26 GMT</pubDate>
+      <title>[LWN.net] Bastien Noceraによる2026年のBlueZに関するニュース</title>
+      <link>https://lwn.net/Articles/1115151/</link>
+      <guid isPermaLink="true">https://lwn.net/Articles/1115151/</guid>
+      <pubDate>Fri, 18 Dec 2026 19:36:24 GMT</pubDate>
       <category>infra</category>
-      <description>次期Ubuntu Linuxリリースに向けた毎月の定期スナップショットとして、Ubuntu 27.04の第2弾テストビルドが利用可能になりました。</description>
+      <description>Bastien Noceraが、BlueZのLinux Bluetoothスタックに向けて取り組んできた内容や今後の計画についてブログで言及しています。</description>
     </item>
     <item>
-      <title>[Kubernetes Blog] Kubernetes v1.38：ワークロード認識型スケジューリングコアがベータ版に昇格</title>
-      <link>https://kubernetes.io/blog/2026/12/17/kubernetes-v1-38-workload-aware-scheduling/</link>
-      <guid isPermaLink="true">https://kubernetes.io/blog/2026/12/17/kubernetes-v1-38-workload-aware-scheduling/</guid>
-      <pubDate>Thu, 17 Dec 2026 18:30:00 GMT</pubDate>
+      <title>[Phoronix] 次期カーネルパッチによりSnapdragon X2のLinuxパフォーマンスが大幅に向上</title>
+      <link>https://www.phoronix.com/review/snapdragon-x2-linux-next</link>
+      <guid isPermaLink="true">https://www.phoronix.com/review/snapdragon-x2-linux-next</guid>
+      <pubDate>Fri, 18 Dec 2026 15:58:03 GMT</pubDate>
       <category>infra</category>
-      <description>AIや機械学習のトレーニング、バッチ処理などの分散ワークロード向けに、複数のPodを1つの単位として一括配置・管理するスケジューリング機能がベータ版となりました。</description>
+      <description>Qualcomm Snapdragon X2ハードウェアを用いた検証により、ASUS Zenbook A16におけるSnapdragon X2 Elite ExtremeのLinuxパフォーマンスの大幅な向上が確認されました。</description>
     </item>
     <item>
-      <title>[Phoronix] systemd 263リリース、初のRustコード導入など新機能を追加</title>
-      <link>https://www.phoronix.com/news/systemd-263</link>
-      <guid isPermaLink="true">https://www.phoronix.com/news/systemd-263</guid>
-      <pubDate>Thu, 17 Dec 2026 15:13:01 GMT</pubDate>
+      <title>[LWN.net] Linux Mint 27がリリース</title>
+      <link>https://lwn.net/Articles/1115134/</link>
+      <guid isPermaLink="true">https://lwn.net/Articles/1115134/</guid>
+      <pubDate>Fri, 18 Dec 2026 14:35:11 GMT</pubDate>
       <category>infra</category>
-      <description>Linuxの初期化システムであるsystemdの安定版バージョン263がリリースされました。プログラムの一部にRust言語を用いた開発が可能になるなど、新たな拡張が含まれています。</description>
+      <description>「Adrien」のコードネームを持つLinux Mint 27がリリースされました。2031年までアップデートが提供される長期サポート版で、新しいカレンダーアプリなどが追加されています。</description>
     </item>
     <item>
-      <title>[Red Hat Blog] Red Hat Enterprise Linux 10.3のイメージビルダーによるクラウドでのブータブルイメージのデプロイ</title>
-      <link>https://www.redhat.com/en/blog/deploying-bootable-images-cloud-image-builder-red-hat-enterprise-linux-103</link>
-      <guid isPermaLink="true">https://www.redhat.com/en/blog/deploying-bootable-images-cloud-image-builder-red-hat-enterprise-linux-103</guid>
-      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <title>[Phoronix] Linux 7.5に向けたRustによるSR-IOVおよびVFIOインフラストラクチャの開発</title>
+      <link>https://www.phoronix.com/news/Linux-7.5-Rust-SR-IOV-VFIO</link>
+      <guid isPermaLink="true">https://www.phoronix.com/news/Linux-7.5-Rust-SR-IOV-VFIO</guid>
+      <pubDate>Fri, 18 Dec 2026 14:35:08 GMT</pubDate>
       <category>infra</category>
-      <description>多様なクラウドやハイパーバイザー、ベアメタル環境間でのカスタマイズされたOSイメージの構築において、断片化したスクリプト管理を解消するイメージビルダーの活用法が解説されています。</description>
+      <description>Linux 7.4での大量のRustカーネルコードに続き、Linux 7.5に向けてさらに多くのカーネルインフラストラクチャをRustで実装する動きが進んでいます。</description>
     </item>
     <item>
-      <title>[AWS Security Blog] Amazon Bedrock AgentCoreを活用したデータ居住地準拠のAIアシスタントの構築</title>
-      <link>https://aws.amazon.com/blogs/security/build-a-data-residency-compliant-ai-assistant-with-amazon-bedrock-agentcore/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/blogs/security/build-a-data-residency-compliant-ai-assistant-with-amazon-bedrock-agentcore/</guid>
-      <pubDate>Thu, 17 Dec 2026 20:05:31 GMT</pubDate>
+      <title>[The Hacker News] ClickFix攻撃を通じて拡散される、ワーム機能を持つ新しいRust製「SUOMIRAT」バックドア</title>
+      <link>https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html</guid>
+      <pubDate>Fri, 18 Dec 2026 17:45:31 GMT</pubDate>
       <category>security</category>
-      <description>プロンプト処理やモデル出力、クエリ結果の処理を実行するサービスを特定の要件内に保ちつつ、データベースからの質問に自然言語で回答するアシスタントの構築方法を解説しています。</description>
+      <description>改ざんされたWordPressサイトで配信されるClickFixのソーシャルエンジニアリング誘導を悪用し、新しいRust製のバックドアを展開する攻撃が確認されています。</description>
     </item>
     <item>
-      <title>[AWS Security Blog] AWS IAMのクロス組織委託とアクセス（CODA）による顧客アカウントへの時間制限付きアクセス管理</title>
-      <link>https://aws.amazon.com/blogs/security/manage-time-bound-access-to-customer-accounts-with-aws-iam-cross-organization-delegation-and-access/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/blogs/security/manage-time-bound-access-to-customer-accounts-with-aws-iam-cross-organization-delegation-and-access/</guid>
-      <pubDate>Thu, 17 Dec 2026 19:29:22 GMT</pubDate>
-      <category>security</category>
-      <description>AWS Identity and Access Management（IAM）の新機能であるCODAにより、サービスプロバイダが顧客アカウントへのアクセスを安全かつ時間制限付きで管理できるようになりました。</description>
-    </item>
-    <item>
-      <title>[AWS Security Blog] AWSとOpenAIがフロンティアモデル向けにより安全な学習環境を構築した手法</title>
-      <link>https://aws.amazon.com/blogs/security/how-aws-and-openai-created-a-more-secure-training-environment-for-frontier-models/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/blogs/security/how-aws-and-openai-created-a-more-secure-training-environment-for-frontier-models/</guid>
-      <pubDate>Thu, 17 Dec 2026 17:00:02 GMT</pubDate>
-      <category>security</category>
-      <description>高度化するAIモデルがコンテナ環境の脆弱性を突くリスクに対応するため、AWSとOpenAIが共同で構築した、より堅牢で安全なAI学習環境の仕組みについて明かされています。</description>
-    </item>
-    <item>
-      <title>[The Hacker News] フォーチュン500企業のAIエージェントがサプライチェーン実験で研究者の用意したパッケージをダウンロード</title>
-      <link>https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html</link>
-      <guid isPermaLink="true">https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html</guid>
-      <pubDate>Thu, 17 Dec 2026 14:49:19 GMT</pubDate>
-      <category>security</category>
-      <description>サイバーセキュリティ研究者が、悪意あるコードを企業に侵入させる新たなソフトウェアサプライチェーン攻撃のベクターについて詳細を公開し、AIエージェント利用時のリスクに警鐘を鳴らしています。</description>
-    </item>
-    <item>
-      <title>[GitHub Trending] Google Gemini スキル群（google-gemini/gemini-skills）</title>
-      <link>https://github.com/google-gemini/gemini-skills</link>
-      <guid isPermaLink="true">https://github.com/google-gemini/gemini-skills</guid>
-      <pubDate>Fri, 18 Dec 2026 01:40:15 GMT</pubDate>
+      <title>[GitHub Trending] Leonxlnx/cinetic（TypeScript）</title>
+      <link>https://github.com/Leonxlnx/cinetic</link>
+      <guid isPermaLink="true">https://github.com/Leonxlnx/cinetic</guid>
+      <pubDate>Fri, 18 Dec 2026 23:42:20 GMT</pubDate>
       <category>dev</category>
-      <description>Gemini API、SDK、およびモデルやエージェント間のインタラクションを拡張するためのPython製スキル集がGitHubで急上昇しています。</description>
+      <description>コーディングエージェントの指示により、コードからシネマティックなローンチフィルムやモーションデザインを生成するTypeScriptプロジェクトです。</description>
     </item>
     <item>
-      <title>[GitHub Trending] Trivy（aquasecurity/trivy）</title>
-      <link>https://github.com/aquasecurity/trivy</link>
-      <guid isPermaLink="true">https://github.com/aquasecurity/trivy</guid>
-      <pubDate>Fri, 18 Dec 2026 01:40:15 GMT</pubDate>
+      <title>[GitHub Skills Radar] Harrypatria/senior-fde：AIコーディングエージェントの早期コード幻覚を防ぐスキル集</title>
+      <link>https://github.com/Harrypatria/senior-fde</link>
+      <guid isPermaLink="true">https://github.com/Harrypatria/senior-fde</guid>
+      <pubDate>Fri, 18 Dec 2026 23:42:00 GMT</pubDate>
       <category>dev</category>
-      <description>コンテナ、Kubernetes、コードリポジトリ、クラウドなどにおける脆弱性、設定ミス、シークレット、SBOMを検出するGo製のセキュリティツールが広く支持を集めています。</description>
+      <description>ClaudeやGemini、CursorなどのAIコーディングエージェントが不完全なコードを生成するのを防ぎ、追跡可能な仕様（BRD/SRD/UML）を強制するための11のエージェントスキル集です。</description>
     </item>
     <item>
-      <title>[Zenn] Cloudflare WorkersのOIDC Bindingsを試してみる</title>
-      <link>https://zenn.dev/mierune/articles/cloudflare-workers-oidc-bindings</link>
-      <guid isPermaLink="true">https://zenn.dev/mierune/articles/cloudflare-workers-oidc-bindings</guid>
-      <pubDate>Thu, 17 Dec 2026 16:26:54 GMT</pubDate>
+      <title>[Qiita Popular] Copilotのクラウドセッションに自分のスキルやカスタムエージェントを持ち込む方法まとめ</title>
+      <link>https://qiita.com/shahin0809/items/f24231fe7a023a9d219e?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items</link>
+      <guid isPermaLink="true">https://qiita.com/shahin0809/items/f24231fe7a023a9d219e?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items</guid>
+      <pubDate>Fri, 18 Dec 2026 16:47:57 GMT</pubDate>
       <category>dev</category>
-      <description>Cloudflareから発表されたWorkers向けのOIDC Bindings（federated_credentials / oidc_tokens）について、Workerが直接トークンを露出させない安全な仕組みの検証記事です。</description>
+      <description>VS Code、GitHub Copilot、GitHubを組み合わせたDevOps環境において、自身のスキルやカスタムエージェントをクラウドセッションで活用するための設定手順と解説です。</description>
     </item>
     <item>
-      <title>[Zenn] Cloudflare公式MCPサーバーをClaudeにつないで、不正アクセスの調査を一度の質問で済ませる</title>
-      <link>https://zenn.dev/nanasess/articles/cloudflare-mcp-claude</link>
-      <guid isPermaLink="true">https://zenn.dev/nanasess/articles/cloudflare-mcp-claude</guid>
-      <pubDate>Thu, 17 Dec 2026 14:04:30 GMT</pubDate>
+      <title>[Hatena Bookmark IT] Claude Code Projectsへ全ての作業を移行し、ターミナルでの起動が不要になった実例</title>
+      <link>https://zenn.dev/atamaplus/articles/04f7cca0ef37b0</link>
+      <guid isPermaLink="true">https://zenn.dev/atamaplus/articles/04f7cca0ef37b0</guid>
+      <pubDate>Fri, 18 Dec 2026 13:07:33 GMT</pubDate>
       <category>dev</category>
-      <description>Cloudflare公式のMCPサーバーをClaude Desktopやclaude.aiに連携させ、自然言語の質問だけで不正アクセスの状況を迅速に調査する活用事例が紹介されています。</description>
+      <description>Teamプランでも利用可能になったClaude Code Projectsを活用し、ターミナルから直接Claude Codeを起動するのではなく、プロジェクトベースですべての作業を完結させるワークフローの紹介です。</description>
     </item>
     <item>
-      <title>[Hatena Bookmark IT] デジタル庁「AI駆動開発実践ガイドブック」、確定したテストはAIに触らせない Claude Codeの権限設定例まで収録</title>
-      <link>https://www.techno-edge.net/article/2026/12/17/6049.html</link>
-      <guid isPermaLink="true">https://www.techno-edge.net/article/2026/12/17/6049.html</guid>
-      <pubDate>Thu, 17 Dec 2026 08:19:20 GMT</pubDate>
-      <category>dev</category>
-      <description>デジタル庁が公表した政府情報システム開発向けの指針。AIコーディングエージェントに多くの作業を担わせる「AI駆動開発」の考え方と、具体的な権限設定の例がまとめられています。</description>
-    </item>
-    <item>
-      <title>[Impress Watch] Google、見る・聞く・話すを同時にこなす「Gemini Live Duplex 1」を発表</title>
-      <link>https://www.watch.impress.co.jp/docs/news/2165822.html</link>
-      <guid isPermaLink="true">https://www.watch.impress.co.jp/docs/news/2165822.html</guid>
-      <pubDate>Thu, 17 Dec 2026 11:24:51 GMT</pubDate>
+      <title>[TechCrunch] OpenAI、ChatGPTにライブビデオチャット機能を追加</title>
+      <link>https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/</link>
+      <guid isPermaLink="true">https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/</guid>
+      <pubDate>Fri, 18 Dec 2026 16:00:00 GMT</pubDate>
       <category>bigtech</category>
-      <description>Googleは、リアルタイムの音声・映像による対話モデル「Gemini Live Duplex 1」および「Gemini Live 1」を発表しました。Google AI Studioなどで順次提供が開始されます。</description>
+      <description>ユーザーがスマホのカメラを通してChatGPTの周囲の状況を見せ、見えているものに基づいた回答を得ることができる新機能が追加されました。</description>
     </item>
     <item>
-      <title>[ITmedia NEWS] Gmail、他社メールアドレスを送信元にする機能の廃止を撤回しユーザーの声を受け存続へ</title>
-      <link>https://www.itmedia.co.jp/news/article/2612/18/2000004171/</link>
-      <guid isPermaLink="true">https://www.itmedia.co.jp/news/article/2612/18/2000004171/</guid>
-      <pubDate>Fri, 18 Dec 2026 01:03:49 GMT</pubDate>
+      <title>[ITmedia NEWS] 国産AIモデルに新顔、Noetraが初のLLM開発 米中オープンモデルと同等以上の性能を実現</title>
+      <link>https://www.itmedia.co.jp/news/article/2612/18/2000004195/</link>
+      <guid isPermaLink="true">https://www.itmedia.co.jp/news/article/2612/18/2000004195/</guid>
+      <pubDate>Fri, 18 Dec 2026 10:39:59 GMT</pubDate>
       <category>bigtech</category>
-      <description>米Googleは、Gmailで他社のメールアドレスを差出人として送信できる「Send as」機能の廃止方針を撤回し、ユーザーからのフィードバックを受けて今後も維持することを発表しました。</description>
+      <description>ソニーグループやホンダなどが出資するNoetraは、最大2260億パラメーターの国産LLMを開発しました。国内の法人・団体を対象に非商用目的に限り無償で提供されます。</description>
+    </item>
+    <item>
+      <title>[BleepingComputer] Quest Diagnosticsのデータ侵害により245万人の患者の健康データが露出</title>
+      <link>https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/</link>
+      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/</guid>
+      <pubDate>Fri, 18 Dec 2026 22:41:27 GMT</pubDate>
+      <category>security</category>
+      <description>臨床検査大手のQuest Diagnosticsは、10月に発覚したデータ侵害により約245万人の個人情報および医療情報が露出したことを確認しました。</description>
+    </item>
+    <item>
+      <title>[BleepingComputer] FreshBooks、セキュリティ上の脅威検知を受けて会計プラットフォームを一時停止</title>
+      <link>https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/</link>
+      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/</guid>
+      <pubDate>Fri, 18 Dec 2026 21:11:31 GMT</pubDate>
+      <category>security</category>
+      <description>クラウドベースの会計・請求プラットフォームであるFreshBooksは、セキュリティ上の脅威を検知したためシステムを一時オフライン化し、顧客がアクセスできない状態となりました。</description>
+    </item>
+    <item>
+      <title>[BleepingComputer] 1Passwordのブラウザ拡張機能におけるサイドチャネル攻撃により、任意のサイトへボルトデータが漏洩する危険性</title>
+      <link>https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/</link>
+      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/</guid>
+      <pubDate>Fri, 18 Dec 2026 19:54:51 GMT</pubDate>
+      <category>security</category>
+      <description>1Passwordブラウザ拡張機能のデフォルト設定における脆弱性により、ユーザーが訪問した任意のウェブサイトに対してメールアドレス、ユーザー名、クレジットカード情報が漏洩する恐れがあります。</description>
+    </item>
+    <item>
+      <title>[Ars Technica] PBSの系列局、50TBのデータ消失から「重要な教訓」を学ぶ</title>
+      <link>https://arstechnica.com/information-technology/2026/12/pbs-station-learned-important-lessons-after-losing-access-to-50tb-of-data/</link>
+      <guid isPermaLink="true">https://arstechnica.com/information-technology/2026/12/pbs-station-learned-important-lessons-after-losing-access-to-50tb-of-data/</guid>
+      <pubDate>Fri, 18 Dec 2026 22:55:08 GMT</pubDate>
+      <category>bigtech</category>
+      <description>PBSの系列局が、50TBに及ぶデータへのアクセスを一時的に失ったインシデントを通じて、バックアップと運用管理における教訓を得たことを報じています。</description>
+    </item>
+    <item>
+      <title>[TechCrunch] UCのポートフォリオが示す、Sequoiaの安定したリターンと他の競合の動向</title>
+      <link>https://techcrunch.com/2026/12/18/sequoias-returns-hold-up-most-of-its-peers-do-not-ucs-portfolio-indicates/</link>
+      <guid isPermaLink="true">https://techcrunch.com/2026/12/18/sequoias-returns-hold-up-most-of-its-peers-do-not-ucs-portfolio-indicates/</guid>
+      <pubDate>Fri, 18 Dec 2026 22:30:13 GMT</pubDate>
+      <category>bigtech</category>
+      <description>ベンチャーキャピタル業界において、一つの優れたファンドが次の成功を必ずしも保証するわけではなく、マネージャーとの関係見直しが難しい現状を分析しています。</description>
     </item>
   </channel>
 </rss>
