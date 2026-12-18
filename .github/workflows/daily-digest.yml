@@ -2,10 +2,12 @@ name: Daily IT News Digest
 
 on:
   schedule:
-    # 外部精密タイマー (cron-job.org 等による workflow_dispatch) 向けの無料フォールバック
-    # 外部トリガーが成功済みの場合、冪等ロック (data/delivery_state.json) により即スキップされ重複配信されません
-    # UTC 23:37 = JST 08:37 (フォールバック)
-    - cron: "37 23 * * *"
+    # 純 GitHub ネイティブ避峰三重スケジュール（UTC 22:00-00:00 混雑遅延を回避し 08:00 JST 前に配信）
+    # 冪等ロック (data/delivery_state.json) により初回成功後の予備トリガーは即スキップされます
+    # UTC 20:17 = JST 05:17 (メイン) / UTC 21:43 = JST 06:43 (予備1) / UTC 22:53 = JST 07:53 (予備2)
+    - cron: "17 20 * * *"
+    - cron: "43 21 * * *"
+    - cron: "53 22 * * *"
   workflow_dispatch:
     inputs:
       language:

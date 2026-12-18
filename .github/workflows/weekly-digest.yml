@@ -2,9 +2,11 @@ name: Weekly IT Trend Recap
 
 on:
   schedule:
-    # 外部精密タイマー (cron-job.org 等による workflow_dispatch) 向けの無料フォールバック
-    # UTC 00:07 日曜 = JST 09:07 日曜 (フォールバック)
-    - cron: "7 0 * * 0"
+    # 純 GitHub ネイティブ避峰三重スケジュール（日曜 JST 06:17 メイン / 07:43 予備1 / 08:23 予備2）
+    # 冪等ロック (data/delivery_state.json) により重複配信は一切発生しません
+    - cron: "17 21 * * 6"
+    - cron: "43 22 * * 6"
+    - cron: "23 23 * * 6"
   workflow_dispatch:
     inputs:
       language:
