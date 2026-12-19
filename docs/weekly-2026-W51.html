@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>週間 IT・テクノロジー トレンド総括 (2026-W51) — Daily IT News</title>
+  <meta name="theme-color" content="#191816" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #f5f2eb;
+      --surface: #fdfcfa;
+      --surface-muted: #ece8df;
+      --text: #1f1e1c;
+      --text-secondary: #4a4741;
+      --text-muted: #736e65;
+      --border: rgba(31, 30, 28, 0.1);
+      --border-strong: rgba(31, 30, 28, 0.2);
+      --accent: #b55233;
+      --accent-hover: #9a4227;
+      --accent-soft: rgba(181, 82, 51, 0.11);
+      --accent-border: rgba(181, 82, 51, 0.36);
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --selection-bg: rgba(198, 97, 63, 0.2);
+      --selection-text: #1f1e1c;
+      --shadow-sm: 0 1px 2px rgba(31, 30, 28, 0.04);
+      --shadow-md: 0 8px 24px -8px rgba(31, 30, 28, 0.12), 0 2px 6px -2px rgba(31, 30, 28, 0.05);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --font-serif: Georgia, "Hiragino Mincho ProN", "Yu Mincho", "Songti SC", "Noto Serif JP", serif;
+      --font-sans: "Plus Jakarta Sans", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #191816;
+      --surface: #23211e;
+      --surface-muted: #2e2b27;
+      --text: #f2efe9;
+      --text-secondary: #c7c2b8;
+      --text-muted: #969085;
+      --border: rgba(242, 239, 233, 0.1);
+      --border-strong: rgba(242, 239, 233, 0.2);
+      --accent: #e07a5f;
+      --accent-hover: #eb9178;
+      --accent-soft: rgba(224, 122, 95, 0.16);
+      --accent-border: rgba(224, 122, 95, 0.42);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --warn-bg: rgba(245, 158, 11, 0.18);
+      --warn-text: #fcd34d;
+      --selection-bg: rgba(224, 122, 95, 0.28);
+      --selection-text: #f2efe9;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 26px -8px rgba(0, 0, 0, 0.52);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    ::selection { background: var(--selection-bg); color: var(--selection-text); }
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--border-strong) transparent;
+      scrollbar-width: thin;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+      text-underline-offset: 3px;
+    }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    .container { max-width: 880px; margin: 0 auto; padding: 24px 24px 72px; }
+    .header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
+    .nav { display: flex; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--border-strong); color: var(--text); background: var(--surface-muted); }
+    .icon-btn { width: 38px; padding: 0; justify-content: center; }
+    h1 { margin: 0 0 12px; font-family: var(--font-serif); font-size: clamp(24px, 3vw, 32px); font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+    .week-tag { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--accent); }
+    .intro { margin: 0 0 28px; max-width: 68ch; font-size: 15.5px; color: var(--text-secondary); }
+    h2 { margin: 32px 0 16px; font-size: 19px; font-weight: 800; letter-spacing: -0.015em; }
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .analytics-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .analytics-title { margin: 0 0 14px; font-size: 14.5px; font-weight: 800; color: var(--text); }
+    .bars-stack { display: flex; flex-direction: column; gap: 10px; }
+    .bar-row { display: flex; flex-direction: column; gap: 4px; }
+    .bar-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12.5px;
+      gap: 8px;
+    }
+    .bar-name { font-weight: 600; color: var(--text-secondary); }
+    .bar-val { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .bar-track { height: 7px; border-radius: 999px; background: var(--surface-muted); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .trend-card, .pick-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .trend-card h3, .pick-card h3 { margin: 0 0 8px; font-size: 16.5px; font-weight: 700; line-height: 1.45; }
+    .pick-card h3 a:hover { color: var(--accent); text-decoration: underline; }
+    .trend-card p, .pick-card p { margin: 0; font-size: 14.5px; color: var(--text-secondary); }
+    .trend-sources { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .trend-sources a { font-size: 13px; font-weight: 600; color: var(--accent); }
+    .pick-meta { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+    @media (max-width: 640px) {
+      .container { padding: 18px 16px 56px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <span class="week-tag">2026-W51</span>
+      <nav class="nav">
+        <a class="btn" href="index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span>最新号を見る</span></a>
+        <a class="btn" href="archive.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="5" rx="2"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg><span>アーカイブ</span></a>
+        <button class="btn icon-btn" id="themeToggle" type="button" aria-label="カラーテーマを切り替え" title="カラーテーマを切り替え"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      </nav>
+    </header>
+    <h1>週間 IT・テクノロジー トレンド総括</h1>
+    <p class="intro">今週は、各社から高速・軽量な新AIモデルやマルチモーダル機能の発表が相次ぎ、デスクトップやモバイルへの統合が加速しました。一方で、AIエージェントの業務導入に伴う現場での混乱や、悪意ある偽の修正プログラムを用いた新たなサプライチェーン攻撃の存在が浮き彫りになり、ガバナンスとセキュリティ対策の重要性が一段と高まっています。インフラストラクチャ分野では、LinuxカーネルやKubernetesの最新バージョンに向けた機能拡張やRust言語の採用が着実に進展しています。</p>
+    
+    <section class="analytics-grid" aria-label="Weekly Analytics">
+      <div class="analytics-card">
+              <h2 class="analytics-title">今週のカテゴリ別シェア</h2>
+              <div class="bars-stack">
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">Infra / Linux</span>
+          <span class="bar-val">21 件 (18%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:18%;background:#4f46e5;"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">Dev / OSS</span>
+          <span class="bar-val">21 件 (18%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:18%;background:#059669;"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">AI / LLM</span>
+          <span class="bar-val">20 件 (17%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:17%;background:#2563eb;"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">Cloud / AWS</span>
+          <span class="bar-val">20 件 (17%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:17%;background:#0891b2;"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">Big Tech</span>
+          <span class="bar-val">17 件 (15%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:15%;background:#d97706;"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">Security</span>
+          <span class="bar-val">16 件 (14%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:14%;background:#dc2626;"></div>
+        </div>
+      </div></div>
+            </div>
+      <div class="analytics-card">
+              <h2 class="analytics-title">今週の注目キーワード頻度</h2>
+              <div class="bars-stack">
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">Agent</span>
+          <span class="bar-val">19</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:100%;background:var(--accent);"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">AWS</span>
+          <span class="bar-val">14</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:74%;background:var(--accent);"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">Linux</span>
+          <span class="bar-val">14</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:74%;background:var(--accent);"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">OpenAI</span>
+          <span class="bar-val">14</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:74%;background:var(--accent);"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">Claude</span>
+          <span class="bar-val">12</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:63%;background:var(--accent);"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">Gemini</span>
+          <span class="bar-val">9</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:47%;background:var(--accent);"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">Skills</span>
+          <span class="bar-val">7</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:37%;background:var(--accent);"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">MCP</span>
+          <span class="bar-val">6</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:32%;background:var(--accent);"></div>
+        </div>
+      </div></div>
+            </div>
+    </section>
+    <h2>今週の主要トレンド</h2>
+      <article class="trend-card">
+        <h3>AIモデルの軽量化・リアルタイムマルチモーダル化の加速</h3>
+        <p>OpenAIの「GPT-Live-1.2」やGoogleの「Gemini Helium」など、高速かつ低コストで動作する軽量モデルや全二重音声・映像認識に対応した新モデルが相次いで発表されました。これにより、単なるテキストチャットから、リアルタイムの音声やデバイス画面、カメラ映像を介したインタラクションへとAIの活用領域が急速に拡大しています。</p>
+        <div class="trend-sources"><a href="https://www.watch.impress.co.jp/docs/news/2166314.html" target="_blank" rel="noopener noreferrer">Impress Watch: ChatGPTがパソコンを操作する新UI「Skydive」がWindowsに対応 &nearr;</a><a href="https://www.watch.impress.co.jp/docs/news/2166268.html" target="_blank" rel="noopener noreferrer">Impress Watch: グーグル、軽量で高速なAIモデル「Gemini ヘリウム」無料版にも展開 &nearr;</a><a href="https://www.itmedia.co.jp/news/article/2612/19/2000004206/" target="_blank" rel="noopener noreferrer">ITmedia AI+: OpenAI、「GPT-Live-1.2」発表 見る、聞く、話すを同時に処理 「dot」との音声通話にも採用 &nearr;</a></div>
+      </article>
+      <article class="trend-card">
+        <h3>AI駆動開発（AI Coding）の浸透と新たなセキュリティリスク</h3>
+        <p>Claude CodeやGitHub CopilotなどのAIコーディングアシスタントを現場で活用するためのスキル集やガイドラインが整備される一方、GitHub Issuesを狙った偽の修正プログラムによるマルウェア拡散や、AIエージェントが悪意あるパッケージをダウンロードしてしまうリスクが顕在化しています。利便性の裏に潜むサプライチェーン攻撃への警戒が急務となっています。</p>
+        <div class="trend-sources"><a href="https://qiita.com/ryosuke_ohori/items/e014a36a627553748e95?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener noreferrer">Qiita Popular: Jevで、Claude Codeを10倍パワーアップさせる！ &nearr;</a><a href="https://github.com/sickn33/agentic-awesome-skills" target="_blank" rel="noopener noreferrer">GitHub Trending: sickn33/agentic-awesome-skills：AIエージェント向けの再利用可能なスキル集 &nearr;</a><a href="https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/" target="_blank" rel="noopener noreferrer">BleepingComputer: OpenAI CodexやClaude CodeのGitHub Issuesを狙った偽の修正プログラムによるマルウェア拡散 &nearr;</a></div>
+      </article>
+      <article class="trend-card">
+        <h3>インフラ・オープンソースにおけるRust導入の進展</h3>
+        <p>Linuxカーネル（Linux 7.5向けSR-IOV/VFIOインフラ）やsystemd 263の安定版リリースなど、核心的なシステムコンポーネントにおけるRust言語の採用とコード移植が着実に前進しています。安全性とパフォーマンスの双方を追求するモダンなシステム開発トレンドが定着しつつあります。</p>
+        <div class="trend-sources"><a href="https://www.phoronix.com/news/Linux-7.5-Rust-SR-IOV-VFIO" target="_blank" rel="noopener noreferrer">Phoronix: Linux 7.5に向けたRustによるSR-IOVおよびVFIOインフラストラクチャの開発 &nearr;</a><a href="https://www.phoronix.com/news/systemd-263" target="_blank" rel="noopener noreferrer">Phoronix: systemd 263リリース、初のRustコード導入など新機能を追加 &nearr;</a></div>
+      </article>
+    <h2>今週の必読トピック</h2>
+    
+      <article class="pick-card">
+        <div class="pick-meta"><span>TechCrunch</span> &middot; <span>2026-12-20</span></div>
+        <h3><a href="https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/" target="_blank" rel="noopener noreferrer">FAA内部告発、AI導入による航空管制官の混乱を指摘</a></h3>
+        <p>AIツールの性急な導入が現場のオペレーションに混乱を招いている現状について、連邦航空局（FAA）の管制官が警鐘を鳴らしています。</p>
+      </article>
+      <article class="pick-card">
+        <div class="pick-meta"><span>Impress Watch</span> &middot; <span>2026-12-20</span></div>
+        <h3><a href="https://www.watch.impress.co.jp/docs/news/2166314.html" target="_blank" rel="noopener noreferrer">ChatGPTがPCを操作する新UI「Skydive」がWindowsに対応</a></h3>
+        <p>音声でコンピューターを操作できる新しいインターフェース「Skydive」が、Windows向けのChatGPTデスクトップアプリでも利用可能になりました。</p>
+      </article>
+      <article class="pick-card">
+        <div class="pick-meta"><span>BleepingComputer</span> &middot; <span>2026-12-20</span></div>
+        <h3><a href="https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/" target="_blank" rel="noopener noreferrer">OpenAI CodexやClaude CodeのGitHub Issuesを狙った偽修正マルウェア</a></h3>
+        <p>バグ報告に対し、攻撃者がマルウェアを実行させる巧妙な偽の修正案を返信する事例が確認されており注意が必要です。</p>
+      </article>
+      <article class="pick-card">
+        <div class="pick-meta"><span>Impress Watch</span> &middot; <span>2026-12-20</span></div>
+        <h3><a href="https://www.watch.impress.co.jp/docs/news/2166268.html" target="_blank" rel="noopener noreferrer">Google、軽量で高速なAIモデル「Gemini ヘリウム」無料版に展開</a></h3>
+        <p>処理速度とコスト効率を重視した「Gemini Helium」が全ユーザー向けに提供開始され、無料版でも高速な処理が可能になりました。</p>
+      </article>
+      <article class="pick-card">
+        <div class="pick-meta"><span>ITmedia AI+</span> &middot; <span>2026-12-20</span></div>
+        <h3><a href="https://www.itmedia.co.jp/news/article/2612/19/2000004206/" target="_blank" rel="noopener noreferrer">OpenAI、「GPT-Live-1.2」発表、見る・聞く・話すを同時に処理</a></h3>
+        <p>リアルタイムの映像認識や聞き取り、発話を同時に行う全二重音声AIモデルが登場し、自然な音声・映像対話を実現しています。</p>
+      </article>
+      <article class="pick-card">
+        <div class="pick-meta"><span>Hatena Bookmark IT</span> &middot; <span>2026-12-18</span></div>
+        <h3><a href="https://www.techno-edge.net/article/2026/12/17/6049.html" target="_blank" rel="noopener noreferrer">デジタル庁「AI駆動開発実践ガイドブック」公開</a></h3>
+        <p>AIコーディングエージェントに多くの作業を担わせる際の考え方や、Claude Codeの具体的な権限設定例がまとめられています。</p>
+      </article>
+      <article class="pick-card">
+        <div class="pick-meta"><span>Phoronix</span> &middot; <span>2026-12-18</span></div>
+        <h3><a href="https://www.phoronix.com/news/systemd-263" target="_blank" rel="noopener noreferrer">systemd 263リリース、初のRustコード導入</a></h3>
+        <p>Linuxの初期化システムであるsystemdの安定版でプログラムの一部にRust言語を用いた開発が可能になりました。</p>
+      </article>
+      <article class="pick-card">
+        <div class="pick-meta"><span>ITmedia AI+</span> &middot; <span>2026-12-18</span></div>
+        <h3><a href="https://www.itmedia.co.jp/news/article/2612/18/2000004168/" target="_blank" rel="noopener noreferrer">Claude、ほぼ全てのPCアプリに音声入力できる「クイック入力」追加</a></h3>
+        <p>デスクトップ版Claudeに、ほぼ全てのPCアプリやWebサイトで音声入力や文章編集ができるベータ版機能が追加されました。</p>
+      </article>
+      <article class="pick-card">
+        <div class="pick-meta"><span>ITmedia AI+</span> &middot; <span>2026-12-17</span></div>
+        <h3><a href="https://www.itmedia.co.jp/aiplus/article/2612/17/2000004108/" target="_blank" rel="noopener noreferrer">「Claude for Outlook」正式提供開始</a></h3>
+        <p>MicrosoftのOutlook上でClaudeを利用できるようになり、主要なMicrosoft Office製品群への連携が出そろいました。</p>
+      </article>
+      <article class="pick-card">
+        <div class="pick-meta"><span>Publickey</span> &middot; <span>2026-12-17</span></div>
+        <h3><a href="https://www.publickey1.jp/blog/26/hashicorphcp_terraform.html" target="_blank" rel="noopener noreferrer">HashiCorpの「HCP Terraform」がサービス再開</a></h3>
+        <p>社内システムやクラウドへの外部侵入懸念に関する調査と検証が完了し、クラウドサービスおよびソフトウェア提供が再開されました。</p>
+      </article>
+  </div>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const saved = localStorage.getItem("daily-it-theme");
+      if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        root.setAttribute("data-theme", "dark");
+      }
+      const btn = document.getElementById("themeToggle");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          localStorage.setItem("daily-it-theme", next);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
