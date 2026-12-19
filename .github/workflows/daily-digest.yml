@@ -2,12 +2,12 @@ name: Daily IT News Digest
 
 on:
   schedule:
-    # 純 GitHub ネイティブ避峰三重スケジュール（UTC 22:00-00:00 混雑遅延を回避し 08:00 JST 前に配信）
+    # 純 GitHub ネイティブ避峰三重スケジュール（GitHub Actions の約3時間遅延を見込んで 07:30-08:00 JST 頃に配信）
     # 冪等ロック (data/delivery_state.json) により初回成功後の予備トリガーは即スキップされます
-    # UTC 20:17 = JST 05:17 (メイン) / UTC 21:43 = JST 06:43 (予備1) / UTC 22:53 = JST 07:53 (予備2)
-    - cron: "17 20 * * *"
-    - cron: "43 21 * * *"
-    - cron: "53 22 * * *"
+    # UTC 19:17 = JST 04:17 (メイン) / UTC 20:43 = JST 05:43 (予備1) / UTC 21:53 = JST 06:53 (予備2)
+    - cron: "17 19 * * *"
+    - cron: "43 20 * * *"
+    - cron: "53 21 * * *"
   workflow_dispatch:
     inputs:
       language:

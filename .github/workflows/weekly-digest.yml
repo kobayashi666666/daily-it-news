@@ -2,11 +2,11 @@ name: Weekly IT Trend Recap
 
 on:
   schedule:
-    # 純 GitHub ネイティブ避峰三重スケジュール（日曜 JST 06:17 メイン / 07:43 予備1 / 08:23 予備2）
+    # 純 GitHub ネイティブ避峰三重スケジュール（日曜 JST 05:17 メイン / 06:43 予備1 / 07:23 予備2）
     # 冪等ロック (data/delivery_state.json) により重複配信は一切発生しません
-    - cron: "17 21 * * 6"
-    - cron: "43 22 * * 6"
-    - cron: "23 23 * * 6"
+    - cron: "17 20 * * 6"
+    - cron: "43 21 * * 6"
+    - cron: "23 22 * * 6"
   workflow_dispatch:
     inputs:
       language:
