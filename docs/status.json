@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-18T23:42:34.124Z",
-  "dateSlug": "2026-12-19",
+  "updatedAt": "2026-12-19T22:16:20.490Z",
+  "dateSlug": "2026-12-20",
   "totalFeeds": 31,
   "healthyFeeds": 31,
   "failingFeeds": 0,
@@ -13,8 +13,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 319,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
+      "lastDurationMs": 397,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
       "lastError": null
     },
     {
@@ -25,8 +25,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 218,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
+      "lastDurationMs": 325,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
       "lastError": null
     },
     {
@@ -37,8 +37,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 951,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
+      "lastDurationMs": 1567,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
       "lastError": null
     },
     {
@@ -49,8 +49,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 3335,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
+      "lastDurationMs": 5410,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
       "lastError": null
     },
     {
@@ -61,8 +61,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 246,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
+      "lastDurationMs": 401,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
       "lastError": null
     },
     {
@@ -73,20 +73,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 715,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
-      "lastError": null
-    },
-    {
-      "name": "ITmedia AI+",
-      "category": "ai",
-      "region": "Japan",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 6,
-      "lastDurationMs": 749,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
+      "lastDurationMs": 834,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
       "lastError": null
     },
     {
@@ -97,32 +85,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 143,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
-      "lastError": null
-    },
-    {
-      "name": "LWN.net",
-      "category": "infra",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 6,
-      "lastDurationMs": 260,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
-      "lastError": null
-    },
-    {
-      "name": "OpenAI News",
-      "category": "ai",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 6,
-      "lastDurationMs": 196,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
+      "lastDurationMs": 134,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
       "lastError": null
     },
     {
@@ -133,8 +97,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 113,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
+      "lastDurationMs": 163,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
       "lastError": null
     },
     {
@@ -145,8 +109,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 425,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
+      "lastDurationMs": 837,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
       "lastError": null
     },
     {
@@ -157,8 +121,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 246,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
+      "lastDurationMs": 274,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
       "lastError": null
     },
     {
@@ -169,8 +133,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 262,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
+      "lastDurationMs": 284,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
       "lastError": null
     },
     {
@@ -181,8 +145,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 410,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
+      "lastDurationMs": 519,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
       "lastError": null
     },
     {
@@ -193,8 +157,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 225,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
+      "lastDurationMs": 105,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
       "lastError": null
     },
     {
@@ -205,44 +169,32 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 130,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
+      "lastDurationMs": 310,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
       "lastError": null
     },
     {
-      "name": "Red Hat Blog",
+      "name": "LWN.net",
       "category": "infra",
       "region": "Global",
       "healthy": true,
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 5,
-      "lastDurationMs": 631,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
+      "lastDurationMs": 317,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
       "lastError": null
     },
     {
-      "name": "Hugging Face Blog",
+      "name": "ITmedia AI+",
       "category": "ai",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 4,
-      "lastDurationMs": 209,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
-      "lastError": null
-    },
-    {
-      "name": "AWS Security Blog",
-      "category": "security",
-      "region": "Global",
+      "region": "Japan",
       "healthy": true,
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 3,
-      "lastDurationMs": 90,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
+      "lastDurationMs": 728,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
       "lastError": null
     },
     {
@@ -253,44 +205,20 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 2,
-      "lastDurationMs": 226,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
+      "lastDurationMs": 134,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
       "lastError": null
     },
     {
-      "name": "CNCF Blog",
-      "category": "infra",
+      "name": "AWS Security Blog",
+      "category": "security",
       "region": "Global",
       "healthy": true,
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 2,
-      "lastDurationMs": 459,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
-      "lastError": null
-    },
-    {
-      "name": "GitHub Blog",
-      "category": "dev",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 2,
-      "lastDurationMs": 309,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
-      "lastError": null
-    },
-    {
-      "name": "InfoQ Japan",
-      "category": "infra",
-      "region": "Japan",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 2,
-      "lastDurationMs": 462,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
+      "lastDurationMs": 110,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
       "lastError": null
     },
     {
@@ -301,8 +229,32 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 1,
-      "lastDurationMs": 99,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
+      "lastDurationMs": 263,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
+      "lastError": null
+    },
+    {
+      "name": "CNCF Blog",
+      "category": "infra",
+      "region": "Global",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 1,
+      "lastDurationMs": 341,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
+      "lastError": null
+    },
+    {
+      "name": "GitHub Blog",
+      "category": "dev",
+      "region": "Global",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 1,
+      "lastDurationMs": 421,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
       "lastError": null
     },
     {
@@ -313,20 +265,20 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 1,
-      "lastDurationMs": 479,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
+      "lastDurationMs": 545,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
       "lastError": null
     },
     {
-      "name": "Publickey",
-      "category": "cloud",
-      "region": "Japan",
+      "name": "OpenAI News",
+      "category": "ai",
+      "region": "Global",
       "healthy": true,
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 1,
-      "lastDurationMs": 353,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
+      "lastDurationMs": 217,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
       "lastError": null
     },
     {
@@ -337,8 +289,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 330,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
+      "lastDurationMs": 411,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
       "lastError": null
     },
     {
@@ -349,8 +301,32 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 278,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
+      "lastDurationMs": 284,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
+      "lastError": null
+    },
+    {
+      "name": "Hugging Face Blog",
+      "category": "ai",
+      "region": "Global",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 0,
+      "lastDurationMs": 118,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
+      "lastError": null
+    },
+    {
+      "name": "InfoQ Japan",
+      "category": "infra",
+      "region": "Japan",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 0,
+      "lastDurationMs": 437,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
       "lastError": null
     },
     {
@@ -361,8 +337,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 1025,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
+      "lastDurationMs": 1153,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
       "lastError": null
     },
     {
@@ -373,8 +349,32 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 177,
-      "lastCheckedAt": "2026-12-18T23:42:26.339Z",
+      "lastDurationMs": 285,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
+      "lastError": null
+    },
+    {
+      "name": "Publickey",
+      "category": "cloud",
+      "region": "Japan",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 0,
+      "lastDurationMs": 303,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
+      "lastError": null
+    },
+    {
+      "name": "Red Hat Blog",
+      "category": "infra",
+      "region": "Global",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 0,
+      "lastDurationMs": 426,
+      "lastCheckedAt": "2026-12-19T22:16:03.439Z",
       "lastError": null
     }
   ]
