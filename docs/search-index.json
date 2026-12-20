@@ -1,185 +1,343 @@
 [
   {
-    "date": "2026-12-20",
+    "date": "2026-12-21",
     "category": "bigtech",
     "source": "TechCrunch",
     "region": "Global",
-    "title": "FAA内部告発者が指摘、AIシステムの導入により航空管制官が「混乱とフラストレーション」を感じている現状",
-    "originalTitle": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
-    "summary": "連邦航空局（FAA）の航空管制官が、SMARTと呼ばれるAIツールの性急な導入により、現場のオペレーションに混乱が生じていると警鐘を鳴らしています。",
-    "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+    "title": "米上院が新たな半導体輸出規制法案を可決",
+    "originalTitle": "US Senate passes new chip export controls",
+    "summary": "中国の先進的なAIチップへのアクセスを制限・管理するため、米国上院が新たな半導体の輸出規制措置を可決しました。",
+    "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
     "watchlist": []
   },
   {
-    "date": "2026-12-20",
-    "category": "cloud",
-    "source": "AWS What's New",
+    "date": "2026-12-21",
+    "category": "bigtech",
+    "source": "TechCrunch",
     "region": "Global",
-    "title": "Amazon Aurora DSQLが3アクティブのマルチリージョンクラスターピーリングをサポート",
-    "originalTitle": "Amazon Aurora DSQL now supports three-active multi-Region cluster peering",
-    "summary": "Amazon Aurora DSQLが複数リージョン間でのクラスターピーリングに対応しました。3つのピアリングされたリージョンそれぞれが独自のEndpointとデータの完全なコピーを持ち、可用性が向上します。",
-    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-three-active-multi-region-cluster-peering/",
+    "title": "映画『Dune』の監督が「映画内にAIは使用していない」と明言",
+    "originalTitle": "‘Dune’ director says ‘there’s no AI in the film’",
+    "summary": "近年のAI活用が進む映画業界において、大作映画の監督が制作プロセスでAIを使用していないことを改めて明言し、話題となっています。",
+    "url": "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/",
     "watchlist": []
+  },
+  {
+    "date": "2026-12-21",
+    "category": "bigtech",
+    "source": "ITmedia NEWS",
+    "region": "Japan",
+    "title": "ファミマのネットプリントアプリ関連サーバに不正アクセス、印刷情報36万件漏洩の恐れ",
+    "originalTitle": "ファミマのネットプリントから印刷情報36万件漏えいか アプリ関連サーバに不正アクセス",
+    "summary": "ファミリーマートのネットワークプリントサービスにおいて、アプリ関連サーバーへの不正アクセスが発生し、登録された印刷情報約36万件が流出した可能性があることが分かりました。",
+    "url": "https://www.itmedia.co.jp/news/article/2612/21/2000004202/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-21",
+    "category": "dev",
+    "source": "Qiita Popular",
+    "region": "Japan",
+    "title": "GitHub Copilot Code ReviewがGA：AdaptiveやMaxの費用、30%オフ、規定値変更、重大度フィルターの導入",
+    "originalTitle": "Copilot code review が GA：Adaptive / Max の費用、30% オフ、1/14 の既定値変更、重大度フィルター",
+    "summary": "GitHub Copilotを活用したコードレビュー機能が一般提供（GA）開始され、料金プランの改定や新機能、設定の既定値変更について詳しく解説されています。",
+    "url": "https://qiita.com/shahin0809/items/77113e4d4123c4375dba?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-21",
+    "category": "security",
+    "source": "BleepingComputer",
+    "region": "Global",
+    "title": "コナミのオンラインストアで不正アクセス、2003年からの最大224万件のアカウント情報に影響か",
+    "originalTitle": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
+    "summary": "コナミグループのオンラインストア「Konami Style」のシステムに対してハッカーがアクセスし、古い時期からのアカウントデータが閲覧された可能性があることが公表されました。",
+    "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-21",
+    "category": "infra",
+    "source": "LWN.net",
+    "region": "Global",
+    "title": "Linux 7.4カーネルがリリース",
+    "originalTitle": "The 7.4 kernel has been released",
+    "summary": "リーナス・トーバルズ氏によりLinux 7.4がリリースされました。記録的な規模のコミットを含み、大きな節目となるリリースを締めくくる大型アップデートとなっています。",
+    "url": "https://lwn.net/Articles/1115143/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-21",
+    "category": "cloud",
+    "source": "Publickey",
+    "region": "Japan",
+    "title": "IPA、年末年始の長期休暇に向けセキュリティ対策の徹底を要請：経営者らに対応方針の事前準備を警鐘",
+    "originalTitle": "IPA、年末年始の長期休暇期間におけるセキュリティ対策について「対応方針や手順をあらかじめ定めるよう準備を」、企業の経営者らに警鐘",
+    "summary": "相次ぐサイバー攻撃や情報漏洩の深刻化を受け、IPAが企業経営者に対して長期休暇期間中のセキュリティ対策や対応手順をあらかじめ準備するよう強く呼びかけています。",
+    "url": "https://www.publickey1.jp/blog/26/ipa_2.html",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-21",
+    "category": "cloud",
+    "source": "Publickey",
+    "region": "Japan",
+    "title": "「State of JavaScript 2026」発表：AIがコードを書く時代にフレームワークを選択する意味とは",
+    "originalTitle": "「State of Java Script 2026」発表。AIがコーディングする時代にフレームワークを選択する意味が薄れてきたのか？",
+    "summary": "JavaScript関連の大規模アンケート結果が公開され、AIコーディングが普及する現代における技術選択やフレームワークの意義についての変化がうかがえます。",
+    "url": "https://www.publickey1.jp/blog/26/state_of_java_script_2026ai.html",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-21",
+    "category": "cloud",
+    "source": "Google Cloud Blog",
+    "region": "Global",
+    "title": "エアギャップ環境でコードを書きクラウドスピードで出荷：Google Distributed Cloud上のGoogle Antigravityによる高セキュリティ開発体験",
+    "originalTitle": "Code behind the air gap, ship at cloud speed: High-side DevX with Google Antigravity on Google Distributed Cloud",
+    "summary": "Google Distributed Cloudを活用し、高度なセキュリティ環境（ハイサイド）でありながらクラウドと同等の迅速な開発・デプロイを実現するアプローチを紹介しています。",
+    "url": "https://cloud.google.com/blog/topics/hybrid-cloud/high-side-devx-with-antigravity-on-google-distributed-cloud/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-21",
+    "category": "cloud",
+    "source": "Google Cloud Blog",
+    "region": "Global",
+    "title": "クラウドでビルドしエアギャップ環境へ展開：GDC Sandboxによる高速な開発体験",
+    "originalTitle": "Build in the cloud, ship behind the air gap: Cloud-speed DevX with GDC Sandbox",
+    "summary": "ハイブリッドおよびマルチクラウド環境において、セキュアな閉域網を意識しつつクラウドスピードで開発を進めるためのGDC Sandboxについて解説しています。",
+    "url": "https://cloud.google.com/blog/topics/hybrid-cloud/develop-for-behind-the-air-gap-with-gdc-sandbox/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-21",
+    "category": "ai",
+    "source": "The Verge AI",
+    "region": "Global",
+    "title": "AIの進化が加速した一方で、反発も強まった2026年を振り返る",
+    "originalTitle": "The year AI got better, and the backlash got worse",
+    "summary": "今年1年のAI技術の進化と、それに対する社会的・技術的な反発や議論の広がりについて多角的に振り返っています。",
+    "url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-21",
+    "category": "ai",
+    "source": "ITmedia AI+",
+    "region": "Japan",
+    "title": "Google DeepMindのAI安全性研究責任者が退社、「AI版チェルノブイリ」を警告し開発の減速を訴え",
+    "originalTitle": "Google DeepMindのAI安全性研究責任者が退社 「AI版チェルノブイリ」を警告、開発の減速訴え",
+    "summary": "内部動作解明チームを率いていた責任者が、高度化に安全性研究が追いついていないと指摘し退社しました。AIリスク評価組織への参加を通じ、業界全体の開発ペースの減速を訴えています。",
+    "url": "https://www.itmedia.co.jp/news/article/2612/20/2000004210/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-21",
+    "category": "bigtech",
+    "source": "Impress Watch",
+    "region": "Japan",
+    "title": "ChatGPTが「聞く・話す・見る」を同時に対応、新音声モデル「GPT-Live-1.2」提供開始",
+    "originalTitle": "ChatGPTが「聞く・話す・見る」を同時に対応 新音声モデル「GPT‑Live‑1.2」",
+    "summary": "OpenAIが提供を開始した「GPT-Live-1.2」は、これまで以上に自然な音声で対話できるモデルであり、有料プランやビジネス向けアカウントでデフォルトの音声モデルとなります。",
+    "url": "https://www.watch.impress.co.jp/docs/news/2166316.html",
+    "watchlist": [
+      "OpenAI"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "category": "dev",
+    "source": "Qiita Popular",
+    "region": "Japan",
+    "title": "Oracle AI Databaseとマルチクラウド：3つの認定試験で比較したクラウドとの接続方法",
+    "originalTitle": "【Oracle AI Database@マルチクラウド】3つの認定で比較したクラウドとの繋ぎ方",
+    "summary": "AWSやAzure環境におけるOracle AI Databaseの接続方法や、マルチクラウド環境での設計時に迷いやすいポイントを資格試験の知識を交えて解説しています。",
+    "url": "https://qiita.com/KyoyaNishida/items/ba8cb9222d6af6dfed5f?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
+    "watchlist": [
+      "AWS"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "category": "dev",
+    "source": "Qiita Popular",
+    "region": "Japan",
+    "title": "Google CloudとAWSの感覚の違い：プロジェクト・API・VPC・IAMの違い早見表",
+    "originalTitle": "【Google Cloud】AWSの感覚で触るとずれる！プロジェクト・API・VPC・IAMの違い早見表",
+    "summary": "AWSの知識をベースにGoogle Cloudを触る際につまずきやすいポイントを整理し、サービスや概念の違いを分かりやすく解説した記事です。",
+    "url": "https://qiita.com/KyoyaNishida/items/12528d550cf92a24f678?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
+    "watchlist": [
+      "AWS"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "category": "dev",
+    "source": "Hacker News (Top)",
+    "region": "Global",
+    "title": "Geminiのチャットタイトルのライブフィードを取得した事例",
+    "originalTitle": "I Got a Live Feed of Everyone's Gemini Chat Titles",
+    "summary": "セキュリティや挙動の検証に関する興味深いハック事例として、Geminiのチャットタイトルフィードに関する調査レポートが共有されています。",
+    "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+    "watchlist": [
+      "Gemini"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "category": "dev",
+    "source": "GitHub Trending",
+    "region": "Global",
+    "title": "jcode: Rust製的高性能コーディングエージェントハーネス",
+    "originalTitle": "1jehuang/jcode (+180 stars today)",
+    "summary": "複雑なマルチエージェント開発ワークフローを効率的に実行するために設計された、高パフォーマンスなRust製コーディングエージェントツールです。",
+    "url": "https://github.com/1jehuang/jcode",
+    "watchlist": [
+      "Agent"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "category": "dev",
+    "source": "GitHub Trending",
+    "region": "Global",
+    "title": "AG-UI: エージェントとユーザーの対話プロトコル（フロントエンドにAIエージェントを統合）",
+    "originalTitle": "ag-ui-protocol/ag-ui (+91 stars today)",
+    "summary": "フロントエンドアプリケーションにAIエージェントを組み込むためのTypeScript製プロトコル「AG-UI」がGitHubで注目を集めています。",
+    "url": "https://github.com/ag-ui-protocol/ag-ui",
+    "watchlist": [
+      "Agent"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "category": "infra",
+    "source": "Phoronix",
+    "region": "Global",
+    "title": "FUSEがLinux 7.5に向けてアトミックオープン機能を追加",
+    "originalTitle": "FUSE Bringing Atomic Open To Linux 7.5",
+    "summary": "ユーザー空間ファイルシステムの実装をさらに改善するため、Linux 7.5向けにFUSEの変更が提出され、主な目玉としてアトミックオープンサポートが追加されます。",
+    "url": "https://www.phoronix.com/news/Linux-7.5-FUSE",
+    "watchlist": [
+      "Linux"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "category": "infra",
+    "source": "Phoronix",
+    "region": "Global",
+    "title": "KSMBDがLinux 7.5向けに大幅なパフォーマンス向上をもたらす",
+    "originalTitle": "KSMBD Brings Some Very Nice Performance Improvements For Linux 7.5",
+    "summary": "Linuxカーネル内のSMB/CIFSサーバー実装であるKSMBDについて、新年リリース予定のLinux 7.5に向けた性能最適化が行われています。",
+    "url": "https://www.phoronix.com/news/Linux-7.5-KSMBD",
+    "watchlist": [
+      "Linux"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "category": "infra",
+    "source": "Phoronix",
+    "region": "Global",
+    "title": "CXL 3.0のバック無効化「BI」およびHDM-DB機能がLinux 7.5に向けて準備完了",
+    "originalTitle": "CXL 3.0's Back-Invalidate \"BI\" & HDM-DB Features Ready For Linux 7.5",
+    "summary": "次期Linux 7.5のマージウィンドウに向けて、Compute Express Linkサブシステムの最新アップデートとしてCXL 3.0のバック無効化サポートなどが提出されました。",
+    "url": "https://www.phoronix.com/news/CXL-3.0-Back-Invalidate-Linux",
+    "watchlist": [
+      "Linux"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "category": "infra",
+    "source": "Phoronix",
+    "region": "Global",
+    "title": "Linux 7.4安定版がリリース、パフォーマンス向上とAMD HDMI 2.1標準対応、新ハードウェアをサポート",
+    "originalTitle": "Linux 7.4 Released With Greater Performance, AMD HDMI 2.1 By Default & New Hardware",
+    "summary": "2026年最後となるLinux安定版カーネルがリリースされました。多くの非マージコミットを含み、パフォーマンスの改善や新ハードウェアへの対応が行われています。",
+    "url": "https://www.phoronix.com/news/Linux-7.4-Released",
+    "watchlist": [
+      "Linux"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "category": "ai",
+    "source": "ITmedia AI+",
+    "region": "Japan",
+    "title": "Anthropic、「Claude」によるLLM研究を制限へ：安全対策を巡る競争阻害の批判も",
+    "originalTitle": "Anthropic、「Claude」によるLLM研究を制限へ 「安全対策」を巡り競争阻害との批判も",
+    "summary": "Anthropicは次期Claude OpusでLLMの事前学習に関する研究を制限すると発表しました。安全確保を理由とする一方、業界からは反競争的だという懸念の声も上がっています。",
+    "url": "https://www.itmedia.co.jp/news/article/2612/20/2000004209/",
+    "watchlist": [
+      "LLM",
+      "Claude"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "category": "ai",
+    "source": "ITmedia AI+",
+    "region": "Japan",
+    "title": "情シス注目のAIアップデートまとめ：Google WorkspaceやOpenAIの最新動向",
+    "originalTitle": "「待ち時間と設定地獄」がちょっと減る、情シス注目のAIアップデートまとめ",
+    "summary": "Google Workspaceの開発AI統合やOpenAIの最新発表、Microsoft 365 Copilotの拡張機能など、情シス担当者が押さえるべき直近の重要ニュースを整理しています。",
+    "url": "https://kn.itmedia.co.jp/kn/article/2612/21/2000004194/",
+    "watchlist": [
+      "OpenAI"
+    ]
   },
   {
     "date": "2026-12-20",
     "category": "ai",
     "source": "ITmedia AI+",
     "region": "Japan",
-    "title": "AI時代に必要なのは“スクショ力”だった 横スクロールもできる「FMV Mouse X」で見直すマウスの役割",
-    "originalTitle": "AI時代に必要なのは“スクショ力”だった 横スクロールもできる「FMV Mouse X」で見直すマウスの役割",
-    "summary": "AIへ画面を直接見せて質問する機会が増える中、操作性と機動性に優れたコンパクトなマウス「FMV Mouse X」がAI活用のワークフローにおいて注目を集めています。",
-    "url": "https://www.itmedia.co.jp/news/article/2612/19/2000004164/",
-    "watchlist": []
+    "title": "OpenAI、「GPT-Live-1.2」発表 見る、聞く、話すを同時に処理 「dot」との音声通話にも採用",
+    "originalTitle": "OpenAI、「GPT-Live-1.2」発表 見る、聞く、話すを同時に処理 「dot」との音声通話にも採用",
+    "summary": "OpenAIは、聞き取りと発話に加え、リアルタイムの映像認識も同時に行う全二重音声AIモデル「GPT-Live-1.2」を発表しました。ChatGPTの有料プラン向けに順次提供され、カメラ映像や画面共有を通じた自然な会話が可能になります。",
+    "url": "https://www.itmedia.co.jp/news/article/2612/19/2000004206/",
+    "watchlist": [
+      "OpenAI"
+    ]
   },
   {
     "date": "2026-12-20",
     "category": "bigtech",
     "source": "Impress Watch",
     "region": "Japan",
-    "title": "ChatGPTがパソコンを操作する新UI「Skydive」がWindowsに対応",
-    "originalTitle": "ChatGPTがパソコン操作する新UI「Skydive」がWindowsに対応",
-    "summary": "OpenAIは、音声でコンピューターを操作できる新しいインターフェース「Skydive」を、Windows向けのChatGPTデスクトップアプリでも利用可能にしました。",
-    "url": "https://www.watch.impress.co.jp/docs/news/2166314.html",
+    "title": "グーグル、軽量で高速なAIモデル「Gemini ヘリウム」無料版にも展開",
+    "originalTitle": "グーグル、軽量で高速なAIモデル「Gemini ヘリウム」 無料版にも展開",
+    "summary": "GoogleはGemini 4シリーズで最も軽量かつ高速なAIモデル「Gemini Helium」の提供を開始しました。Geminiアプリの全ユーザーが利用できるほか、ビジネス向けプランやAPIなどにも順次展開されます。",
+    "url": "https://www.watch.impress.co.jp/docs/news/2166268.html",
     "watchlist": [
-      "OpenAI"
+      "Gemini"
     ]
   },
   {
     "date": "2026-12-20",
-    "category": "dev",
-    "source": "Qiita Popular",
-    "region": "Japan",
-    "title": "Jevで、Claude Codeを10倍パワーアップさせる！",
-    "originalTitle": "Jevで、Claude Codeを10倍パワーアップさせる！",
-    "summary": "開発現場におけるAIコーディングアシスタント「Claude Code」をさらに活用するための具体的なツール連携や、効率的なプロンプト運用のノウハウが紹介されています。",
-    "url": "https://qiita.com/ryosuke_ohori/items/e014a36a627553748e95?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
-    "watchlist": [
-      "Claude"
-    ]
-  },
-  {
-    "date": "2026-12-20",
-    "category": "dev",
-    "source": "Zenn",
-    "region": "Japan",
-    "title": "Ceph から学ぶストレージ入門",
-    "originalTitle": "Ceph から学ぶストレージ入門",
-    "summary": "AWS等のマネージドストレージの裏側でデータを複製し、障害から復旧させる仕組みについて、分散ストレージOSSであるCephのアーキテクチャを交えて解説する技術記事です。",
-    "url": "https://zenn.dev/r4ynode/articles/ceph-storage-intro",
+    "category": "cloud",
+    "source": "AWS What's New",
+    "region": "Global",
+    "title": "Amazon EC2 G7 インスタンスが追加のリージョンで利用可能に",
+    "originalTitle": "Amazon EC2 G7 instances now available in additional Regions",
+    "summary": "NVIDIA RTX PRO 4500 Blackwell Server Edition GPUを搭載したAmazon EC2 G7インスタンスが、新たにAWSイスラエル（テルアビブ）およびアジアパシフィック（ソウル）などのリージョンで利用できるようになりました。",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-additional-regions/",
     "watchlist": [
       "AWS"
     ]
   },
   {
     "date": "2026-12-20",
-    "category": "dev",
-    "source": "Hacker News (Top)",
+    "category": "cloud",
+    "source": "Google Cloud Blog",
     "region": "Global",
-    "title": "バイオ・医療系研究者からの報告：Opus 5.5が「生物学関連」のコード作成を拒否する問題",
-    "originalTitle": "Tell HN: Opus 5.5 refuses to work on any \"biology-adjacent\" code",
-    "summary": "生医学研究のポストドクターが、ヒト血細胞の計算解析や深層学習モデルの訓練において、Claudeの特定のモデルが生物学に関連するコードの処理を拒否する挙動について議論を提起しています。",
-    "url": "https://news.ycombinator.com/item?id=50968353",
+    "title": "Google Cloudの現場エンジニアがリアルタイムエージェント評価で本番の課題を迅速に修正した方法",
+    "originalTitle": "How our field engineers fixed production issues faster with real-time agent evaluation",
+    "summary": "マルチステップの会話型エージェントを本番運用する際、モデルの挙動がブランドガイドラインから逸脱したり不適切な応答をする問題に対し、リアルタイム評価を用いて迅速に対処する手法が解説されています。",
+    "url": "https://cloud.google.com/blog/topics/consulting/fix-production-issues-faster-with-real-time-agent-evaluation/",
     "watchlist": [
-      "Claude",
-      "OpenAI"
-    ]
-  },
-  {
-    "date": "2026-12-20",
-    "category": "dev",
-    "source": "GitHub Trending",
-    "region": "Global",
-    "title": "HiveForensics-AI/knolo-core：AIエージェント間の知識共有オープンフレームワーク",
-    "originalTitle": "HiveForensics-AI/knolo-core (+12 stars today)",
-    "summary": "AIエージェント同士が知識を共有するためのオープンフレームワークです。知識をポータブルで検証可能なナレッジイメージにパックし、MCPを通じてローカルにマウントして利用できます。",
-    "url": "https://github.com/HiveForensics-AI/knolo-core",
-    "watchlist": [
-      "MCP"
-    ]
-  },
-  {
-    "date": "2026-12-20",
-    "category": "dev",
-    "source": "GitHub Trending",
-    "region": "Global",
-    "title": "sickn33/agentic-awesome-skills：AIエージェント向けの再利用可能なスキル集",
-    "originalTitle": "sickn33/agentic-awesome-skills (+83 stars today)",
-    "summary": "Claude Code、Codex、Cursor、Gemini CLIなどで利用できる3,823以上の再利用可能なAIエージェント向けスキルを提供するリポジトリです。ローカルカタログのディスカバリーやプランプレビュー機能などを備えています。",
-    "url": "https://github.com/sickn33/agentic-awesome-skills",
-    "watchlist": [
-      "Gemini",
-      "Claude",
-      "Agent",
-      "MCP",
-      "Skills"
-    ]
-  },
-  {
-    "date": "2026-12-20",
-    "category": "security",
-    "source": "AWS Security Blog",
-    "region": "Global",
-    "title": "AWS環境におけるARTEX AIエージェントの活動を検知・防御する方法",
-    "originalTitle": "How to detect and defend against ARTEX AI agent activity in your AWS environment",
-    "summary": "国家支援型や金銭目的のグループなどの脅威アクターが、AIオーケストレーターを利用して自動化された侵入や攻撃を行う新しい動向と、その対策についてAWSセキュリティチームが解説しています。",
-    "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/",
-    "watchlist": [
-      "AWS",
       "Agent"
-    ]
-  },
-  {
-    "date": "2026-12-20",
-    "category": "security",
-    "source": "The Hacker News",
-    "region": "Global",
-    "title": "ハッカーがLinuxホスティングサーバーを脅かすAcronisバックアッププラグインの2つの脆弱性を悪用",
-    "originalTitle": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
-    "summary": "米CISAは、cPanel向けAcronisバックアッププラグインに影響を与える深刻度の高い2つのセキュリティ脆弱性が実際に悪用されているとして注意を呼びかけています。",
-    "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
-    "watchlist": [
-      "Linux"
-    ]
-  },
-  {
-    "date": "2026-12-20",
-    "category": "security",
-    "source": "The Hacker News",
-    "region": "Global",
-    "title": "Google、マルチパスTCPを使用せずにLinuxカーネルの致命的脆弱性をトリガーする新しい方法を発見",
-    "originalTitle": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
-    "summary": "Google Project Zeroの研究者であるJann Horn氏が、通常の単一TCP接続を介してLinuxカーネルのTCPコード内の重大な欠陥を突くテスト結果を公開しました。",
-    "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
-    "watchlist": [
-      "Linux"
-    ]
-  },
-  {
-    "date": "2026-12-20",
-    "category": "security",
-    "source": "BleepingComputer",
-    "region": "Global",
-    "title": "OpenAI CodexやClaude CodeのGitHub Issuesを狙った偽の修正プログラムによるマルウェア拡散",
-    "originalTitle": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
-    "summary": "GitHubのバグ報告に対し、攻撃者がマルウェアをインストールするPowerShellコマンドを実行させる巧妙な偽の修正案を返信する事例が確認されています。",
-    "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
-    "watchlist": [
-      "Claude",
-      "OpenAI"
-    ]
-  },
-  {
-    "date": "2026-12-20",
-    "category": "infra",
-    "source": "Kubernetes Blog",
-    "region": "Global",
-    "title": "Kubernetes v1.38：ボリュームファイルのファイル所有者を設定するより良い方法",
-    "originalTitle": "Kubernetes v1.38: A Better Way to Configure File Owner of Volume Files",
-    "summary": "Kubernetes v1.38のリリースに伴い、ConfigMap、Secret、DownwardAPI、Projectedボリュームのファイルユーザー所有権（UID）フィールドがベータ版に昇格しました。",
-    "url": "https://kubernetes.io/blog/2026/12/18/kubernetes-v1-38-atomic-write-volume-user-fields-beta/",
-    "watchlist": [
-      "Kubernetes"
     ]
   },
   {
@@ -187,10 +345,10 @@
     "category": "infra",
     "source": "Phoronix",
     "region": "Global",
-    "title": "Linux 7.5 で Btrfs のさらなるパフォーマンス向上が準備完了",
-    "originalTitle": "Btrfs Ready With More Performance Enhancements In Linux 7.5",
-    "summary": "アップストリームのLinuxカーネルにおいて、Btrfsファイルシステムのパフォーマンス改善がさらに進められており、次期Linux 7.5のマージウインドウで多くの機能強化が予定されています。",
-    "url": "https://www.phoronix.com/news/Linux-7.5-Btrfs",
+    "title": "リーナス・トーバルズ、投機的実行ヘルパーを調整し「無能なコンパイラを批判」",
+    "originalTitle": "Torvalds Adjusts His Speculative Helpers: \"Pointing Fingers At Incompetent Compilers\"",
+    "summary": "Linuxカーネルのメンテナーであるリーナス・トーバルズ氏が、CPUの投機的実行に関する問題を回避するための新しいカーネルヘルパーコードを調整し、コンパイラの挙動に関する改善を行いました。",
+    "url": "https://www.phoronix.com/news/Torvalds-Fixes-Speculative-Help",
     "watchlist": [
       "Linux"
     ]
@@ -213,38 +371,149 @@
     "category": "infra",
     "source": "Phoronix",
     "region": "Global",
-    "title": "リーナス・トーバルズ、投機的実行ヘルパーを調整し「無能なコンパイラを批判」",
-    "originalTitle": "Torvalds Adjusts His Speculative Helpers: \"Pointing Fingers At Incompetent Compilers\"",
-    "summary": "Linuxカーネルのメンテナーであるリーナス・トーバルズ氏が、CPUの投機的実行に関する問題を回避するための新しいカーネルヘルパーコードを調整し、コンパイラの挙動に関する改善を行いました。",
-    "url": "https://www.phoronix.com/news/Torvalds-Fixes-Speculative-Help",
+    "title": "Linux 7.5 で Btrfs のさらなるパフォーマンス向上が準備完了",
+    "originalTitle": "Btrfs Ready With More Performance Enhancements In Linux 7.5",
+    "summary": "アップストリームのLinuxカーネルにおいて、Btrfsファイルシステムのパフォーマンス改善がさらに進められており、次期Linux 7.5のマージウインドウで多くの機能強化が予定されています。",
+    "url": "https://www.phoronix.com/news/Linux-7.5-Btrfs",
     "watchlist": [
       "Linux"
     ]
   },
   {
     "date": "2026-12-20",
-    "category": "cloud",
-    "source": "Google Cloud Blog",
+    "category": "infra",
+    "source": "Kubernetes Blog",
     "region": "Global",
-    "title": "Google Cloudの現場エンジニアがリアルタイムエージェント評価で本番の課題を迅速に修正した方法",
-    "originalTitle": "How our field engineers fixed production issues faster with real-time agent evaluation",
-    "summary": "マルチステップの会話型エージェントを本番運用する際、モデルの挙動がブランドガイドラインから逸脱したり不適切な応答をする問題に対し、リアルタイム評価を用いて迅速に対処する手法が解説されています。",
-    "url": "https://cloud.google.com/blog/topics/consulting/fix-production-issues-faster-with-real-time-agent-evaluation/",
+    "title": "Kubernetes v1.38：ボリュームファイルのファイル所有者を設定するより良い方法",
+    "originalTitle": "Kubernetes v1.38: A Better Way to Configure File Owner of Volume Files",
+    "summary": "Kubernetes v1.38のリリースに伴い、ConfigMap、Secret、DownwardAPI、Projectedボリュームのファイルユーザー所有権（UID）フィールドがベータ版に昇格しました。",
+    "url": "https://kubernetes.io/blog/2026/12/18/kubernetes-v1-38-atomic-write-volume-user-fields-beta/",
     "watchlist": [
+      "Kubernetes"
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "category": "security",
+    "source": "BleepingComputer",
+    "region": "Global",
+    "title": "OpenAI CodexやClaude CodeのGitHub Issuesを狙った偽の修正プログラムによるマルウェア拡散",
+    "originalTitle": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
+    "summary": "GitHubのバグ報告に対し、攻撃者がマルウェアをインストールするPowerShellコマンドを実行させる巧妙な偽の修正案を返信する事例が確認されています。",
+    "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+    "watchlist": [
+      "Claude",
+      "OpenAI"
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "category": "security",
+    "source": "The Hacker News",
+    "region": "Global",
+    "title": "Google、マルチパスTCPを使用せずにLinuxカーネルの致命的脆弱性をトリガーする新しい方法を発見",
+    "originalTitle": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+    "summary": "Google Project Zeroの研究者であるJann Horn氏が、通常の単一TCP接続を介してLinuxカーネルのTCPコード内の重大な欠陥を突くテスト結果を公開しました。",
+    "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+    "watchlist": [
+      "Linux"
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "category": "security",
+    "source": "The Hacker News",
+    "region": "Global",
+    "title": "ハッカーがLinuxホスティングサーバーを脅かすAcronisバックアッププラグインの2つの脆弱性を悪用",
+    "originalTitle": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
+    "summary": "米CISAは、cPanel向けAcronisバックアッププラグインに影響を与える深刻度の高い2つのセキュリティ脆弱性が実際に悪用されているとして注意を呼びかけています。",
+    "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
+    "watchlist": [
+      "Linux"
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "category": "security",
+    "source": "AWS Security Blog",
+    "region": "Global",
+    "title": "AWS環境におけるARTEX AIエージェントの活動を検知・防御する方法",
+    "originalTitle": "How to detect and defend against ARTEX AI agent activity in your AWS environment",
+    "summary": "国家支援型や金銭目的のグループなどの脅威アクターが、AIオーケストレーターを利用して自動化された侵入や攻撃を行う新しい動向と、その対策についてAWSセキュリティチームが解説しています。",
+    "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/",
+    "watchlist": [
+      "AWS",
       "Agent"
     ]
   },
   {
     "date": "2026-12-20",
-    "category": "cloud",
-    "source": "AWS What's New",
+    "category": "dev",
+    "source": "GitHub Trending",
     "region": "Global",
-    "title": "Amazon EC2 G7 インスタンスが追加のリージョンで利用可能に",
-    "originalTitle": "Amazon EC2 G7 instances now available in additional Regions",
-    "summary": "NVIDIA RTX PRO 4500 Blackwell Server Edition GPUを搭載したAmazon EC2 G7インスタンスが、新たにAWSイスラエル（テルアビブ）およびアジアパシフィック（ソウル）などのリージョンで利用できるようになりました。",
-    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-additional-regions/",
+    "title": "sickn33/agentic-awesome-skills：AIエージェント向けの再利用可能なスキル集",
+    "originalTitle": "sickn33/agentic-awesome-skills (+83 stars today)",
+    "summary": "Claude Code、Codex、Cursor、Gemini CLIなどで利用できる3,823以上の再利用可能なAIエージェント向けスキルを提供するリポジトリです。ローカルカタログのディスカバリーやプランプレビュー機能などを備えています。",
+    "url": "https://github.com/sickn33/agentic-awesome-skills",
+    "watchlist": [
+      "Gemini",
+      "Claude",
+      "Agent",
+      "MCP",
+      "Skills"
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "category": "dev",
+    "source": "GitHub Trending",
+    "region": "Global",
+    "title": "HiveForensics-AI/knolo-core：AIエージェント間の知識共有オープンフレームワーク",
+    "originalTitle": "HiveForensics-AI/knolo-core (+12 stars today)",
+    "summary": "AIエージェント同士が知識を共有するためのオープンフレームワークです。知識をポータブルで検証可能なナレッジイメージにパックし、MCPを通じてローカルにマウントして利用できます。",
+    "url": "https://github.com/HiveForensics-AI/knolo-core",
+    "watchlist": [
+      "MCP"
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "category": "dev",
+    "source": "Hacker News (Top)",
+    "region": "Global",
+    "title": "バイオ・医療系研究者からの報告：Opus 5.5が「生物学関連」のコード作成を拒否する問題",
+    "originalTitle": "Tell HN: Opus 5.5 refuses to work on any \"biology-adjacent\" code",
+    "summary": "生医学研究のポストドクターが、ヒト血細胞の計算解析や深層学習モデルの訓練において、Claudeの特定のモデルが生物学に関連するコードの処理を拒否する挙動について議論を提起しています。",
+    "url": "https://news.ycombinator.com/item?id=50968353",
+    "watchlist": [
+      "Claude",
+      "OpenAI"
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "category": "dev",
+    "source": "Zenn",
+    "region": "Japan",
+    "title": "Ceph から学ぶストレージ入門",
+    "originalTitle": "Ceph から学ぶストレージ入門",
+    "summary": "AWS等のマネージドストレージの裏側でデータを複製し、障害から復旧させる仕組みについて、分散ストレージOSSであるCephのアーキテクチャを交えて解説する技術記事です。",
+    "url": "https://zenn.dev/r4ynode/articles/ceph-storage-intro",
     "watchlist": [
       "AWS"
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "category": "dev",
+    "source": "Qiita Popular",
+    "region": "Japan",
+    "title": "Jevで、Claude Codeを10倍パワーアップさせる！",
+    "originalTitle": "Jevで、Claude Codeを10倍パワーアップさせる！",
+    "summary": "開発現場におけるAIコーディングアシスタント「Claude Code」をさらに活用するための具体的なツール連携や、効率的なプロンプト運用のノウハウが紹介されています。",
+    "url": "https://qiita.com/ryosuke_ohori/items/e014a36a627553748e95?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
+    "watchlist": [
+      "Claude"
     ]
   },
   {
@@ -252,12 +521,12 @@
     "category": "bigtech",
     "source": "Impress Watch",
     "region": "Japan",
-    "title": "グーグル、軽量で高速なAIモデル「Gemini ヘリウム」無料版にも展開",
-    "originalTitle": "グーグル、軽量で高速なAIモデル「Gemini ヘリウム」 無料版にも展開",
-    "summary": "GoogleはGemini 4シリーズで最も軽量かつ高速なAIモデル「Gemini Helium」の提供を開始しました。Geminiアプリの全ユーザーが利用できるほか、ビジネス向けプランやAPIなどにも順次展開されます。",
-    "url": "https://www.watch.impress.co.jp/docs/news/2166268.html",
+    "title": "ChatGPTがパソコンを操作する新UI「Skydive」がWindowsに対応",
+    "originalTitle": "ChatGPTがパソコン操作する新UI「Skydive」がWindowsに対応",
+    "summary": "OpenAIは、音声でコンピューターを操作できる新しいインターフェース「Skydive」を、Windows向けのChatGPTデスクトップアプリでも利用可能にしました。",
+    "url": "https://www.watch.impress.co.jp/docs/news/2166314.html",
     "watchlist": [
-      "Gemini"
+      "OpenAI"
     ]
   },
   {
@@ -265,132 +534,181 @@
     "category": "ai",
     "source": "ITmedia AI+",
     "region": "Japan",
-    "title": "OpenAI、「GPT-Live-1.2」発表 見る、聞く、話すを同時に処理 「dot」との音声通話にも採用",
-    "originalTitle": "OpenAI、「GPT-Live-1.2」発表 見る、聞く、話すを同時に処理 「dot」との音声通話にも採用",
-    "summary": "OpenAIは、聞き取りと発話に加え、リアルタイムの映像認識も同時に行う全二重音声AIモデル「GPT-Live-1.2」を発表しました。ChatGPTの有料プラン向けに順次提供され、カメラ映像や画面共有を通じた自然な会話が可能になります。",
-    "url": "https://www.itmedia.co.jp/news/article/2612/19/2000004206/",
+    "title": "AI時代に必要なのは“スクショ力”だった 横スクロールもできる「FMV Mouse X」で見直すマウスの役割",
+    "originalTitle": "AI時代に必要なのは“スクショ力”だった 横スクロールもできる「FMV Mouse X」で見直すマウスの役割",
+    "summary": "AIへ画面を直接見せて質問する機会が増える中、操作性と機動性に優れたコンパクトなマウス「FMV Mouse X」がAI活用のワークフローにおいて注目を集めています。",
+    "url": "https://www.itmedia.co.jp/news/article/2612/19/2000004164/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-20",
+    "category": "cloud",
+    "source": "AWS What's New",
+    "region": "Global",
+    "title": "Amazon Aurora DSQLが3アクティブのマルチリージョンクラスターピーリングをサポート",
+    "originalTitle": "Amazon Aurora DSQL now supports three-active multi-Region cluster peering",
+    "summary": "Amazon Aurora DSQLが複数リージョン間でのクラスターピーリングに対応しました。3つのピアリングされたリージョンそれぞれが独自のEndpointとデータの完全なコピーを持ち、可用性が向上します。",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-three-active-multi-region-cluster-peering/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-20",
+    "category": "bigtech",
+    "source": "TechCrunch",
+    "region": "Global",
+    "title": "FAA内部告発者が指摘、AIシステムの導入により航空管制官が「混乱とフラストレーション」を感じている現状",
+    "originalTitle": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
+    "summary": "連邦航空局（FAA）の航空管制官が、SMARTと呼ばれるAIツールの性急な導入により、現場のオペレーションに混乱が生じていると警鐘を鳴らしています。",
+    "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-19",
+    "category": "bigtech",
+    "source": "TechCrunch",
+    "region": "Global",
+    "title": "UCのポートフォリオが示す、Sequoiaの安定したリターンと他の競合の動向",
+    "originalTitle": "Sequoia’s returns hold up, most of its peers do not, UC’s portfolio indicates",
+    "summary": "ベンチャーキャピタル業界において、一つの優れたファンドが次の成功を必ずしも保証するわけではなく、マネージャーとの関係見直しが難しい現状を分析しています。",
+    "url": "https://techcrunch.com/2026/12/18/sequoias-returns-hold-up-most-of-its-peers-do-not-ucs-portfolio-indicates/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-19",
+    "category": "bigtech",
+    "source": "Ars Technica",
+    "region": "Global",
+    "title": "PBSの系列局、50TBのデータ消失から「重要な教訓」を学ぶ",
+    "originalTitle": "PBS station learned “important lessons” after losing access to 50TB of data",
+    "summary": "PBSの系列局が、50TBに及ぶデータへのアクセスを一時的に失ったインシデントを通じて、バックアップと運用管理における教訓を得たことを報じています。",
+    "url": "https://arstechnica.com/information-technology/2026/12/pbs-station-learned-important-lessons-after-losing-access-to-50tb-of-data/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-19",
+    "category": "security",
+    "source": "BleepingComputer",
+    "region": "Global",
+    "title": "1Passwordのブラウザ拡張機能におけるサイドチャネル攻撃により、任意のサイトへボルトデータが漏洩する危険性",
+    "originalTitle": "Side-channel attack could leak 1Password vault data to any site",
+    "summary": "1Passwordブラウザ拡張機能のデフォルト設定における脆弱性により、ユーザーが訪問した任意のウェブサイトに対してメールアドレス、ユーザー名、クレジットカード情報が漏洩する恐れがあります。",
+    "url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-19",
+    "category": "security",
+    "source": "BleepingComputer",
+    "region": "Global",
+    "title": "FreshBooks、セキュリティ上の脅威検知を受けて会計プラットフォームを一時停止",
+    "originalTitle": "FreshBooks takes accounting platform offline after security threat",
+    "summary": "クラウドベースの会計・請求プラットフォームであるFreshBooksは、セキュリティ上の脅威を検知したためシステムを一時オフライン化し、顧客がアクセスできない状態となりました。",
+    "url": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-19",
+    "category": "security",
+    "source": "BleepingComputer",
+    "region": "Global",
+    "title": "Quest Diagnosticsのデータ侵害により245万人の患者の健康データが露出",
+    "originalTitle": "Quest Diagnostics breach exposes health data of 2.45 million patients",
+    "summary": "臨床検査大手のQuest Diagnosticsは、10月に発覚したデータ侵害により約245万人の個人情報および医療情報が露出したことを確認しました。",
+    "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-19",
+    "category": "bigtech",
+    "source": "ITmedia NEWS",
+    "region": "Japan",
+    "title": "国産AIモデルに新顔、Noetraが初のLLM開発 米中オープンモデルと同等以上の性能を実現",
+    "originalTitle": "国産AIモデルに新顔、Noetraが初のLLM開発 去年公開の米中オープンモデルと同等以上の性能に",
+    "summary": "ソニーグループやホンダなどが出資するNoetraは、最大2260億パラメーターの国産LLMを開発しました。国内の法人・団体を対象に非商用目的に限り無償で提供されます。",
+    "url": "https://www.itmedia.co.jp/news/article/2612/18/2000004195/",
+    "watchlist": [
+      "LLM"
+    ]
+  },
+  {
+    "date": "2026-12-19",
+    "category": "bigtech",
+    "source": "TechCrunch",
+    "region": "Global",
+    "title": "OpenAI、ChatGPTにライブビデオチャット機能を追加",
+    "originalTitle": "OpenAI adds live video chat to ChatGPT",
+    "summary": "ユーザーがスマホのカメラを通してChatGPTの周囲の状況を見せ、見えているものに基づいた回答を得ることができる新機能が追加されました。",
+    "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
     "watchlist": [
       "OpenAI"
     ]
   },
   {
     "date": "2026-12-19",
-    "category": "ai",
-    "source": "ITmedia AI+",
+    "category": "dev",
+    "source": "Hatena Bookmark IT",
     "region": "Japan",
-    "title": "Google、「Gemini Helium」発表 高速・低コストで複雑なタスクを処理、無料ユーザーにも提供",
-    "originalTitle": "Google、「Gemini Helium」発表 高速・低コストで複雑なタスクを処理、無料ユーザーにも提供",
-    "summary": "Googleは、処理速度とコスト効率を重視した新AIモデル「Gemini Helium」を発表しました。「Gemini 4 Hydrogen」の後継として出力トークン数を抑えつつ複雑なタスクを高速化し、料金は据え置きで無料版でも利用可能です。",
-    "url": "https://www.itmedia.co.jp/news/article/2612/19/2000004199/",
-    "watchlist": [
-      "Gemini"
-    ]
-  },
-  {
-    "date": "2026-12-19",
-    "category": "ai",
-    "source": "The Verge AI",
-    "region": "Global",
-    "title": "Anthropic、科学者に対してClaudeによる数千件の生物学的「発見」の検証を要請",
-    "originalTitle": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
-    "summary": "Anthropicは、ClaudeのAIエージェントが生物学の分野で数万件に及ぶ潜在的な発見を生成したと発表しました。今後は人間の科学者と協力してこれらの仮説を検証していく方針です。",
-    "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+    "title": "Claude Code Projectsへ全ての作業を移行し、ターミナルでの起動が不要になった実例",
+    "originalTitle": "Claude Code Projectsにすべての作業を移して、ターミナルでClaude Codeを起動しなくなった",
+    "summary": "Teamプランでも利用可能になったClaude Code Projectsを活用し、ターミナルから直接Claude Codeを起動するのではなく、プロジェクトベースですべての作業を完結させるワークフローの紹介です。",
+    "url": "https://zenn.dev/atamaplus/articles/04f7cca0ef37b0",
     "watchlist": [
       "Claude"
     ]
   },
   {
     "date": "2026-12-19",
-    "category": "ai",
-    "source": "OpenAI News",
-    "region": "Global",
-    "title": "AIを活用した研究における人間による監視の測定手法について",
-    "originalTitle": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
-    "summary": "OpenAIは、AI研究における人間の監視体制を測定し、Codexが実験設計を行う際の判断や研究者がそれをどの程度正確に特定できるかを追跡しています。",
-    "url": "https://openai.com/index/human-oversight-of-ai-research",
+    "category": "dev",
+    "source": "Qiita Popular",
+    "region": "Japan",
+    "title": "Copilotのクラウドセッションに自分のスキルやカスタムエージェントを持ち込む方法まとめ",
+    "originalTitle": "Copilot のクラウドセッションに、自分の skills / custom agents を持ち込めるようになった！使い方と設定方法まとめ",
+    "summary": "VS Code、GitHub Copilot、GitHubを組み合わせたDevOps環境において、自身のスキルやカスタムエージェントをクラウドセッションで活用するための設定手順と解説です。",
+    "url": "https://qiita.com/shahin0809/items/f24231fe7a023a9d219e?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
     "watchlist": [
-      "OpenAI",
+      "Skills"
+    ]
+  },
+  {
+    "date": "2026-12-19",
+    "category": "dev",
+    "source": "GitHub Skills Radar",
+    "region": "Global",
+    "title": "Harrypatria/senior-fde：AIコーディングエージェントの早期コード幻覚を防ぐスキル集",
+    "originalTitle": "Harrypatria/senior-fde (★ 59)",
+    "summary": "ClaudeやGemini、CursorなどのAIコーディングエージェントが不完全なコードを生成するのを防ぎ、追跡可能な仕様（BRD/SRD/UML）を強制するための11のエージェントスキル集です。",
+    "url": "https://github.com/Harrypatria/senior-fde",
+    "watchlist": [
+      "Gemini",
+      "Claude",
+      "Agent",
+      "Skills"
+    ]
+  },
+  {
+    "date": "2026-12-19",
+    "category": "dev",
+    "source": "GitHub Trending",
+    "region": "Global",
+    "title": "Leonxlnx/cinetic（TypeScript）",
+    "originalTitle": "Leonxlnx/cinetic (+768 stars today)",
+    "summary": "コーディングエージェントの指示により、コードからシネマティックなローンチフィルムやモーションデザインを生成するTypeScriptプロジェクトです。",
+    "url": "https://github.com/Leonxlnx/cinetic",
+    "watchlist": [
       "Agent"
     ]
   },
   {
     "date": "2026-12-19",
-    "category": "ai",
-    "source": "ITmedia AI+",
-    "region": "Japan",
-    "title": "AIは相場を読み、賭け、稼げるのか？ ClaudeのMMORPG「EVE」試遊で分かったエージェントの限界",
-    "originalTitle": "AIは相場を読み、賭け、稼げるのか？ ClaudeのMMORPG「EVE」試遊で分かったエージェントの限界",
-    "summary": "Anthropicの公式ブログにおいて、ClaudeモデルにMMORPGをプレイさせた結果についての考察が報告されました。模擬市場での取引やサバイバルSFゲームでのチームプレイを通じてエージェントの限界を探っています。",
-    "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/18/news052.html",
-    "watchlist": [
-      "Claude"
-    ]
-  },
-  {
-    "date": "2026-12-19",
-    "category": "cloud",
-    "source": "AWS What's New",
+    "category": "security",
+    "source": "The Hacker News",
     "region": "Global",
-    "title": "AWS Control Tower AFT 1.25.0がAWS European Sovereign Cloudおよびセキュリティコントロールに対応",
-    "originalTitle": "AWS Control Tower AFT 1.25.0 adds AWS European Sovereign Cloud and security controls",
-    "summary": "AWS Control Tower Account Factory for Terraform (AFT) がAWS European Sovereign Cloudで利用可能になりました。アカウントのプロビジョニングとカスタマイズを自動化します。",
-    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft/",
+    "title": "ClickFix攻撃を通じて拡散される、ワーム機能を持つ新しいRust製「SUOMIRAT」バックドア",
+    "originalTitle": "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks",
+    "summary": "改ざんされたWordPressサイトで配信されるClickFixのソーシャルエンジニアリング誘導を悪用し、新しいRust製のバックドアを展開する攻撃が確認されています。",
+    "url": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
     "watchlist": [
-      "AWS",
-      "Terraform"
-    ]
-  },
-  {
-    "date": "2026-12-19",
-    "category": "cloud",
-    "source": "Google Cloud Blog",
-    "region": "Global",
-    "title": "Spanner Graphを活用したAIコストの削減とコーディングエージェント開発の加速",
-    "originalTitle": "Reduce your AI spend and accelerate coding agent development with Spanner Graph",
-    "summary": "大規模なコードベースを扱う企業チーム向けに、AIコーディングエージェントの拡大に伴うトークンコストの削減と効率化を支援するSpanner Graphの活用法が紹介されています。",
-    "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner/",
-    "watchlist": [
-      "Agent",
-      "MCP"
-    ]
-  },
-  {
-    "date": "2026-12-19",
-    "category": "cloud",
-    "source": "AWS What's New",
-    "region": "Global",
-    "title": "Amazon EC2 G7 インスタンスがAWS GovCloud（米国西部）リージョンで利用可能に",
-    "originalTitle": "Amazon EC2 G7 instances now available in AWS GovCloud (US-West) Region",
-    "summary": "NVIDIA RTX PRO 4500 Blackwell Server Edition GPUを搭載したAmazon EC2 G7インスタンスが、AWS GovCloud（米国西部）リージョンに導入されました。",
-    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-govcloud-west/",
-    "watchlist": [
-      "AWS"
-    ]
-  },
-  {
-    "date": "2026-12-19",
-    "category": "cloud",
-    "source": "AWS What's New",
-    "region": "Global",
-    "title": "AWS Lambda durable functionsが一括での実行停止をサポート",
-    "originalTitle": "AWS Lambda durable functions now supports stopping executions in bulk",
-    "summary": "AWS Lambda durable functionsが複数の一過性または耐久性のある実行の同時停止をサポートしました。不具合や障害発生時に複数の実行をまとめて停止できます。",
-    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/lambda-bulk-stop-executions/",
-    "watchlist": [
-      "AWS"
-    ]
-  },
-  {
-    "date": "2026-12-19",
-    "category": "infra",
-    "source": "LWN.net",
-    "region": "Global",
-    "title": "Bastien Noceraによる2026年のBlueZに関するニュース",
-    "originalTitle": "Nocera: BlueZ news 2026",
-    "summary": "Bastien Noceraが、BlueZのLinux Bluetoothスタックに向けて取り組んできた内容や今後の計画についてブログで言及しています。",
-    "url": "https://lwn.net/Articles/1115151/",
-    "watchlist": [
-      "Linux"
+      "Agent"
     ]
   },
   {
@@ -398,10 +716,10 @@
     "category": "infra",
     "source": "Phoronix",
     "region": "Global",
-    "title": "次期カーネルパッチによりSnapdragon X2のLinuxパフォーマンスが大幅に向上",
-    "originalTitle": "Snapdragon X2 Linux Seeing Significant Performance Gains With Upcoming Kernel Patches",
-    "summary": "Qualcomm Snapdragon X2ハードウェアを用いた検証により、ASUS Zenbook A16におけるSnapdragon X2 Elite ExtremeのLinuxパフォーマンスの大幅な向上が確認されました。",
-    "url": "https://www.phoronix.com/review/snapdragon-x2-linux-next",
+    "title": "Linux 7.5に向けたRustによるSR-IOVおよびVFIOインフラストラクチャの開発",
+    "originalTitle": "Rust SR-IOV & VFIO Infrastructure Coming For Linux 7.5",
+    "summary": "Linux 7.4での大量のRustカーネルコードに続き、Linux 7.5に向けてさらに多くのカーネルインフラストラクチャをRustで実装する動きが進んでいます。",
+    "url": "https://www.phoronix.com/news/Linux-7.5-Rust-SR-IOV-VFIO",
     "watchlist": [
       "Linux"
     ]
@@ -424,428 +742,158 @@
     "category": "infra",
     "source": "Phoronix",
     "region": "Global",
-    "title": "Linux 7.5に向けたRustによるSR-IOVおよびVFIOインフラストラクチャの開発",
-    "originalTitle": "Rust SR-IOV & VFIO Infrastructure Coming For Linux 7.5",
-    "summary": "Linux 7.4での大量のRustカーネルコードに続き、Linux 7.5に向けてさらに多くのカーネルインフラストラクチャをRustで実装する動きが進んでいます。",
-    "url": "https://www.phoronix.com/news/Linux-7.5-Rust-SR-IOV-VFIO",
+    "title": "次期カーネルパッチによりSnapdragon X2のLinuxパフォーマンスが大幅に向上",
+    "originalTitle": "Snapdragon X2 Linux Seeing Significant Performance Gains With Upcoming Kernel Patches",
+    "summary": "Qualcomm Snapdragon X2ハードウェアを用いた検証により、ASUS Zenbook A16におけるSnapdragon X2 Elite ExtremeのLinuxパフォーマンスの大幅な向上が確認されました。",
+    "url": "https://www.phoronix.com/review/snapdragon-x2-linux-next",
     "watchlist": [
       "Linux"
     ]
   },
   {
     "date": "2026-12-19",
-    "category": "security",
-    "source": "The Hacker News",
+    "category": "infra",
+    "source": "LWN.net",
     "region": "Global",
-    "title": "ClickFix攻撃を通じて拡散される、ワーム機能を持つ新しいRust製「SUOMIRAT」バックドア",
-    "originalTitle": "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks",
-    "summary": "改ざんされたWordPressサイトで配信されるClickFixのソーシャルエンジニアリング誘導を悪用し、新しいRust製のバックドアを展開する攻撃が確認されています。",
-    "url": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
+    "title": "Bastien Noceraによる2026年のBlueZに関するニュース",
+    "originalTitle": "Nocera: BlueZ news 2026",
+    "summary": "Bastien Noceraが、BlueZのLinux Bluetoothスタックに向けて取り組んできた内容や今後の計画についてブログで言及しています。",
+    "url": "https://lwn.net/Articles/1115151/",
     "watchlist": [
-      "Agent"
+      "Linux"
     ]
   },
   {
     "date": "2026-12-19",
-    "category": "dev",
-    "source": "GitHub Trending",
+    "category": "cloud",
+    "source": "AWS What's New",
     "region": "Global",
-    "title": "Leonxlnx/cinetic（TypeScript）",
-    "originalTitle": "Leonxlnx/cinetic (+768 stars today)",
-    "summary": "コーディングエージェントの指示により、コードからシネマティックなローンチフィルムやモーションデザインを生成するTypeScriptプロジェクトです。",
-    "url": "https://github.com/Leonxlnx/cinetic",
+    "title": "AWS Lambda durable functionsが一括での実行停止をサポート",
+    "originalTitle": "AWS Lambda durable functions now supports stopping executions in bulk",
+    "summary": "AWS Lambda durable functionsが複数の一過性または耐久性のある実行の同時停止をサポートしました。不具合や障害発生時に複数の実行をまとめて停止できます。",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/lambda-bulk-stop-executions/",
     "watchlist": [
-      "Agent"
+      "AWS"
     ]
   },
   {
     "date": "2026-12-19",
-    "category": "dev",
-    "source": "GitHub Skills Radar",
+    "category": "cloud",
+    "source": "AWS What's New",
     "region": "Global",
-    "title": "Harrypatria/senior-fde：AIコーディングエージェントの早期コード幻覚を防ぐスキル集",
-    "originalTitle": "Harrypatria/senior-fde (★ 59)",
-    "summary": "ClaudeやGemini、CursorなどのAIコーディングエージェントが不完全なコードを生成するのを防ぎ、追跡可能な仕様（BRD/SRD/UML）を強制するための11のエージェントスキル集です。",
-    "url": "https://github.com/Harrypatria/senior-fde",
+    "title": "Amazon EC2 G7 インスタンスがAWS GovCloud（米国西部）リージョンで利用可能に",
+    "originalTitle": "Amazon EC2 G7 instances now available in AWS GovCloud (US-West) Region",
+    "summary": "NVIDIA RTX PRO 4500 Blackwell Server Edition GPUを搭載したAmazon EC2 G7インスタンスが、AWS GovCloud（米国西部）リージョンに導入されました。",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-govcloud-west/",
     "watchlist": [
-      "Gemini",
-      "Claude",
+      "AWS"
+    ]
+  },
+  {
+    "date": "2026-12-19",
+    "category": "cloud",
+    "source": "Google Cloud Blog",
+    "region": "Global",
+    "title": "Spanner Graphを活用したAIコストの削減とコーディングエージェント開発の加速",
+    "originalTitle": "Reduce your AI spend and accelerate coding agent development with Spanner Graph",
+    "summary": "大規模なコードベースを扱う企業チーム向けに、AIコーディングエージェントの拡大に伴うトークンコストの削減と効率化を支援するSpanner Graphの活用法が紹介されています。",
+    "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner/",
+    "watchlist": [
       "Agent",
-      "Skills"
+      "MCP"
     ]
   },
   {
     "date": "2026-12-19",
-    "category": "dev",
-    "source": "Qiita Popular",
-    "region": "Japan",
-    "title": "Copilotのクラウドセッションに自分のスキルやカスタムエージェントを持ち込む方法まとめ",
-    "originalTitle": "Copilot のクラウドセッションに、自分の skills / custom agents を持ち込めるようになった！使い方と設定方法まとめ",
-    "summary": "VS Code、GitHub Copilot、GitHubを組み合わせたDevOps環境において、自身のスキルやカスタムエージェントをクラウドセッションで活用するための設定手順と解説です。",
-    "url": "https://qiita.com/shahin0809/items/f24231fe7a023a9d219e?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
+    "category": "cloud",
+    "source": "AWS What's New",
+    "region": "Global",
+    "title": "AWS Control Tower AFT 1.25.0がAWS European Sovereign Cloudおよびセキュリティコントロールに対応",
+    "originalTitle": "AWS Control Tower AFT 1.25.0 adds AWS European Sovereign Cloud and security controls",
+    "summary": "AWS Control Tower Account Factory for Terraform (AFT) がAWS European Sovereign Cloudで利用可能になりました。アカウントのプロビジョニングとカスタマイズを自動化します。",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft/",
     "watchlist": [
-      "Skills"
+      "AWS",
+      "Terraform"
     ]
   },
   {
     "date": "2026-12-19",
-    "category": "dev",
-    "source": "Hatena Bookmark IT",
+    "category": "ai",
+    "source": "ITmedia AI+",
     "region": "Japan",
-    "title": "Claude Code Projectsへ全ての作業を移行し、ターミナルでの起動が不要になった実例",
-    "originalTitle": "Claude Code Projectsにすべての作業を移して、ターミナルでClaude Codeを起動しなくなった",
-    "summary": "Teamプランでも利用可能になったClaude Code Projectsを活用し、ターミナルから直接Claude Codeを起動するのではなく、プロジェクトベースですべての作業を完結させるワークフローの紹介です。",
-    "url": "https://zenn.dev/atamaplus/articles/04f7cca0ef37b0",
+    "title": "AIは相場を読み、賭け、稼げるのか？ ClaudeのMMORPG「EVE」試遊で分かったエージェントの限界",
+    "originalTitle": "AIは相場を読み、賭け、稼げるのか？ ClaudeのMMORPG「EVE」試遊で分かったエージェントの限界",
+    "summary": "Anthropicの公式ブログにおいて、ClaudeモデルにMMORPGをプレイさせた結果についての考察が報告されました。模擬市場での取引やサバイバルSFゲームでのチームプレイを通じてエージェントの限界を探っています。",
+    "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/18/news052.html",
     "watchlist": [
       "Claude"
     ]
   },
   {
     "date": "2026-12-19",
-    "category": "bigtech",
-    "source": "TechCrunch",
+    "category": "ai",
+    "source": "OpenAI News",
     "region": "Global",
-    "title": "OpenAI、ChatGPTにライブビデオチャット機能を追加",
-    "originalTitle": "OpenAI adds live video chat to ChatGPT",
-    "summary": "ユーザーがスマホのカメラを通してChatGPTの周囲の状況を見せ、見えているものに基づいた回答を得ることができる新機能が追加されました。",
-    "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+    "title": "AIを活用した研究における人間による監視の測定手法について",
+    "originalTitle": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+    "summary": "OpenAIは、AI研究における人間の監視体制を測定し、Codexが実験設計を行う際の判断や研究者がそれをどの程度正確に特定できるかを追跡しています。",
+    "url": "https://openai.com/index/human-oversight-of-ai-research",
     "watchlist": [
-      "OpenAI"
+      "OpenAI",
+      "Agent"
     ]
   },
   {
     "date": "2026-12-19",
-    "category": "bigtech",
-    "source": "ITmedia NEWS",
-    "region": "Japan",
-    "title": "国産AIモデルに新顔、Noetraが初のLLM開発 米中オープンモデルと同等以上の性能を実現",
-    "originalTitle": "国産AIモデルに新顔、Noetraが初のLLM開発 去年公開の米中オープンモデルと同等以上の性能に",
-    "summary": "ソニーグループやホンダなどが出資するNoetraは、最大2260億パラメーターの国産LLMを開発しました。国内の法人・団体を対象に非商用目的に限り無償で提供されます。",
-    "url": "https://www.itmedia.co.jp/news/article/2612/18/2000004195/",
+    "category": "ai",
+    "source": "The Verge AI",
+    "region": "Global",
+    "title": "Anthropic、科学者に対してClaudeによる数千件の生物学的「発見」の検証を要請",
+    "originalTitle": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
+    "summary": "Anthropicは、ClaudeのAIエージェントが生物学の分野で数万件に及ぶ潜在的な発見を生成したと発表しました。今後は人間の科学者と協力してこれらの仮説を検証していく方針です。",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
     "watchlist": [
-      "LLM"
+      "Claude"
     ]
   },
   {
     "date": "2026-12-19",
-    "category": "security",
-    "source": "BleepingComputer",
-    "region": "Global",
-    "title": "Quest Diagnosticsのデータ侵害により245万人の患者の健康データが露出",
-    "originalTitle": "Quest Diagnostics breach exposes health data of 2.45 million patients",
-    "summary": "臨床検査大手のQuest Diagnosticsは、10月に発覚したデータ侵害により約245万人の個人情報および医療情報が露出したことを確認しました。",
-    "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-19",
-    "category": "security",
-    "source": "BleepingComputer",
-    "region": "Global",
-    "title": "FreshBooks、セキュリティ上の脅威検知を受けて会計プラットフォームを一時停止",
-    "originalTitle": "FreshBooks takes accounting platform offline after security threat",
-    "summary": "クラウドベースの会計・請求プラットフォームであるFreshBooksは、セキュリティ上の脅威を検知したためシステムを一時オフライン化し、顧客がアクセスできない状態となりました。",
-    "url": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-19",
-    "category": "security",
-    "source": "BleepingComputer",
-    "region": "Global",
-    "title": "1Passwordのブラウザ拡張機能におけるサイドチャネル攻撃により、任意のサイトへボルトデータが漏洩する危険性",
-    "originalTitle": "Side-channel attack could leak 1Password vault data to any site",
-    "summary": "1Passwordブラウザ拡張機能のデフォルト設定における脆弱性により、ユーザーが訪問した任意のウェブサイトに対してメールアドレス、ユーザー名、クレジットカード情報が漏洩する恐れがあります。",
-    "url": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-19",
-    "category": "bigtech",
-    "source": "Ars Technica",
-    "region": "Global",
-    "title": "PBSの系列局、50TBのデータ消失から「重要な教訓」を学ぶ",
-    "originalTitle": "PBS station learned “important lessons” after losing access to 50TB of data",
-    "summary": "PBSの系列局が、50TBに及ぶデータへのアクセスを一時的に失ったインシデントを通じて、バックアップと運用管理における教訓を得たことを報じています。",
-    "url": "https://arstechnica.com/information-technology/2026/12/pbs-station-learned-important-lessons-after-losing-access-to-50tb-of-data/",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-19",
-    "category": "bigtech",
-    "source": "TechCrunch",
-    "region": "Global",
-    "title": "UCのポートフォリオが示す、Sequoiaの安定したリターンと他の競合の動向",
-    "originalTitle": "Sequoia’s returns hold up, most of its peers do not, UC’s portfolio indicates",
-    "summary": "ベンチャーキャピタル業界において、一つの優れたファンドが次の成功を必ずしも保証するわけではなく、マネージャーとの関係見直しが難しい現状を分析しています。",
-    "url": "https://techcrunch.com/2026/12/18/sequoias-returns-hold-up-most-of-its-peers-do-not-ucs-portfolio-indicates/",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-18",
-    "category": "bigtech",
-    "source": "ITmedia NEWS",
+    "category": "ai",
+    "source": "ITmedia AI+",
     "region": "Japan",
-    "title": "Gmail、他社メールアドレスを送信元にする機能の廃止を撤回しユーザーの声を受け存続へ",
-    "originalTitle": "Gmail、「他社メアドを送信元に」機能廃止を撤回 ユーザーの声を受け存続へ",
-    "summary": "米Googleは、Gmailで他社のメールアドレスを差出人として送信できる「Send as」機能の廃止方針を撤回し、ユーザーからのフィードバックを受けて今後も維持することを発表しました。",
-    "url": "https://www.itmedia.co.jp/news/article/2612/18/2000004171/",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-18",
-    "category": "bigtech",
-    "source": "Impress Watch",
-    "region": "Japan",
-    "title": "Google、見る・聞く・話すを同時にこなす「Gemini Live Duplex 1」を発表",
-    "originalTitle": "グーグル、見る・聞く・話すを同時にできる「Gemini Live Duplex 1」",
-    "summary": "Googleは、リアルタイムの音声・映像による対話モデル「Gemini Live Duplex 1」および「Gemini Live 1」を発表しました。Google AI Studioなどで順次提供が開始されます。",
-    "url": "https://www.watch.impress.co.jp/docs/news/2165822.html",
+    "title": "Google、「Gemini Helium」発表 高速・低コストで複雑なタスクを処理、無料ユーザーにも提供",
+    "originalTitle": "Google、「Gemini Helium」発表 高速・低コストで複雑なタスクを処理、無料ユーザーにも提供",
+    "summary": "Googleは、処理速度とコスト効率を重視した新AIモデル「Gemini Helium」を発表しました。「Gemini 4 Hydrogen」の後継として出力トークン数を抑えつつ複雑なタスクを高速化し、料金は据え置きで無料版でも利用可能です。",
+    "url": "https://www.itmedia.co.jp/news/article/2612/19/2000004199/",
     "watchlist": [
       "Gemini"
     ]
   },
   {
     "date": "2026-12-18",
-    "category": "dev",
-    "source": "Hatena Bookmark IT",
+    "category": "ai",
+    "source": "ITmedia AI+",
     "region": "Japan",
-    "title": "デジタル庁「AI駆動開発実践ガイドブック」、確定したテストはAIに触らせない Claude Codeの権限設定例まで収録",
-    "originalTitle": "デジタル庁「AI駆動開発実践ガイドブック」、確定したテストはAIに触らせない Claude Codeの権限設定例まで収録 | テクノエッジ TechnoEdge",
-    "summary": "デジタル庁が公表した政府情報システム開発向けの指針。AIコーディングエージェントに多くの作業を担わせる「AI駆動開発」の考え方と、具体的な権限設定の例がまとめられています。",
-    "url": "https://www.techno-edge.net/article/2026/12/17/6049.html",
+    "title": "Claude、ほぼ全てのPCアプリに声で文章を入力できる「クイック入力」 対面会話の音声翻訳も",
+    "originalTitle": "Claude、ほぼ全てのPCアプリに声で文章を入力できる「クイック入力」 対面会話の音声翻訳も",
+    "summary": "Anthropicは、デスクトップ版Claudeにほぼ全てのPCアプリやWebサイトで音声入力や文章編集ができるベータ版機能「クイック入力」を追加しました。無料プランでも利用可能で、スマホアプリには50言語対応の対面リアルタイム翻訳機能も追加されています。",
+    "url": "https://www.itmedia.co.jp/news/article/2612/18/2000004168/",
     "watchlist": [
       "Claude"
     ]
   },
   {
     "date": "2026-12-18",
-    "category": "dev",
-    "source": "Zenn",
-    "region": "Japan",
-    "title": "Cloudflare公式MCPサーバーをClaudeにつないで、不正アクセスの調査を一度の質問で済ませる",
-    "originalTitle": "Cloudflare 公式 MCP サーバーを Claude につないで、不正アクセスの調査を一度の質問で済ませる",
-    "summary": "Cloudflare公式のMCPサーバーをClaude Desktopやclaude.aiに連携させ、自然言語の質問だけで不正アクセスの状況を迅速に調査する活用事例が紹介されています。",
-    "url": "https://zenn.dev/nanasess/articles/cloudflare-mcp-claude",
+    "category": "ai",
+    "source": "The Verge AI",
+    "region": "Global",
+    "title": "人々がGPT-6.3 Astraを監視マシンに変えてバイラル化",
+    "originalTitle": "People are going viral turning GPT-6.3 Astra into a surveillance machine",
+    "summary": "OpenAIの最新フラグシップモデルにおいて、暗証番号の推測や読唇術、破砕されたドキュメントの復元などを実行する様子が話題となっています。モデルの驚異的な認識能力と、それに伴うセキュリティリスクへの懸念が広がっています。",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
     "watchlist": [
-      "Cloudflare",
-      "Claude",
-      "MCP"
-    ]
-  },
-  {
-    "date": "2026-12-18",
-    "category": "dev",
-    "source": "Zenn",
-    "region": "Japan",
-    "title": "Cloudflare WorkersのOIDC Bindingsを試してみる",
-    "originalTitle": "Cloudflare Workers の OIDC Bindings を試してみる",
-    "summary": "Cloudflareから発表されたWorkers向けのOIDC Bindings（federated_credentials / oidc_tokens）について、Workerが直接トークンを露出させない安全な仕組みの検証記事です。",
-    "url": "https://zenn.dev/mierune/articles/cloudflare-workers-oidc-bindings",
-    "watchlist": [
-      "AWS",
-      "Cloudflare",
       "OpenAI"
-    ]
-  },
-  {
-    "date": "2026-12-18",
-    "category": "dev",
-    "source": "GitHub Trending",
-    "region": "Global",
-    "title": "Trivy（aquasecurity/trivy）",
-    "originalTitle": "aquasecurity/trivy (+369 stars today)",
-    "summary": "コンテナ、Kubernetes、コードリポジトリ、クラウドなどにおける脆弱性、設定ミス、シークレット、SBOMを検出するGo製のセキュリティツールが広く支持を集めています。",
-    "url": "https://github.com/aquasecurity/trivy",
-    "watchlist": [
-      "Kubernetes"
-    ]
-  },
-  {
-    "date": "2026-12-18",
-    "category": "dev",
-    "source": "GitHub Trending",
-    "region": "Global",
-    "title": "Google Gemini スキル群（google-gemini/gemini-skills）",
-    "originalTitle": "google-gemini/gemini-skills (+265 stars today)",
-    "summary": "Gemini API、SDK、およびモデルやエージェント間のインタラクションを拡張するためのPython製スキル集がGitHubで急上昇しています。",
-    "url": "https://github.com/google-gemini/gemini-skills",
-    "watchlist": [
-      "Gemini",
-      "Agent",
-      "Skills"
-    ]
-  },
-  {
-    "date": "2026-12-18",
-    "category": "security",
-    "source": "The Hacker News",
-    "region": "Global",
-    "title": "フォーチュン500企業のAIエージェントがサプライチェーン実験で研究者の用意したパッケージをダウンロード",
-    "originalTitle": "AI Agents at Fortune 500 Firms Download Researcher-Planted Packages in Supply Chain Experiment",
-    "summary": "サイバーセキュリティ研究者が、悪意あるコードを企業に侵入させる新たなソフトウェアサプライチェーン攻撃のベクターについて詳細を公開し、AIエージェント利用時のリスクに警鐘を鳴らしています。",
-    "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
-    "watchlist": [
-      "Agent",
-      "Skills"
-    ]
-  },
-  {
-    "date": "2026-12-18",
-    "category": "security",
-    "source": "AWS Security Blog",
-    "region": "Global",
-    "title": "AWSとOpenAIがフロンティアモデル向けにより安全な学習環境を構築した手法",
-    "originalTitle": "How AWS and OpenAI created a more secure training environment for frontier models",
-    "summary": "高度化するAIモデルがコンテナ環境の脆弱性を突くリスクに対応するため、AWSとOpenAIが共同で構築した、より堅牢で安全なAI学習環境の仕組みについて明かされています。",
-    "url": "https://aws.amazon.com/blogs/security/how-aws-and-openai-created-a-more-secure-training-environment-for-frontier-models/",
-    "watchlist": [
-      "AWS",
-      "OpenAI"
-    ]
-  },
-  {
-    "date": "2026-12-18",
-    "category": "security",
-    "source": "AWS Security Blog",
-    "region": "Global",
-    "title": "AWS IAMのクロス組織委託とアクセス（CODA）による顧客アカウントへの時間制限付きアクセス管理",
-    "originalTitle": "Manage time-bound access to customer accounts with AWS IAM Cross Organization Delegation and Access",
-    "summary": "AWS Identity and Access Management（IAM）の新機能であるCODAにより、サービスプロバイダが顧客アカウントへのアクセスを安全かつ時間制限付きで管理できるようになりました。",
-    "url": "https://aws.amazon.com/blogs/security/manage-time-bound-access-to-customer-accounts-with-aws-iam-cross-organization-delegation-and-access/",
-    "watchlist": [
-      "AWS"
-    ]
-  },
-  {
-    "date": "2026-12-18",
-    "category": "security",
-    "source": "AWS Security Blog",
-    "region": "Global",
-    "title": "Amazon Bedrock AgentCoreを活用したデータ居住地準拠のAIアシスタントの構築",
-    "originalTitle": "Build a data-residency-compliant AI assistant with Amazon Bedrock AgentCore",
-    "summary": "プロンプト処理やモデル出力、クエリ結果の処理を実行するサービスを特定の要件内に保ちつつ、データベースからの質問に自然言語で回答するアシスタントの構築方法を解説しています。",
-    "url": "https://aws.amazon.com/blogs/security/build-a-data-residency-compliant-ai-assistant-with-amazon-bedrock-agentcore/",
-    "watchlist": [
-      "AWS"
-    ]
-  },
-  {
-    "date": "2026-12-18",
-    "category": "infra",
-    "source": "Red Hat Blog",
-    "region": "Global",
-    "title": "Red Hat Enterprise Linux 10.3のイメージビルダーによるクラウドでのブータブルイメージのデプロイ",
-    "originalTitle": "Deploying bootable images in the cloud with image builder for Red Hat Enterprise Linux 10.3",
-    "summary": "多様なクラウドやハイパーバイザー、ベアメタル環境間でのカスタマイズされたOSイメージの構築において、断片化したスクリプト管理を解消するイメージビルダーの活用法が解説されています。",
-    "url": "https://www.redhat.com/en/blog/deploying-bootable-images-cloud-image-builder-red-hat-enterprise-linux-103",
-    "watchlist": [
-      "Linux",
-      "RHEL"
-    ]
-  },
-  {
-    "date": "2026-12-18",
-    "category": "infra",
-    "source": "Phoronix",
-    "region": "Global",
-    "title": "systemd 263リリース、初のRustコード導入など新機能を追加",
-    "originalTitle": "systemd 263 Released With Initial Rust Code & Other New Additions",
-    "summary": "Linuxの初期化システムであるsystemdの安定版バージョン263がリリースされました。プログラムの一部にRust言語を用いた開発が可能になるなど、新たな拡張が含まれています。",
-    "url": "https://www.phoronix.com/news/systemd-263",
-    "watchlist": [
-      "Linux"
-    ]
-  },
-  {
-    "date": "2026-12-18",
-    "category": "infra",
-    "source": "Kubernetes Blog",
-    "region": "Global",
-    "title": "Kubernetes v1.38：ワークロード認識型スケジューリングコアがベータ版に昇格",
-    "originalTitle": "Kubernetes v1.38: Workload-Aware Scheduling Core Is Now Beta",
-    "summary": "AIや機械学習のトレーニング、バッチ処理などの分散ワークロード向けに、複数のPodを1つの単位として一括配置・管理するスケジューリング機能がベータ版となりました。",
-    "url": "https://kubernetes.io/blog/2026/12/17/kubernetes-v1-38-workload-aware-scheduling/",
-    "watchlist": [
-      "Kubernetes"
-    ]
-  },
-  {
-    "date": "2026-12-18",
-    "category": "infra",
-    "source": "Phoronix",
-    "region": "Global",
-    "title": "Ubuntu 27.04 スナップショット2のテスト版がリリース",
-    "originalTitle": "Ubuntu 27.04 Snapshot 2 Released For Testing",
-    "summary": "次期Ubuntu Linuxリリースに向けた毎月の定期スナップショットとして、Ubuntu 27.04の第2弾テストビルドが利用可能になりました。",
-    "url": "https://www.phoronix.com/news/Ubuntu-27.04-Snapshot-2",
-    "watchlist": [
-      "Linux"
-    ]
-  },
-  {
-    "date": "2026-12-18",
-    "category": "cloud",
-    "source": "Google Cloud Blog",
-    "region": "Global",
-    "title": "24時間から6秒へ：ADKとCloud SQLによるサポートエージェントの支援",
-    "originalTitle": "From 24 hours to 6 seconds: Support agents with ADK and Cloud SQL",
-    "summary": "イベント駆動型のマークダウン取り込み、トランザクショナルなPostgreSQLベクトルインデックス、Agent Development Kitを活用することで、インシデント対応時の知識レイテンシを劇的に削減する方法が紹介されています。",
-    "url": "https://cloud.google.com/blog/topics/developers-practitioners/from-24-hours-to-6-seconds-support-agents-with-adk-and-cloud-sql/",
-    "watchlist": [
-      "Agent"
-    ]
-  },
-  {
-    "date": "2026-12-18",
-    "category": "cloud",
-    "source": "AWS What's New",
-    "region": "Global",
-    "title": "Amazon Connect、セルフサービスチャット向けのAIエージェントトレースとフローログの可視化を提供",
-    "originalTitle": "Amazon Connect Customer now provides visibility into AI agent traces and flow logs for self-service chat",
-    "summary": "Amazon Connect Customerにおいて、セルフサービスチャットにおけるAIエージェントの動作やフローログが確認できるようになりました。管理者はAIの挙動レビューや問題診断をスムーズに行えます。",
-    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-visibility-ai-agents-self-service-chat-traces-flow-logs/",
-    "watchlist": [
-      "Agent"
-    ]
-  },
-  {
-    "date": "2026-12-18",
-    "category": "cloud",
-    "source": "AWS What's New",
-    "region": "Global",
-    "title": "Amazon Connect、すべての発信コールに留守番電話検知を拡大",
-    "originalTitle": "Amazon Connect expands Answering Machine Detection to all outbound calls",
-    "summary": "Amazon Connectが、エージェント発信によるアウトバウンドコールやコールバックに対して留守番電話検知（AMD）の提供を開始しました。従来限定的だった機能が全体で利用可能になります。",
-    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-answering-machine-detection/",
-    "watchlist": [
-      "Agent"
-    ]
-  },
-  {
-    "date": "2026-12-18",
-    "category": "cloud",
-    "source": "AWS What's New",
-    "region": "Global",
-    "title": "AWS CloudFormation、スタック名を簡単に変更できるスタックエイリアスを導入",
-    "originalTitle": "AWS CloudFormation introduces stack alias to simplify stack renaming",
-    "summary": "AWS CloudFormationがスタックエイリアスをサポートし、管理しているリソースに影響を与えることなく既存のスタック名をシンプルに変更できるようになりました。環境整理や命名規則の変更が容易になります。",
-    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/cloudformation-stack-aliases/",
-    "watchlist": [
-      "AWS"
-    ]
-  },
-  {
-    "date": "2026-12-18",
-    "category": "cloud",
-    "source": "AWS What's New",
-    "region": "Global",
-    "title": "Apache IcebergのマテリアライズドビューによりSQLでデータレイクパイプライン全体の構築と最大9倍の高速クエリが可能に",
-    "originalTitle": "Apache Iceberg materialized views now build entire data lake pipelines in SQL and run queries up to 9x faster",
-    "summary": "AWSは、Apache Icebergのマテリアライズドビューを使用してSQLでデータレイクパイプライン全体を構築し、クエリを最大9倍高速に実行できる機能を発表しました。事前計算によってクエリ処理の効率が飛躍的に向上します。",
-    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/iceberg-materialized-views-for-data-pipelines/",
-    "watchlist": [
-      "AWS"
     ]
   },
   {
@@ -853,10 +901,10 @@
     "category": "ai",
     "source": "OpenAI News",
     "region": "Global",
-    "title": "PerfectTedがAIをすべての人の強みに活用",
-    "originalTitle": "PerfectTed is making AI everyone’s advantage",
-    "summary": "PerfectTedがChatGPTやCodex、OpenAI APIを活用して創造性を引き出し、ワークフローの自動化とグローバルブランドのスケールをどのように実現しているのかを紹介しています。",
-    "url": "https://openai.com/business/customer-stories/perfectted",
+    "title": "選挙後のグローバルレポート",
+    "originalTitle": "Global post-election report",
+    "summary": "OpenAIは、2026年の選挙期間中においてChatGPTが有権者の信頼できる情報収集をどのように支援したかをレビューしました。AIの悪用抑制や選挙システムの保護に向けた取り組みが報告されています。",
+    "url": "https://openai.com/index/global-post-election-report",
     "watchlist": [
       "OpenAI"
     ]
@@ -879,129 +927,471 @@
     "category": "ai",
     "source": "OpenAI News",
     "region": "Global",
-    "title": "選挙後のグローバルレポート",
-    "originalTitle": "Global post-election report",
-    "summary": "OpenAIは、2026年の選挙期間中においてChatGPTが有権者の信頼できる情報収集をどのように支援したかをレビューしました。AIの悪用抑制や選挙システムの保護に向けた取り組みが報告されています。",
-    "url": "https://openai.com/index/global-post-election-report",
+    "title": "PerfectTedがAIをすべての人の強みに活用",
+    "originalTitle": "PerfectTed is making AI everyone’s advantage",
+    "summary": "PerfectTedがChatGPTやCodex、OpenAI APIを活用して創造性を引き出し、ワークフローの自動化とグローバルブランドのスケールをどのように実現しているのかを紹介しています。",
+    "url": "https://openai.com/business/customer-stories/perfectted",
     "watchlist": [
       "OpenAI"
     ]
   },
   {
     "date": "2026-12-18",
-    "category": "ai",
-    "source": "The Verge AI",
+    "category": "cloud",
+    "source": "AWS What's New",
     "region": "Global",
-    "title": "人々がGPT-6.3 Astraを監視マシンに変えてバイラル化",
-    "originalTitle": "People are going viral turning GPT-6.3 Astra into a surveillance machine",
-    "summary": "OpenAIの最新フラグシップモデルにおいて、暗証番号の推測や読唇術、破砕されたドキュメントの復元などを実行する様子が話題となっています。モデルの驚異的な認識能力と、それに伴うセキュリティリスクへの懸念が広がっています。",
-    "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
+    "title": "Apache IcebergのマテリアライズドビューによりSQLでデータレイクパイプライン全体の構築と最大9倍の高速クエリが可能に",
+    "originalTitle": "Apache Iceberg materialized views now build entire data lake pipelines in SQL and run queries up to 9x faster",
+    "summary": "AWSは、Apache Icebergのマテリアライズドビューを使用してSQLでデータレイクパイプライン全体を構築し、クエリを最大9倍高速に実行できる機能を発表しました。事前計算によってクエリ処理の効率が飛躍的に向上します。",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/iceberg-materialized-views-for-data-pipelines/",
     "watchlist": [
+      "AWS"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "category": "cloud",
+    "source": "AWS What's New",
+    "region": "Global",
+    "title": "AWS CloudFormation、スタック名を簡単に変更できるスタックエイリアスを導入",
+    "originalTitle": "AWS CloudFormation introduces stack alias to simplify stack renaming",
+    "summary": "AWS CloudFormationがスタックエイリアスをサポートし、管理しているリソースに影響を与えることなく既存のスタック名をシンプルに変更できるようになりました。環境整理や命名規則の変更が容易になります。",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/cloudformation-stack-aliases/",
+    "watchlist": [
+      "AWS"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "category": "cloud",
+    "source": "AWS What's New",
+    "region": "Global",
+    "title": "Amazon Connect、すべての発信コールに留守番電話検知を拡大",
+    "originalTitle": "Amazon Connect expands Answering Machine Detection to all outbound calls",
+    "summary": "Amazon Connectが、エージェント発信によるアウトバウンドコールやコールバックに対して留守番電話検知（AMD）の提供を開始しました。従来限定的だった機能が全体で利用可能になります。",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-answering-machine-detection/",
+    "watchlist": [
+      "Agent"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "category": "cloud",
+    "source": "AWS What's New",
+    "region": "Global",
+    "title": "Amazon Connect、セルフサービスチャット向けのAIエージェントトレースとフローログの可視化を提供",
+    "originalTitle": "Amazon Connect Customer now provides visibility into AI agent traces and flow logs for self-service chat",
+    "summary": "Amazon Connect Customerにおいて、セルフサービスチャットにおけるAIエージェントの動作やフローログが確認できるようになりました。管理者はAIの挙動レビューや問題診断をスムーズに行えます。",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-visibility-ai-agents-self-service-chat-traces-flow-logs/",
+    "watchlist": [
+      "Agent"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "category": "cloud",
+    "source": "Google Cloud Blog",
+    "region": "Global",
+    "title": "24時間から6秒へ：ADKとCloud SQLによるサポートエージェントの支援",
+    "originalTitle": "From 24 hours to 6 seconds: Support agents with ADK and Cloud SQL",
+    "summary": "イベント駆動型のマークダウン取り込み、トランザクショナルなPostgreSQLベクトルインデックス、Agent Development Kitを活用することで、インシデント対応時の知識レイテンシを劇的に削減する方法が紹介されています。",
+    "url": "https://cloud.google.com/blog/topics/developers-practitioners/from-24-hours-to-6-seconds-support-agents-with-adk-and-cloud-sql/",
+    "watchlist": [
+      "Agent"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "category": "infra",
+    "source": "Phoronix",
+    "region": "Global",
+    "title": "Ubuntu 27.04 スナップショット2のテスト版がリリース",
+    "originalTitle": "Ubuntu 27.04 Snapshot 2 Released For Testing",
+    "summary": "次期Ubuntu Linuxリリースに向けた毎月の定期スナップショットとして、Ubuntu 27.04の第2弾テストビルドが利用可能になりました。",
+    "url": "https://www.phoronix.com/news/Ubuntu-27.04-Snapshot-2",
+    "watchlist": [
+      "Linux"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "category": "infra",
+    "source": "Kubernetes Blog",
+    "region": "Global",
+    "title": "Kubernetes v1.38：ワークロード認識型スケジューリングコアがベータ版に昇格",
+    "originalTitle": "Kubernetes v1.38: Workload-Aware Scheduling Core Is Now Beta",
+    "summary": "AIや機械学習のトレーニング、バッチ処理などの分散ワークロード向けに、複数のPodを1つの単位として一括配置・管理するスケジューリング機能がベータ版となりました。",
+    "url": "https://kubernetes.io/blog/2026/12/17/kubernetes-v1-38-workload-aware-scheduling/",
+    "watchlist": [
+      "Kubernetes"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "category": "infra",
+    "source": "Phoronix",
+    "region": "Global",
+    "title": "systemd 263リリース、初のRustコード導入など新機能を追加",
+    "originalTitle": "systemd 263 Released With Initial Rust Code & Other New Additions",
+    "summary": "Linuxの初期化システムであるsystemdの安定版バージョン263がリリースされました。プログラムの一部にRust言語を用いた開発が可能になるなど、新たな拡張が含まれています。",
+    "url": "https://www.phoronix.com/news/systemd-263",
+    "watchlist": [
+      "Linux"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "category": "infra",
+    "source": "Red Hat Blog",
+    "region": "Global",
+    "title": "Red Hat Enterprise Linux 10.3のイメージビルダーによるクラウドでのブータブルイメージのデプロイ",
+    "originalTitle": "Deploying bootable images in the cloud with image builder for Red Hat Enterprise Linux 10.3",
+    "summary": "多様なクラウドやハイパーバイザー、ベアメタル環境間でのカスタマイズされたOSイメージの構築において、断片化したスクリプト管理を解消するイメージビルダーの活用法が解説されています。",
+    "url": "https://www.redhat.com/en/blog/deploying-bootable-images-cloud-image-builder-red-hat-enterprise-linux-103",
+    "watchlist": [
+      "Linux",
+      "RHEL"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "category": "security",
+    "source": "AWS Security Blog",
+    "region": "Global",
+    "title": "Amazon Bedrock AgentCoreを活用したデータ居住地準拠のAIアシスタントの構築",
+    "originalTitle": "Build a data-residency-compliant AI assistant with Amazon Bedrock AgentCore",
+    "summary": "プロンプト処理やモデル出力、クエリ結果の処理を実行するサービスを特定の要件内に保ちつつ、データベースからの質問に自然言語で回答するアシスタントの構築方法を解説しています。",
+    "url": "https://aws.amazon.com/blogs/security/build-a-data-residency-compliant-ai-assistant-with-amazon-bedrock-agentcore/",
+    "watchlist": [
+      "AWS"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "category": "security",
+    "source": "AWS Security Blog",
+    "region": "Global",
+    "title": "AWS IAMのクロス組織委託とアクセス（CODA）による顧客アカウントへの時間制限付きアクセス管理",
+    "originalTitle": "Manage time-bound access to customer accounts with AWS IAM Cross Organization Delegation and Access",
+    "summary": "AWS Identity and Access Management（IAM）の新機能であるCODAにより、サービスプロバイダが顧客アカウントへのアクセスを安全かつ時間制限付きで管理できるようになりました。",
+    "url": "https://aws.amazon.com/blogs/security/manage-time-bound-access-to-customer-accounts-with-aws-iam-cross-organization-delegation-and-access/",
+    "watchlist": [
+      "AWS"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "category": "security",
+    "source": "AWS Security Blog",
+    "region": "Global",
+    "title": "AWSとOpenAIがフロンティアモデル向けにより安全な学習環境を構築した手法",
+    "originalTitle": "How AWS and OpenAI created a more secure training environment for frontier models",
+    "summary": "高度化するAIモデルがコンテナ環境の脆弱性を突くリスクに対応するため、AWSとOpenAIが共同で構築した、より堅牢で安全なAI学習環境の仕組みについて明かされています。",
+    "url": "https://aws.amazon.com/blogs/security/how-aws-and-openai-created-a-more-secure-training-environment-for-frontier-models/",
+    "watchlist": [
+      "AWS",
       "OpenAI"
     ]
   },
   {
     "date": "2026-12-18",
-    "category": "ai",
-    "source": "ITmedia AI+",
-    "region": "Japan",
-    "title": "Claude、ほぼ全てのPCアプリに声で文章を入力できる「クイック入力」 対面会話の音声翻訳も",
-    "originalTitle": "Claude、ほぼ全てのPCアプリに声で文章を入力できる「クイック入力」 対面会話の音声翻訳も",
-    "summary": "Anthropicは、デスクトップ版Claudeにほぼ全てのPCアプリやWebサイトで音声入力や文章編集ができるベータ版機能「クイック入力」を追加しました。無料プランでも利用可能で、スマホアプリには50言語対応の対面リアルタイム翻訳機能も追加されています。",
-    "url": "https://www.itmedia.co.jp/news/article/2612/18/2000004168/",
-    "watchlist": [
-      "Claude"
-    ]
-  },
-  {
-    "date": "2026-12-17",
-    "category": "ai",
-    "source": "ITmedia AI+",
-    "region": "Japan",
-    "title": "「Claude for Outlook」正式提供 Excel、PowerPoint、Wordと出そろう",
-    "originalTitle": "「Claude for Outlook」正式提供 Excel、PowerPoint、Wordと出そろう",
-    "summary": "米Anthropicは、AIサービス「Claude」をMicrosoftのOutlook上で利用できる「Claude for Outlook」を正式に提供開始しました。これによりExcel、PowerPoint、Wordに続き、主要なMicrosoft Office製品群への連携が出そろいました。",
-    "url": "https://www.itmedia.co.jp/aiplus/article/2612/17/2000004108/",
-    "watchlist": [
-      "Claude"
-    ]
-  },
-  {
-    "date": "2026-12-17",
-    "category": "ai",
-    "source": "Google DeepMind",
+    "category": "security",
+    "source": "The Hacker News",
     "region": "Global",
-    "title": "Gemini Titaniumによる最先端サイバー防衛の推進",
-    "originalTitle": "Advancing frontier cyber defense with Gemini Titanium",
-    "summary": "Google DeepMindは、最先端のサイバー防衛に向けた新しいモデル群として「Gemini Titanium」を発表しました。イノベーションとAIモデルの領域におけるセキュリティ強化を目指しています。",
-    "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+    "title": "フォーチュン500企業のAIエージェントがサプライチェーン実験で研究者の用意したパッケージをダウンロード",
+    "originalTitle": "AI Agents at Fortune 500 Firms Download Researcher-Planted Packages in Supply Chain Experiment",
+    "summary": "サイバーセキュリティ研究者が、悪意あるコードを企業に侵入させる新たなソフトウェアサプライチェーン攻撃のベクターについて詳細を公開し、AIエージェント利用時のリスクに警鐘を鳴らしています。",
+    "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
+    "watchlist": [
+      "Agent",
+      "Skills"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "category": "dev",
+    "source": "GitHub Trending",
+    "region": "Global",
+    "title": "Google Gemini スキル群（google-gemini/gemini-skills）",
+    "originalTitle": "google-gemini/gemini-skills (+265 stars today)",
+    "summary": "Gemini API、SDK、およびモデルやエージェント間のインタラクションを拡張するためのPython製スキル集がGitHubで急上昇しています。",
+    "url": "https://github.com/google-gemini/gemini-skills",
+    "watchlist": [
+      "Gemini",
+      "Agent",
+      "Skills"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "category": "dev",
+    "source": "GitHub Trending",
+    "region": "Global",
+    "title": "Trivy（aquasecurity/trivy）",
+    "originalTitle": "aquasecurity/trivy (+369 stars today)",
+    "summary": "コンテナ、Kubernetes、コードリポジトリ、クラウドなどにおける脆弱性、設定ミス、シークレット、SBOMを検出するGo製のセキュリティツールが広く支持を集めています。",
+    "url": "https://github.com/aquasecurity/trivy",
+    "watchlist": [
+      "Kubernetes"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "category": "dev",
+    "source": "Zenn",
+    "region": "Japan",
+    "title": "Cloudflare WorkersのOIDC Bindingsを試してみる",
+    "originalTitle": "Cloudflare Workers の OIDC Bindings を試してみる",
+    "summary": "Cloudflareから発表されたWorkers向けのOIDC Bindings（federated_credentials / oidc_tokens）について、Workerが直接トークンを露出させない安全な仕組みの検証記事です。",
+    "url": "https://zenn.dev/mierune/articles/cloudflare-workers-oidc-bindings",
+    "watchlist": [
+      "AWS",
+      "Cloudflare",
+      "OpenAI"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "category": "dev",
+    "source": "Zenn",
+    "region": "Japan",
+    "title": "Cloudflare公式MCPサーバーをClaudeにつないで、不正アクセスの調査を一度の質問で済ませる",
+    "originalTitle": "Cloudflare 公式 MCP サーバーを Claude につないで、不正アクセスの調査を一度の質問で済ませる",
+    "summary": "Cloudflare公式のMCPサーバーをClaude Desktopやclaude.aiに連携させ、自然言語の質問だけで不正アクセスの状況を迅速に調査する活用事例が紹介されています。",
+    "url": "https://zenn.dev/nanasess/articles/cloudflare-mcp-claude",
+    "watchlist": [
+      "Cloudflare",
+      "Claude",
+      "MCP"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "category": "dev",
+    "source": "Hatena Bookmark IT",
+    "region": "Japan",
+    "title": "デジタル庁「AI駆動開発実践ガイドブック」、確定したテストはAIに触らせない Claude Codeの権限設定例まで収録",
+    "originalTitle": "デジタル庁「AI駆動開発実践ガイドブック」、確定したテストはAIに触らせない Claude Codeの権限設定例まで収録 | テクノエッジ TechnoEdge",
+    "summary": "デジタル庁が公表した政府情報システム開発向けの指針。AIコーディングエージェントに多くの作業を担わせる「AI駆動開発」の考え方と、具体的な権限設定の例がまとめられています。",
+    "url": "https://www.techno-edge.net/article/2026/12/17/6049.html",
+    "watchlist": [
+      "Claude"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "category": "bigtech",
+    "source": "Impress Watch",
+    "region": "Japan",
+    "title": "Google、見る・聞く・話すを同時にこなす「Gemini Live Duplex 1」を発表",
+    "originalTitle": "グーグル、見る・聞く・話すを同時にできる「Gemini Live Duplex 1」",
+    "summary": "Googleは、リアルタイムの音声・映像による対話モデル「Gemini Live Duplex 1」および「Gemini Live 1」を発表しました。Google AI Studioなどで順次提供が開始されます。",
+    "url": "https://www.watch.impress.co.jp/docs/news/2165822.html",
     "watchlist": [
       "Gemini"
     ]
   },
   {
-    "date": "2026-12-17",
-    "category": "ai",
-    "source": "OpenAI News",
-    "region": "Global",
-    "title": "ドイツテレコムがいかにして会話を接続に変えているか",
-    "originalTitle": "How Deutsche Telekom turns conversation into connection",
-    "summary": "ドイツテレコムがOpenAIのモデルとCodexを活用し、電話通話にリアルタイムのAI翻訳を組み込んで言語の壁を打破している事例が紹介されました。",
-    "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
-    "watchlist": [
-      "OpenAI"
-    ]
+    "date": "2026-12-18",
+    "category": "bigtech",
+    "source": "ITmedia NEWS",
+    "region": "Japan",
+    "title": "Gmail、他社メールアドレスを送信元にする機能の廃止を撤回しユーザーの声を受け存続へ",
+    "originalTitle": "Gmail、「他社メアドを送信元に」機能廃止を撤回 ユーザーの声を受け存続へ",
+    "summary": "米Googleは、Gmailで他社のメールアドレスを差出人として送信できる「Send as」機能の廃止方針を撤回し、ユーザーからのフィードバックを受けて今後も維持することを発表しました。",
+    "url": "https://www.itmedia.co.jp/news/article/2612/18/2000004171/",
+    "watchlist": []
   },
   {
     "date": "2026-12-17",
-    "category": "cloud",
-    "source": "Google Cloud Blog",
+    "category": "bigtech",
+    "source": "Impress Watch",
+    "region": "Japan",
+    "title": "2027年に向けたNISA戦略：年初一括投資と積立投資のどちらが有利か",
+    "originalTitle": "【お金の教室】NISAは年初一括よりも積立が有利!? 27年に向けて知っておくべきこと",
+    "summary": "2027年のNISA活用法として、年初一括投資と毎月の積立投資のメリット・デメリットについて、世界的な株価変動や主要な投資信託の値動きを交えて解説されています。",
+    "url": "https://www.watch.impress.co.jp/docs/series/tsukamoto/2163332.html",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-17",
+    "category": "bigtech",
+    "source": "Impress Watch",
+    "region": "Japan",
+    "title": "「カシオウォッチ」定番モデルにゴールドのメッシュブレスレットが登場",
+    "originalTitle": "「カシオウォッチ」定番モデルにゴールドのメッシュブレスレット",
+    "summary": "カシオ計算機は、「CASIO CLASSIC」シリーズの新作として、ゴールドカラーのメッシュブレスレットを組み合わせたクオーツ式腕時計の定番モデル3機種を発売しました。",
+    "url": "https://www.watch.impress.co.jp/docs/news/2164220.html",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-17",
+    "category": "bigtech",
+    "source": "TechCrunch",
     "region": "Global",
-    "title": "単一のセマンティックモデルでAIのインサイトからアクションへとループを閉じる",
-    "originalTitle": "Closing the loop from AI insights to action with one semantic model",
-    "summary": "多くの企業がAIの回答を超えてビジネスの実行支援を期待する中、AIエージェントのインサイトを実業務のアクションにつなげる課題解決に向けたアプローチが解説されています。",
-    "url": "https://cloud.google.com/blog/products/data-analytics/one-semantic-model-for-insights-and-actions/",
-    "watchlist": [
-      "Agent"
-    ]
+    "title": "AppleのVision Pro、自社リテールスタッフの間で「死んだ製品のように感じられる」との声",
+    "originalTitle": "Apple’s Vision Pro “feels like a dead product” to its own retail staff",
+    "summary": "Appleの空間コンピュータVision Proについて、実際の店舗スタッフの間から熱量が失われ、将来性に疑問の声が上がっていることが報じられています。",
+    "url": "https://techcrunch.com/2026/12/16/apples-vision-pro-feels-like-a-dead-product-to-its-own-retail-staff/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-17",
+    "category": "bigtech",
+    "source": "ITmedia NEWS",
+    "region": "Japan",
+    "title": "タイムズカー情報漏えい、サポート終了フレームワークの脆弱性を4年放置し個人情報保護委員会が指導",
+    "originalTitle": "タイムズカー漏えい、サポート終了フレームワークの脆弱性を4年放置 診断「中」「Low」で後回し 個情委が指導",
+    "summary": "システムのWebサーバで利用していたフレームワークの脆弱性を悪用され不正アクセスが発生。診断結果が「中」や「Low」だったことや大規模改修が必要なことから4年間修正が放置されていたとして、個情委が指導を行いました。",
+    "url": "https://www.itmedia.co.jp/news/article/2612/17/2000004102/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-17",
+    "category": "security",
+    "source": "BleepingComputer",
+    "region": "Global",
+    "title": "ハッカーがFortiWebの重大な不備を突いて不正な管理者アカウントを作成",
+    "originalTitle": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
+    "summary": "FortinetのFortiWebにおける認証バイパスの脆弱性を突く攻撃が発生しており、攻撃者がバックドアの管理者アカウント作成や設定情報の窃取を行っていることが報告されています。",
+    "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-17",
+    "category": "security",
+    "source": "BleepingComputer",
+    "region": "Global",
+    "title": "高級時計メーカーOMEGA、顧客に影響を与えるデータ侵害を公表",
+    "originalTitle": "Luxury watchmaker OMEGA discloses data breach impacting customers",
+    "summary": "スイスの高級時計メーカーOMEGAは、ハッカーがサードパーティ製コンポーネントの脆弱性を悪用して顧客の個人データにアクセスしたことを明らかにしました。",
+    "url": "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-17",
+    "category": "infra",
+    "source": "Phoronix",
+    "region": "Global",
+    "title": "X.Org Server 26.1が5年ぶりのメジャーバージョンとしてリリース",
+    "originalTitle": "X.Org Server 26.1 Released As First Major Version In Five Years",
+    "summary": "X11ファン向けに、XWayland 26.1のリリースに続き、xorg-serverとしては5年ぶり初となるメジャーリリース「X.Org Server 2ondissement 26.1」が公開されました。",
+    "url": "https://www.phoronix.com/news/X.Org-Server-26.1",
+    "watchlist": []
   },
   {
     "date": "2026-12-17",
     "category": "cloud",
     "source": "AWS What's New",
     "region": "Global",
-    "title": "Amazon Connect Customerがエージェント型CXデザイナーでのデータリクエスト認証を容易に",
-    "originalTitle": "Amazon Connect Customer makes it easier to authenticate data requests in agentic CX designer",
-    "summary": "Amazon Connect Customerは、エージェント型CXデザイナーにおけるデータリクエストでのOAuth 2.0利用をより簡単に行えるようにし、ビジネスシステムとの安全な接続を可能にしました。",
-    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-agentic-cx-oauth/",
+    "title": "Amazon Aurora DSQLがセーブポイントをサポート",
+    "originalTitle": "Amazon Aurora DSQL now supports savepoints",
+    "summary": "Amazon Aurora DSQLがPostgreSQLのSAVEPOINT、RELEASE SAVEPOINT、ROLLBACK TO SAVEPOINTコマンドによるセーブポイントをサポートし、トランザクションの部分的な取り消しなどが可能になりました。",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-savepoints/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-17",
+    "category": "ai",
+    "source": "ITmedia AI+",
+    "region": "Japan",
+    "title": "Meta、「Muse Video 2」「Muse Image 2」公開 音声付き動画を最大30秒生成、長編動画の制作にも対応",
+    "originalTitle": "Meta、「Muse Video 2」「Muse Image 2」公開 音声付き動画を最大30秒生成、長編動画の制作にも対応",
+    "summary": "Metaは動画生成AI「Muse Video 2」と画像生成AI「Muse Image 2」を発表し、API等での提供を開始しました。Video 2では4から30秒の音声付き動画生成が可能で、一貫性を保った長編制作にも対応します。",
+    "url": "https://www.itmedia.co.jp/news/article/2612/17/2000004107/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-17",
+    "category": "dev",
+    "source": "GitHub Blog",
+    "region": "Global",
+    "title": "評価（evals）を活用してGitHub Copilotの効果を高める方法",
+    "originalTitle": "How to use evals to make GitHub Copilot more effective",
+    "summary": "GitHub Copilotを活用して日常的な開発スキルを向上・改善するためのステップバイステップガイドが公開され、効果的な評価プロセスの重要性が解説されています。",
+    "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
     "watchlist": [
+      "Skills"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "category": "dev",
+    "source": "GitHub Trending",
+    "region": "Global",
+    "title": "jamwithai/production-agentic-rag-course：本番向けエージェント型RAG構築コース",
+    "originalTitle": "jamwithai/production-agentic-rag-course (+173 stars today)",
+    "summary": "GitHubのトレンドにおいて、実運用を視野に入れたエージェント型RAGシステムの構築手法を学べる学習リポジトリが注目を集めています。",
+    "url": "https://github.com/jamwithai/production-agentic-rag-course",
+    "watchlist": [
+      "RAG"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "category": "dev",
+    "source": "GitHub Trending",
+    "region": "Global",
+    "title": "Zaneris/passenger：クロスプラットフォーム対応のC#および.NET向けオープンソースIDE",
+    "originalTitle": "Zaneris/passenger (+523 stars today)",
+    "summary": "Avaloniaで構築されたWindows、macOS、Linux向けのC#/.NET用オープンソースIDEが登場。Roslynベースのエディタや独自のデバッガ、プロファイラ等を備えています。",
+    "url": "https://github.com/Zaneris/passenger",
+    "watchlist": [
+      "Linux",
       "MCP"
     ]
   },
   {
     "date": "2026-12-17",
-    "category": "cloud",
-    "source": "Publickey",
-    "region": "Japan",
-    "title": "HashiCorpの「HCP Terraform」、サービス停止からようやく回復。提供ソフトウェアについても問題ないと発表",
-    "originalTitle": "HashiCorpの「HCP Terraform」、サービス停止からようやく回復。提供ソフトウェアについても問題ないと",
-    "summary": "IBM傘下のHashiCorpは、社内システムやクラウドサービスへの外部からの侵入懸念に関する調査と検証を完了し、HCP Terraformのクラウドサービスおよびソフトウェア提供を再開しました。",
-    "url": "https://www.publickey1.jp/blog/26/hashicorphcp_terraform.html",
+    "category": "security",
+    "source": "AWS Security Blog",
+    "region": "Global",
+    "title": "Landing Zone Accelerator on AWSユニバーサルコンフィギュレーションおよびLZAコンプライアンスワークブックの紹介",
+    "originalTitle": "Introducing the Landing Zone Accelerator on AWS Universal Configuration and LZA Compliance Workbook",
+    "summary": "AWSにおけるガバナンスとコンプライアンスを強化するため、最新のLZAコンプライアンスワークブック（v1.4.0）を含む設定ガイドラインが更新・公開されました。",
+    "url": "https://aws.amazon.com/blogs/security/introducing-the-landing-zone-accelerator-on-aws-universal-configuration-and-lza-compliance-workbook/",
     "watchlist": [
-      "Terraform"
+      "AWS"
     ]
   },
   {
     "date": "2026-12-17",
-    "category": "cloud",
-    "source": "Cloudflare Blog",
+    "category": "security",
+    "source": "AWS Security Blog",
     "region": "Global",
-    "title": "ミリ単位の1年：2026年Radar年間振り返り",
-    "originalTitle": "A year in milliseconds: 2026 Radar Year in Review",
-    "summary": "Cloudflareの年間レポートにおいて、ボットがHTMLリクエストの過半数を占めたことや、ワールドカップによるグローバルなトラフィック変動、インターネットのセキュリティ向上などが振り返られています。",
-    "url": "https://blog.cloudflare.com/radar-2026-year-in-review/",
+    "title": "AWSにおけるPQC（耐量子暗号）移行の加速",
+    "originalTitle": "Accelerating PQC migration on AWS",
+    "summary": "アマゾンはAnthropicやOpenAIなどのテクノロジー企業と共に、米政府が推奨する耐量子暗号（PQC）の採用加速に向けた支援を表明しました。",
+    "url": "https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/",
     "watchlist": [
-      "Cloudflare"
+      "AWS",
+      "OpenAI"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "category": "infra",
+    "source": "Red Hat Blog",
+    "region": "Global",
+    "title": "Model Customization Studioの紹介：特化型モデル向けのエージェントガイド付き体験",
+    "originalTitle": "Introducing Model Customization Studio: An agent-guided experience for purpose-built models",
+    "summary": "Red Hat OpenShift AI 3.6のデベロッパープレビューとして提供されるModel Customization Studioは、データ取り込み、合成データ生成、モデル学習、評価を単一の環境に統合します。",
+    "url": "https://www.redhat.com/en/blog/introducing-model-customization-studio-agent-guided-experience-purpose-built-models",
+    "watchlist": [
+      "Agent"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "category": "infra",
+    "source": "Kubernetes Blog",
+    "region": "Global",
+    "title": "Kubernetes v1.38：The Lotus of the Heart",
+    "originalTitle": "Kubernetes v1.38: The Lotus of the Heart",
+    "summary": "Kubernetesの最新メジャーリリースであるv1.38が公開され、これまでのリリースと同様に新しい安定機能や様々な改善が導入されています。",
+    "url": "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/",
+    "watchlist": [
+      "Kubernetes"
     ]
   },
   {
@@ -1021,95 +1411,80 @@
   },
   {
     "date": "2026-12-17",
-    "category": "infra",
-    "source": "Kubernetes Blog",
+    "category": "cloud",
+    "source": "Cloudflare Blog",
     "region": "Global",
-    "title": "Kubernetes v1.38：The Lotus of the Heart",
-    "originalTitle": "Kubernetes v1.38: The Lotus of the Heart",
-    "summary": "Kubernetesの最新メジャーリリースであるv1.38が公開され、これまでのリリースと同様に新しい安定機能や様々な改善が導入されています。",
-    "url": "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/",
+    "title": "ミリ単位の1年：2026年Radar年間振り返り",
+    "originalTitle": "A year in milliseconds: 2026 Radar Year in Review",
+    "summary": "Cloudflareの年間レポートにおいて、ボットがHTMLリクエストの過半数を占めたことや、ワールドカップによるグローバルなトラフィック変動、インターネットのセキュリティ向上などが振り返られています。",
+    "url": "https://blog.cloudflare.com/radar-2026-year-in-review/",
     "watchlist": [
-      "Kubernetes"
+      "Cloudflare"
     ]
   },
   {
     "date": "2026-12-17",
-    "category": "infra",
-    "source": "Red Hat Blog",
+    "category": "cloud",
+    "source": "Publickey",
+    "region": "Japan",
+    "title": "HashiCorpの「HCP Terraform」、サービス停止からようやく回復。提供ソフトウェアについても問題ないと発表",
+    "originalTitle": "HashiCorpの「HCP Terraform」、サービス停止からようやく回復。提供ソフトウェアについても問題ないと",
+    "summary": "IBM傘下のHashiCorpは、社内システムやクラウドサービスへの外部からの侵入懸念に関する調査と検証を完了し、HCP Terraformのクラウドサービスおよびソフトウェア提供を再開しました。",
+    "url": "https://www.publickey1.jp/blog/26/hashicorphcp_terraform.html",
+    "watchlist": [
+      "Terraform"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "category": "cloud",
+    "source": "AWS What's New",
     "region": "Global",
-    "title": "Model Customization Studioの紹介：特化型モデル向けのエージェントガイド付き体験",
-    "originalTitle": "Introducing Model Customization Studio: An agent-guided experience for purpose-built models",
-    "summary": "Red Hat OpenShift AI 3.6のデベロッパープレビューとして提供されるModel Customization Studioは、データ取り込み、合成データ生成、モデル学習、評価を単一の環境に統合します。",
-    "url": "https://www.redhat.com/en/blog/introducing-model-customization-studio-agent-guided-experience-purpose-built-models",
+    "title": "Amazon Connect Customerがエージェント型CXデザイナーでのデータリクエスト認証を容易に",
+    "originalTitle": "Amazon Connect Customer makes it easier to authenticate data requests in agentic CX designer",
+    "summary": "Amazon Connect Customerは、エージェント型CXデザイナーにおけるデータリクエストでのOAuth 2.0利用をより簡単に行えるようにし、ビジネスシステムとの安全な接続を可能にしました。",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-agentic-cx-oauth/",
+    "watchlist": [
+      "MCP"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "category": "cloud",
+    "source": "Google Cloud Blog",
+    "region": "Global",
+    "title": "単一のセマンティックモデルでAIのインサイトからアクションへとループを閉じる",
+    "originalTitle": "Closing the loop from AI insights to action with one semantic model",
+    "summary": "多くの企業がAIの回答を超えてビジネスの実行支援を期待する中、AIエージェントのインサイトを実業務のアクションにつなげる課題解決に向けたアプローチが解説されています。",
+    "url": "https://cloud.google.com/blog/products/data-analytics/one-semantic-model-for-insights-and-actions/",
     "watchlist": [
       "Agent"
     ]
   },
   {
     "date": "2026-12-17",
-    "category": "security",
-    "source": "AWS Security Blog",
+    "category": "ai",
+    "source": "OpenAI News",
     "region": "Global",
-    "title": "AWSにおけるPQC（耐量子暗号）移行の加速",
-    "originalTitle": "Accelerating PQC migration on AWS",
-    "summary": "アマゾンはAnthropicやOpenAIなどのテクノロジー企業と共に、米政府が推奨する耐量子暗号（PQC）の採用加速に向けた支援を表明しました。",
-    "url": "https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/",
+    "title": "ドイツテレコムがいかにして会話を接続に変えているか",
+    "originalTitle": "How Deutsche Telekom turns conversation into connection",
+    "summary": "ドイツテレコムがOpenAIのモデルとCodexを活用し、電話通話にリアルタイムのAI翻訳を組み込んで言語の壁を打破している事例が紹介されました。",
+    "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
     "watchlist": [
-      "AWS",
       "OpenAI"
     ]
   },
   {
     "date": "2026-12-17",
-    "category": "security",
-    "source": "AWS Security Blog",
+    "category": "ai",
+    "source": "Google DeepMind",
     "region": "Global",
-    "title": "Landing Zone Accelerator on AWSユニバーサルコンフィギュレーションおよびLZAコンプライアンスワークブックの紹介",
-    "originalTitle": "Introducing the Landing Zone Accelerator on AWS Universal Configuration and LZA Compliance Workbook",
-    "summary": "AWSにおけるガバナンスとコンプライアンスを強化するため、最新のLZAコンプライアンスワークブック（v1.4.0）を含む設定ガイドラインが更新・公開されました。",
-    "url": "https://aws.amazon.com/blogs/security/introducing-the-landing-zone-accelerator-on-aws-universal-configuration-and-lza-compliance-workbook/",
+    "title": "Gemini Titaniumによる最先端サイバー防衛の推進",
+    "originalTitle": "Advancing frontier cyber defense with Gemini Titanium",
+    "summary": "Google DeepMindは、最先端のサイバー防衛に向けた新しいモデル群として「Gemini Titanium」を発表しました。イノベーションとAIモデルの領域におけるセキュリティ強化を目指しています。",
+    "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
     "watchlist": [
-      "AWS"
-    ]
-  },
-  {
-    "date": "2026-12-17",
-    "category": "dev",
-    "source": "GitHub Trending",
-    "region": "Global",
-    "title": "Zaneris/passenger：クロスプラットフォーム対応のC#および.NET向けオープンソースIDE",
-    "originalTitle": "Zaneris/passenger (+523 stars today)",
-    "summary": "Avaloniaで構築されたWindows、macOS、Linux向けのC#/.NET用オープンソースIDEが登場。Roslynベースのエディタや独自のデバッガ、プロファイラ等を備えています。",
-    "url": "https://github.com/Zaneris/passenger",
-    "watchlist": [
-      "Linux",
-      "MCP"
-    ]
-  },
-  {
-    "date": "2026-12-17",
-    "category": "dev",
-    "source": "GitHub Trending",
-    "region": "Global",
-    "title": "jamwithai/production-agentic-rag-course：本番向けエージェント型RAG構築コース",
-    "originalTitle": "jamwithai/production-agentic-rag-course (+173 stars today)",
-    "summary": "GitHubのトレンドにおいて、実運用を視野に入れたエージェント型RAGシステムの構築手法を学べる学習リポジトリが注目を集めています。",
-    "url": "https://github.com/jamwithai/production-agentic-rag-course",
-    "watchlist": [
-      "RAG"
-    ]
-  },
-  {
-    "date": "2026-12-17",
-    "category": "dev",
-    "source": "GitHub Blog",
-    "region": "Global",
-    "title": "評価（evals）を活用してGitHub Copilotの効果を高める方法",
-    "originalTitle": "How to use evals to make GitHub Copilot more effective",
-    "summary": "GitHub Copilotを活用して日常的な開発スキルを向上・改善するためのステップバイステップガイドが公開され、効果的な評価プロセスの重要性が解説されています。",
-    "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
-    "watchlist": [
-      "Skills"
+      "Gemini"
     ]
   },
   {
@@ -1117,317 +1492,23 @@
     "category": "ai",
     "source": "ITmedia AI+",
     "region": "Japan",
-    "title": "Meta、「Muse Video 2」「Muse Image 2」公開 音声付き動画を最大30秒生成、長編動画の制作にも対応",
-    "originalTitle": "Meta、「Muse Video 2」「Muse Image 2」公開 音声付き動画を最大30秒生成、長編動画の制作にも対応",
-    "summary": "Metaは動画生成AI「Muse Video 2」と画像生成AI「Muse Image 2」を発表し、API等での提供を開始しました。Video 2では4から30秒の音声付き動画生成が可能で、一貫性を保った長編制作にも対応します。",
-    "url": "https://www.itmedia.co.jp/news/article/2612/17/2000004107/",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-17",
-    "category": "cloud",
-    "source": "AWS What's New",
-    "region": "Global",
-    "title": "Amazon Aurora DSQLがセーブポイントをサポート",
-    "originalTitle": "Amazon Aurora DSQL now supports savepoints",
-    "summary": "Amazon Aurora DSQLがPostgreSQLのSAVEPOINT、RELEASE SAVEPOINT、ROLLBACK TO SAVEPOINTコマンドによるセーブポイントをサポートし、トランザクションの部分的な取り消しなどが可能になりました。",
-    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-savepoints/",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-17",
-    "category": "infra",
-    "source": "Phoronix",
-    "region": "Global",
-    "title": "X.Org Server 26.1が5年ぶりのメジャーバージョンとしてリリース",
-    "originalTitle": "X.Org Server 26.1 Released As First Major Version In Five Years",
-    "summary": "X11ファン向けに、XWayland 26.1のリリースに続き、xorg-serverとしては5年ぶり初となるメジャーリリース「X.Org Server 2ondissement 26.1」が公開されました。",
-    "url": "https://www.phoronix.com/news/X.Org-Server-26.1",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-17",
-    "category": "security",
-    "source": "BleepingComputer",
-    "region": "Global",
-    "title": "高級時計メーカーOMEGA、顧客に影響を与えるデータ侵害を公表",
-    "originalTitle": "Luxury watchmaker OMEGA discloses data breach impacting customers",
-    "summary": "スイスの高級時計メーカーOMEGAは、ハッカーがサードパーティ製コンポーネントの脆弱性を悪用して顧客の個人データにアクセスしたことを明らかにしました。",
-    "url": "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-17",
-    "category": "security",
-    "source": "BleepingComputer",
-    "region": "Global",
-    "title": "ハッカーがFortiWebの重大な不備を突いて不正な管理者アカウントを作成",
-    "originalTitle": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
-    "summary": "FortinetのFortiWebにおける認証バイパスの脆弱性を突く攻撃が発生しており、攻撃者がバックドアの管理者アカウント作成や設定情報の窃取を行っていることが報告されています。",
-    "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-17",
-    "category": "bigtech",
-    "source": "ITmedia NEWS",
-    "region": "Japan",
-    "title": "タイムズカー情報漏えい、サポート終了フレームワークの脆弱性を4年放置し個人情報保護委員会が指導",
-    "originalTitle": "タイムズカー漏えい、サポート終了フレームワークの脆弱性を4年放置 診断「中」「Low」で後回し 個情委が指導",
-    "summary": "システムのWebサーバで利用していたフレームワークの脆弱性を悪用され不正アクセスが発生。診断結果が「中」や「Low」だったことや大規模改修が必要なことから4年間修正が放置されていたとして、個情委が指導を行いました。",
-    "url": "https://www.itmedia.co.jp/news/article/2612/17/2000004102/",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-17",
-    "category": "bigtech",
-    "source": "TechCrunch",
-    "region": "Global",
-    "title": "AppleのVision Pro、自社リテールスタッフの間で「死んだ製品のように感じられる」との声",
-    "originalTitle": "Apple’s Vision Pro “feels like a dead product” to its own retail staff",
-    "summary": "Appleの空間コンピュータVision Proについて、実際の店舗スタッフの間から熱量が失われ、将来性に疑問の声が上がっていることが報じられています。",
-    "url": "https://techcrunch.com/2026/12/16/apples-vision-pro-feels-like-a-dead-product-to-its-own-retail-staff/",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-17",
-    "category": "bigtech",
-    "source": "Impress Watch",
-    "region": "Japan",
-    "title": "「カシオウォッチ」定番モデルにゴールドのメッシュブレスレットが登場",
-    "originalTitle": "「カシオウォッチ」定番モデルにゴールドのメッシュブレスレット",
-    "summary": "カシオ計算機は、「CASIO CLASSIC」シリーズの新作として、ゴールドカラーのメッシュブレスレットを組み合わせたクオーツ式腕時計の定番モデル3機種を発売しました。",
-    "url": "https://www.watch.impress.co.jp/docs/news/2164220.html",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-17",
-    "category": "bigtech",
-    "source": "Impress Watch",
-    "region": "Japan",
-    "title": "2027年に向けたNISA戦略：年初一括投資と積立投資のどちらが有利か",
-    "originalTitle": "【お金の教室】NISAは年初一括よりも積立が有利!? 27年に向けて知っておくべきこと",
-    "summary": "2027年のNISA活用法として、年初一括投資と毎月の積立投資のメリット・デメリットについて、世界的な株価変動や主要な投資信託の値動きを交えて解説されています。",
-    "url": "https://www.watch.impress.co.jp/docs/series/tsukamoto/2163332.html",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-16",
-    "category": "ai",
-    "source": "OpenAI News",
-    "region": "Global",
-    "title": "動的ウィアード・マシン・プログラミングによるNGINXの脆弱性評価",
-    "originalTitle": "Dynamic Weird Machine Programming",
-    "summary": "OpenAIはGPT-6 Cyberと動的ウィアード・マシン・プログラミングを利用してNGINXのHTTP/2脆弱性を評価しました。一部の欠陥は、従来考えられていたよりも確実に悪用可能である可能性があります。",
-    "url": "https://openai.com/index/dynamic-weird-machine-programming",
+    "title": "「Claude for Outlook」正式提供 Excel、PowerPoint、Wordと出そろう",
+    "originalTitle": "「Claude for Outlook」正式提供 Excel、PowerPoint、Wordと出そろう",
+    "summary": "米Anthropicは、AIサービス「Claude」をMicrosoftのOutlook上で利用できる「Claude for Outlook」を正式に提供開始しました。これによりExcel、PowerPoint、Wordに続き、主要なMicrosoft Office製品群への連携が出そろいました。",
+    "url": "https://www.itmedia.co.jp/aiplus/article/2612/17/2000004108/",
     "watchlist": [
-      "OpenAI"
+      "Claude"
     ]
-  },
-  {
-    "date": "2026-12-16",
-    "category": "ai",
-    "source": "Google DeepMind",
-    "region": "Global",
-    "title": "Gemini 4が科学者の研究加速をどのように支援しているか",
-    "originalTitle": "How Gemini 4 is helping scientists accelerate their research",
-    "summary": "Google DeepMindは、Gemini 4が形式検証された量子証明や高速なオープンソースシミュレーションを通じて、科学研究をどのように加速しているかを紹介しています。",
-    "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
-    "watchlist": [
-      "Gemini"
-    ]
-  },
-  {
-    "date": "2026-12-16",
-    "category": "ai",
-    "source": "Google DeepMind",
-    "region": "Global",
-    "title": "Gemini Decision 2：フロンティア決定モデル",
-    "originalTitle": "Gemini Decision 2: A frontier decision model",
-    "summary": "Gemini Decision 2はArtificial Analysis Decision Indexにおいてフロンティアモデルとなり、スコアを13ポイント伸ばしました。",
-    "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
-    "watchlist": [
-      "Gemini"
-    ]
-  },
-  {
-    "date": "2026-12-16",
-    "category": "dev",
-    "source": "GitHub Trending",
-    "region": "Global",
-    "title": "NousResearchによる自己改善型AIエージェント「Hermes Agent」",
-    "originalTitle": "NousResearch/hermes-agent (+672 stars today)",
-    "summary": "Nous Researchが開発したHermes Agentは、経験からスキルを構築するビルトインの学習ループを備えた自己改善型のAIエージェントです。",
-    "url": "https://github.com/NousResearch/hermes-agent",
-    "watchlist": [
-      "Agent"
-    ]
-  },
-  {
-    "date": "2026-12-16",
-    "category": "dev",
-    "source": "GitHub Trending",
-    "region": "Global",
-    "title": "自律型レッドチームエージェント「BitterSecurity/Decepticon」",
-    "originalTitle": "BitterSecurity/Decepticon (+1,685 stars today)",
-    "summary": "AIハッカーツールとして注目されるDecepticonは、コード全体をRustへ移植中で、Windows、Linux、macOS向けのデスクトップアプリも開発されています。",
-    "url": "https://github.com/BitterSecurity/Decepticon",
-    "watchlist": [
-      "Agent"
-    ]
-  },
-  {
-    "date": "2026-12-16",
-    "category": "ai",
-    "source": "Google DeepMind",
-    "region": "Global",
-    "title": "Lyria 4：音楽生成を共同制作へと進化させる",
-    "originalTitle": "Lyria 4: Evolving music generation into co-production",
-    "summary": "DeepMindのLyria 4は、深い音楽的理解、優れた編集機能、そしてスタジオ品質のサウンドを提供し、音楽生成を次のステージへ進化させます。",
-    "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-16",
-    "category": "ai",
-    "source": "Hugging Face Blog",
-    "region": "Global",
-    "title": "NVIDIA Kumo-Labsの表形式言語予測モデルがLLMにインプレース学習をもたらす",
-    "originalTitle": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
-    "summary": "NVIDIAのKumo-Labsが発表した新しい表形式データ向けモデルにより、LLMにおけるコンテキスト内学習の可能性がさらに広がります。",
-    "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-16",
-    "category": "cloud",
-    "source": "Google Cloud Blog",
-    "region": "Global",
-    "title": "セマンティックキャッシュによるトークン使用量の最適化",
-    "originalTitle": "Optimizing token usage with semantic caching",
-    "summary": "AIアプリケーションが開発から本番環境へ移行するにつれ、企業はパフォーマンス向上とコスト削減のために信頼性の高いインフラストラクチャとキャッシュ戦略を求めています。",
-    "url": "https://cloud.google.com/blog/products/databases/semantic-caching-with-memorystore-for-valkey-on-google-cloud/",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-16",
-    "category": "cloud",
-    "source": "Publickey",
-    "region": "Japan",
-    "title": "RISC-Vの命令セットアーキテクチャ、ISO/IEC国際標準として正式承認される",
-    "originalTitle": "RISC-Vの命令セットアーキテクチャ、ISO/IEC国際標準として正式承認される",
-    "summary": "オープンなCPUアーキテクチャ「RISC-V」の仕様策定を推進するRISC-V Internationalは、その命令セットがISO/IEC国際標準として正式承認されたことを発表しました。",
-    "url": "https://www.publickey1.jp/blog/26/risc-visoiec.html",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-16",
-    "category": "cloud",
-    "source": "Publickey",
-    "region": "Japan",
-    "title": "日本国内のソフトウェアとクラウドサービスの市場規模、2029年には約6兆4000億円に到達",
-    "originalTitle": "日本国内のソフトウェアとクラウドサービスの市場規模、2029年には約6兆4000億円に。基幹業務アプリケーション市場が高成長を見込む。ITRが予想",
-    "summary": "ITRの予測によると、日本国内のソフトウェアおよびクラウドサービス市場は基幹業務システムのモダナイゼーションに牽引され、2029年には約6兆4200億円規模に成長すると見込まれています。",
-    "url": "https://www.publickey1.jp/blog/26/202964000itr.html",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-16",
-    "category": "infra",
-    "source": "LWN.net",
-    "region": "Global",
-    "title": "AccountsServiceとshadow-utils経由のローカル特権昇格",
-    "originalTitle": "Local privilege escalation via AccountsService and shadow-utils",
-    "summary": "アレハンドロ・コロマール氏は、shadow-utilsをAccountsServiceのD-Busサービスと組み合わせて使用した際に発生するローカル特権昇格の脆弱性を発表し、修正版を公開しました。",
-    "url": "https://lwn.net/Articles/1114185/",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-16",
-    "category": "infra",
-    "source": "LWN.net",
-    "region": "Global",
-    "title": "BPFにおけるキャンセルサポートの実装",
-    "originalTitle": "[$] Cancellation support in BPF",
-    "summary": "長すぎるループや再帰関数などにより異常終了するBPFプログラムに対し、新たにキャンセルサポート機能が統合され、安全な処理の制御が可能になります。",
-    "url": "https://lwn.net/Articles/1112695/",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-16",
-    "category": "infra",
-    "source": "Phoronix",
-    "region": "Global",
-    "title": "VirtIO環境でのRADVによるVulkanパフォーマンスの向上",
-    "originalTitle": "RADV Sees A Nice Performance Boost For VirtIO Usage With Few Lines Of Code",
-    "summary": "仮想マシン上のVirtIO環境でRadeon RADV Vulkanドライバを利用するユーザー向けに、Mesa 27.0に向けて大幅なパフォーマンス最適化パッチがマージされました。",
-    "url": "https://www.phoronix.com/news/RADV-VirtIO-More-2026-Perf",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-16",
-    "category": "infra",
-    "source": "LWN.net",
-    "region": "Global",
-    "title": "各種Linuxディストリビューションのセキュリティアップデート",
-    "originalTitle": "Security updates for Tuesday",
-    "summary": "AlmaLinux、Debian、Fedoraなどの各ディストリビューションから、dbusやgrafana、network-manager-sstpなどの脆弱性に対応するセキュリティアップデートが発行されました。",
-    "url": "https://lwn.net/Articles/1114183/",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-16",
-    "category": "infra",
-    "source": "InfoQ Japan",
-    "region": "Japan",
-    "title": "AIを用いた根本原因分析がモデル推論からコンテキストエンジニアリングへシフト",
-    "originalTitle": "AI根本原因分析がモデル推論からコンテキストエンジニアリングにシフト",
-    "summary": "オブザーバビリティエンジニアの間で、AI支援による根本原因分析のボトルネックはモデルの推論能力ではなく、適切なデータを供給するパイプラインの構築に移行しているという見方が広がっています。",
-    "url": "https://www.infoq.com/jp/news/2026/12/ai-rca-context-engineering/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-16",
-    "category": "dev",
-    "source": "Hacker News (Top)",
-    "region": "Global",
-    "title": "AI攻撃ツールが技術的負債へのマージコールを加速させる",
-    "originalTitle": "AI attack tools are making margin calls on tech debt",
-    "summary": "AIを活用した攻撃ツールの台頭により、企業が長年放置してきた技術的負債や脆弱性が、これまでにないスピードでセキュリティ上の重大なリスクとして顕在化しています。",
-    "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-16",
-    "category": "dev",
-    "source": "Zenn",
-    "region": "Japan",
-    "title": "『エンジニアのための自己管理入門』が伝える燃え尽き防止の重要性",
-    "originalTitle": "『エンジニアのための自己管理入門』はいつか燃え尽きてしまうあなたのための一冊",
-    "summary": "多忙な日々を送るエンジニアに向けて、日々のメンタルケアや自己管理の重要性を説いた書籍のレビューが話題を集めています。",
-    "url": "https://zenn.dev/levtech/articles/for-you-who-will-burn-out-someday",
-    "watchlist": []
-  },
-  {
-    "date": "2026-12-16",
-    "category": "bigtech",
-    "source": "TechCrunch",
-    "region": "Global",
-    "title": "MetaがWhatsAppでのInstinct終了後にインドで「Muse」を展開",
-    "originalTitle": "Meta brings Muse to India after forcing Instinct off WhatsApp",
-    "summary": "Metaは、米国でのデビューから3ヶ月以上経ち、WhatsAppでのサービス終了直後に、5億人以上のユーザーを持つ最大の市場であるインドでAIエージェント「Muse」を投入しました。",
-    "url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
-    "watchlist": []
   },
   {
     "date": "2026-12-16",
     "category": "bigtech",
     "source": "ITmedia NEWS",
     "region": "Japan",
-    "title": "企業の約7割が2027年の「年賀状を出さない」と回答、個人情報リスクへの懸念も",
-    "originalTitle": "「年賀状離れ」加速か 2027年は企業の約7割が「出さない」 個人情報リスク懸念も",
-    "summary": "東京商工リサーチの調査によると、2027年の年賀状を出す企業は32.6％にとどまり、必要性の欠如や個人情報の取り扱いリスクが理由として挙げられています。",
-    "url": "https://www.itmedia.co.jp/news/article/2612/16/2000004073/",
+    "title": "DCMがセキュリティ対策とシステム老朽化を理由に通販サイトを閉店し全面刷新へ",
+    "originalTitle": "セキュリティ対策で通販サイト閉店→全面刷新へ ホームセンターのDCM「現行システムは老朽化」",
+    "summary": "ホームセンターを運営するDCMは、他社での個人情報漏えい事案などを踏まえ、セキュリティ対策と現行システムの老朽化に対応するため、通販サイトを一時閉店して全面刷新を行うことを発表しました。",
+    "url": "https://www.itmedia.co.jp/news/article/2612/16/2000004071/",
     "watchlist": []
   },
   {
@@ -1446,10 +1527,218 @@
     "category": "bigtech",
     "source": "ITmedia NEWS",
     "region": "Japan",
-    "title": "DCMがセキュリティ対策とシステム老朽化を理由に通販サイトを閉店し全面刷新へ",
-    "originalTitle": "セキュリティ対策で通販サイト閉店→全面刷新へ ホームセンターのDCM「現行システムは老朽化」",
-    "summary": "ホームセンターを運営するDCMは、他社での個人情報漏えい事案などを踏まえ、セキュリティ対策と現行システムの老朽化に対応するため、通販サイトを一時閉店して全面刷新を行うことを発表しました。",
-    "url": "https://www.itmedia.co.jp/news/article/2612/16/2000004071/",
+    "title": "企業の約7割が2027年の「年賀状を出さない」と回答、個人情報リスクへの懸念も",
+    "originalTitle": "「年賀状離れ」加速か 2027年は企業の約7割が「出さない」 個人情報リスク懸念も",
+    "summary": "東京商工リサーチの調査によると、2027年の年賀状を出す企業は32.6％にとどまり、必要性の欠如や個人情報の取り扱いリスクが理由として挙げられています。",
+    "url": "https://www.itmedia.co.jp/news/article/2612/16/2000004073/",
     "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "bigtech",
+    "source": "TechCrunch",
+    "region": "Global",
+    "title": "MetaがWhatsAppでのInstinct終了後にインドで「Muse」を展開",
+    "originalTitle": "Meta brings Muse to India after forcing Instinct off WhatsApp",
+    "summary": "Metaは、米国でのデビューから3ヶ月以上経ち、WhatsAppでのサービス終了直後に、5億人以上のユーザーを持つ最大の市場であるインドでAIエージェント「Muse」を投入しました。",
+    "url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "dev",
+    "source": "Zenn",
+    "region": "Japan",
+    "title": "『エンジニアのための自己管理入門』が伝える燃え尽き防止の重要性",
+    "originalTitle": "『エンジニアのための自己管理入門』はいつか燃え尽きてしまうあなたのための一冊",
+    "summary": "多忙な日々を送るエンジニアに向けて、日々のメンタルケアや自己管理の重要性を説いた書籍のレビューが話題を集めています。",
+    "url": "https://zenn.dev/levtech/articles/for-you-who-will-burn-out-someday",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "dev",
+    "source": "Hacker News (Top)",
+    "region": "Global",
+    "title": "AI攻撃ツールが技術的負債へのマージコールを加速させる",
+    "originalTitle": "AI attack tools are making margin calls on tech debt",
+    "summary": "AIを活用した攻撃ツールの台頭により、企業が長年放置してきた技術的負債や脆弱性が、これまでにないスピードでセキュリティ上の重大なリスクとして顕在化しています。",
+    "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "infra",
+    "source": "InfoQ Japan",
+    "region": "Japan",
+    "title": "AIを用いた根本原因分析がモデル推論からコンテキストエンジニアリングへシフト",
+    "originalTitle": "AI根本原因分析がモデル推論からコンテキストエンジニアリングにシフト",
+    "summary": "オブザーバビリティエンジニアの間で、AI支援による根本原因分析のボトルネックはモデルの推論能力ではなく、適切なデータを供給するパイプラインの構築に移行しているという見方が広がっています。",
+    "url": "https://www.infoq.com/jp/news/2026/12/ai-rca-context-engineering/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "infra",
+    "source": "LWN.net",
+    "region": "Global",
+    "title": "各種Linuxディストリビューションのセキュリティアップデート",
+    "originalTitle": "Security updates for Tuesday",
+    "summary": "AlmaLinux、Debian、Fedoraなどの各ディストリビューションから、dbusやgrafana、network-manager-sstpなどの脆弱性に対応するセキュリティアップデートが発行されました。",
+    "url": "https://lwn.net/Articles/1114183/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "infra",
+    "source": "Phoronix",
+    "region": "Global",
+    "title": "VirtIO環境でのRADVによるVulkanパフォーマンスの向上",
+    "originalTitle": "RADV Sees A Nice Performance Boost For VirtIO Usage With Few Lines Of Code",
+    "summary": "仮想マシン上のVirtIO環境でRadeon RADV Vulkanドライバを利用するユーザー向けに、Mesa 27.0に向けて大幅なパフォーマンス最適化パッチがマージされました。",
+    "url": "https://www.phoronix.com/news/RADV-VirtIO-More-2026-Perf",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "infra",
+    "source": "LWN.net",
+    "region": "Global",
+    "title": "BPFにおけるキャンセルサポートの実装",
+    "originalTitle": "[$] Cancellation support in BPF",
+    "summary": "長すぎるループや再帰関数などにより異常終了するBPFプログラムに対し、新たにキャンセルサポート機能が統合され、安全な処理の制御が可能になります。",
+    "url": "https://lwn.net/Articles/1112695/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "infra",
+    "source": "LWN.net",
+    "region": "Global",
+    "title": "AccountsServiceとshadow-utils経由のローカル特権昇格",
+    "originalTitle": "Local privilege escalation via AccountsService and shadow-utils",
+    "summary": "アレハンドロ・コロマール氏は、shadow-utilsをAccountsServiceのD-Busサービスと組み合わせて使用した際に発生するローカル特権昇格の脆弱性を発表し、修正版を公開しました。",
+    "url": "https://lwn.net/Articles/1114185/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "cloud",
+    "source": "Publickey",
+    "region": "Japan",
+    "title": "日本国内のソフトウェアとクラウドサービスの市場規模、2029年には約6兆4000億円に到達",
+    "originalTitle": "日本国内のソフトウェアとクラウドサービスの市場規模、2029年には約6兆4000億円に。基幹業務アプリケーション市場が高成長を見込む。ITRが予想",
+    "summary": "ITRの予測によると、日本国内のソフトウェアおよびクラウドサービス市場は基幹業務システムのモダナイゼーションに牽引され、2029年には約6兆4200億円規模に成長すると見込まれています。",
+    "url": "https://www.publickey1.jp/blog/26/202964000itr.html",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "cloud",
+    "source": "Publickey",
+    "region": "Japan",
+    "title": "RISC-Vの命令セットアーキテクチャ、ISO/IEC国際標準として正式承認される",
+    "originalTitle": "RISC-Vの命令セットアーキテクチャ、ISO/IEC国際標準として正式承認される",
+    "summary": "オープンなCPUアーキテクチャ「RISC-V」の仕様策定を推進するRISC-V Internationalは、その命令セットがISO/IEC国際標準として正式承認されたことを発表しました。",
+    "url": "https://www.publickey1.jp/blog/26/risc-visoiec.html",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "cloud",
+    "source": "Google Cloud Blog",
+    "region": "Global",
+    "title": "セマンティックキャッシュによるトークン使用量の最適化",
+    "originalTitle": "Optimizing token usage with semantic caching",
+    "summary": "AIアプリケーションが開発から本番環境へ移行するにつれ、企業はパフォーマンス向上とコスト削減のために信頼性の高いインフラストラクチャとキャッシュ戦略を求めています。",
+    "url": "https://cloud.google.com/blog/products/databases/semantic-caching-with-memorystore-for-valkey-on-google-cloud/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "ai",
+    "source": "Hugging Face Blog",
+    "region": "Global",
+    "title": "NVIDIA Kumo-Labsの表形式言語予測モデルがLLMにインプレース学習をもたらす",
+    "originalTitle": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
+    "summary": "NVIDIAのKumo-Labsが発表した新しい表形式データ向けモデルにより、LLMにおけるコンテキスト内学習の可能性がさらに広がります。",
+    "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "ai",
+    "source": "Google DeepMind",
+    "region": "Global",
+    "title": "Lyria 4：音楽生成を共同制作へと進化させる",
+    "originalTitle": "Lyria 4: Evolving music generation into co-production",
+    "summary": "DeepMindのLyria 4は、深い音楽的理解、優れた編集機能、そしてスタジオ品質のサウンドを提供し、音楽生成を次のステージへ進化させます。",
+    "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+    "watchlist": []
+  },
+  {
+    "date": "2026-12-16",
+    "category": "dev",
+    "source": "GitHub Trending",
+    "region": "Global",
+    "title": "自律型レッドチームエージェント「BitterSecurity/Decepticon」",
+    "originalTitle": "BitterSecurity/Decepticon (+1,685 stars today)",
+    "summary": "AIハッカーツールとして注目されるDecepticonは、コード全体をRustへ移植中で、Windows、Linux、macOS向けのデスクトップアプリも開発されています。",
+    "url": "https://github.com/BitterSecurity/Decepticon",
+    "watchlist": [
+      "Agent"
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "category": "dev",
+    "source": "GitHub Trending",
+    "region": "Global",
+    "title": "NousResearchによる自己改善型AIエージェント「Hermes Agent」",
+    "originalTitle": "NousResearch/hermes-agent (+672 stars today)",
+    "summary": "Nous Researchが開発したHermes Agentは、経験からスキルを構築するビルトインの学習ループを備えた自己改善型のAIエージェントです。",
+    "url": "https://github.com/NousResearch/hermes-agent",
+    "watchlist": [
+      "Agent"
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "category": "ai",
+    "source": "Google DeepMind",
+    "region": "Global",
+    "title": "Gemini Decision 2：フロンティア決定モデル",
+    "originalTitle": "Gemini Decision 2: A frontier decision model",
+    "summary": "Gemini Decision 2はArtificial Analysis Decision Indexにおいてフロンティアモデルとなり、スコアを13ポイント伸ばしました。",
+    "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+    "watchlist": [
+      "Gemini"
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "category": "ai",
+    "source": "Google DeepMind",
+    "region": "Global",
+    "title": "Gemini 4が科学者の研究加速をどのように支援しているか",
+    "originalTitle": "How Gemini 4 is helping scientists accelerate their research",
+    "summary": "Google DeepMindは、Gemini 4が形式検証された量子証明や高速なオープンソースシミュレーションを通じて、科学研究をどのように加速しているかを紹介しています。",
+    "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+    "watchlist": [
+      "Gemini"
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "category": "ai",
+    "source": "OpenAI News",
+    "region": "Global",
+    "title": "動的ウィアード・マシン・プログラミングによるNGINXの脆弱性評価",
+    "originalTitle": "Dynamic Weird Machine Programming",
+    "summary": "OpenAIはGPT-6 Cyberと動的ウィアード・マシン・プログラミングを利用してNGINXのHTTP/2脆弱性を評価しました。一部の欠陥は、従来考えられていたよりも確実に悪用可能である可能性があります。",
+    "url": "https://openai.com/index/dynamic-weird-machine-programming",
+    "watchlist": [
+      "OpenAI"
+    ]
   }
 ]
