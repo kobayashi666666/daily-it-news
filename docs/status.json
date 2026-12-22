@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-22T01:33:44.310Z",
-  "dateSlug": "2026-12-22",
+  "updatedAt": "2026-12-22T23:53:03.306Z",
+  "dateSlug": "2026-12-23",
   "totalFeeds": 31,
   "healthyFeeds": 31,
   "failingFeeds": 0,
@@ -13,8 +13,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 316,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
+      "lastDurationMs": 323,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
       "lastError": null
     },
     {
@@ -25,8 +25,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 184,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
+      "lastDurationMs": 168,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
       "lastError": null
     },
     {
@@ -37,8 +37,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 5784,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
+      "lastDurationMs": 5497,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
       "lastError": null
     },
     {
@@ -49,8 +49,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 130,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
+      "lastDurationMs": 352,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
       "lastError": null
     },
     {
@@ -61,8 +61,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 542,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
+      "lastDurationMs": 733,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
       "lastError": null
     },
     {
@@ -73,8 +73,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 630,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
+      "lastDurationMs": 768,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
       "lastError": null
     },
     {
@@ -85,8 +85,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 106,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
+      "lastDurationMs": 141,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
       "lastError": null
     },
     {
@@ -97,8 +97,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 307,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
+      "lastDurationMs": 284,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
       "lastError": null
     },
     {
@@ -109,8 +109,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 96,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
+      "lastDurationMs": 207,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
       "lastError": null
     },
     {
@@ -121,8 +121,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 331,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
+      "lastDurationMs": 425,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
       "lastError": null
     },
     {
@@ -133,8 +133,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 129,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
+      "lastDurationMs": 211,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
       "lastError": null
     },
     {
@@ -145,8 +145,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 590,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
+      "lastDurationMs": 364,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
       "lastError": null
     },
     {
@@ -157,20 +157,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 252,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
-      "lastError": null
-    },
-    {
-      "name": "OpenAI News",
-      "category": "ai",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 5,
-      "lastDurationMs": 196,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
+      "lastDurationMs": 294,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
       "lastError": null
     },
     {
@@ -180,9 +168,45 @@
       "healthy": true,
       "consecutiveFailures": 0,
       "uptimePct": 100,
-      "lastFetchedCount": 5,
-      "lastDurationMs": 164,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
+      "lastFetchedCount": 6,
+      "lastDurationMs": 161,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
+      "lastError": null
+    },
+    {
+      "name": "AWS Security Blog",
+      "category": "security",
+      "region": "Global",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 4,
+      "lastDurationMs": 101,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
+      "lastError": null
+    },
+    {
+      "name": "Cloudflare Blog",
+      "category": "cloud",
+      "region": "Global",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 4,
+      "lastDurationMs": 262,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
+      "lastError": null
+    },
+    {
+      "name": "CNCF Blog",
+      "category": "infra",
+      "region": "Global",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 4,
+      "lastDurationMs": 293,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
       "lastError": null
     },
     {
@@ -193,56 +217,20 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 4,
-      "lastDurationMs": 1410,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
+      "lastDurationMs": 1335,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
       "lastError": null
     },
     {
-      "name": "Publickey",
-      "category": "cloud",
-      "region": "Japan",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 4,
-      "lastDurationMs": 109,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
-      "lastError": null
-    },
-    {
-      "name": "Simon Willison's Weblog",
+      "name": "OpenAI News",
       "category": "ai",
       "region": "Global",
       "healthy": true,
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 4,
-      "lastDurationMs": 270,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
-      "lastError": null
-    },
-    {
-      "name": "CNCF Blog",
-      "category": "infra",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 3,
-      "lastDurationMs": 230,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
-      "lastError": null
-    },
-    {
-      "name": "AWS Security Blog",
-      "category": "security",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 2,
-      "lastDurationMs": 67,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
+      "lastDurationMs": 223,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
       "lastError": null
     },
     {
@@ -252,9 +240,21 @@
       "healthy": true,
       "consecutiveFailures": 0,
       "uptimePct": 100,
-      "lastFetchedCount": 2,
-      "lastDurationMs": 199,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
+      "lastFetchedCount": 3,
+      "lastDurationMs": 356,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
+      "lastError": null
+    },
+    {
+      "name": "Simon Willison's Weblog",
+      "category": "ai",
+      "region": "Global",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 3,
+      "lastDurationMs": 308,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
       "lastError": null
     },
     {
@@ -265,32 +265,56 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 2,
-      "lastDurationMs": 212,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
+      "lastDurationMs": 234,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
       "lastError": null
     },
     {
-      "name": "Cloudflare Blog",
+      "name": "Publickey",
       "category": "cloud",
+      "region": "Japan",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 2,
+      "lastDurationMs": 258,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
+      "lastError": null
+    },
+    {
+      "name": "Red Hat Blog",
+      "category": "infra",
+      "region": "Global",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 2,
+      "lastDurationMs": 207,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
+      "lastError": null
+    },
+    {
+      "name": "Google DeepMind",
+      "category": "ai",
       "region": "Global",
       "healthy": true,
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 1,
-      "lastDurationMs": 124,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
+      "lastDurationMs": 282,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
       "lastError": null
     },
     {
-      "name": "JPCERT/CC Eyes",
-      "category": "security",
+      "name": "InfoQ Japan",
+      "category": "infra",
       "region": "Japan",
       "healthy": true,
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 1,
-      "lastDurationMs": 899,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
+      "lastDurationMs": 457,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
       "lastError": null
     },
     {
@@ -301,8 +325,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 1,
-      "lastDurationMs": 191,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
+      "lastDurationMs": 289,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
       "lastError": null
     },
     {
@@ -313,8 +337,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 1,
-      "lastDurationMs": 497,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
+      "lastDurationMs": 336,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
       "lastError": null
     },
     {
@@ -325,8 +349,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 191,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
+      "lastDurationMs": 192,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
       "lastError": null
     },
     {
@@ -337,44 +361,20 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 303,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
+      "lastDurationMs": 334,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
       "lastError": null
     },
     {
-      "name": "Google DeepMind",
-      "category": "ai",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 0,
-      "lastDurationMs": 293,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
-      "lastError": null
-    },
-    {
-      "name": "InfoQ Japan",
-      "category": "infra",
+      "name": "JPCERT/CC Eyes",
+      "category": "security",
       "region": "Japan",
       "healthy": true,
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 324,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
-      "lastError": null
-    },
-    {
-      "name": "Red Hat Blog",
-      "category": "infra",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 0,
-      "lastDurationMs": 293,
-      "lastCheckedAt": "2026-12-22T01:33:31.259Z",
+      "lastDurationMs": 1040,
+      "lastCheckedAt": "2026-12-22T23:52:53.824Z",
       "lastError": null
     }
   ]
