@@ -1,0 +1,2687 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily IT News — 2026年12月22日(火)</title>
+  <meta name="theme-color" content="#191816" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="alternate" type="application/rss+xml" title="Daily IT News RSS" href="feed.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --bg: #f5f2eb;
+      --surface: #fdfcfa;
+      --surface-muted: #ece8df;
+      --text: #1f1e1c;
+      --text-secondary: #4a4741;
+      --text-muted: #736e65;
+      --border: rgba(31, 30, 28, 0.1);
+      --border-strong: rgba(31, 30, 28, 0.2);
+      --accent: #b55233;
+      --accent-hover: #9a4227;
+      --accent-soft: rgba(181, 82, 51, 0.11);
+      --accent-border: rgba(181, 82, 51, 0.36);
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --selection-bg: rgba(198, 97, 63, 0.2);
+      --selection-text: #1f1e1c;
+      --shadow-sm: 0 1px 2px rgba(31, 30, 28, 0.04);
+      --shadow-md: 0 8px 24px -8px rgba(31, 30, 28, 0.12), 0 2px 6px -2px rgba(31, 30, 28, 0.05);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --font-serif: Georgia, "Hiragino Mincho ProN", "Yu Mincho", "Songti SC", "Noto Serif JP", serif;
+      --font-sans: "Plus Jakarta Sans", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #191816;
+      --surface: #23211e;
+      --surface-muted: #2e2b27;
+      --text: #f2efe9;
+      --text-secondary: #c7c2b8;
+      --text-muted: #969085;
+      --border: rgba(242, 239, 233, 0.1);
+      --border-strong: rgba(242, 239, 233, 0.2);
+      --accent: #e07a5f;
+      --accent-hover: #eb9178;
+      --accent-soft: rgba(224, 122, 95, 0.16);
+      --accent-border: rgba(224, 122, 95, 0.42);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --warn-bg: rgba(245, 158, 11, 0.18);
+      --warn-text: #fcd34d;
+      --selection-bg: rgba(224, 122, 95, 0.28);
+      --selection-text: #f2efe9;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 26px -8px rgba(0, 0, 0, 0.52);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    ::selection { background: var(--selection-bg); color: var(--selection-text); }
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--border-strong) transparent;
+      scrollbar-width: thin;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+      text-underline-offset: 3px;
+    }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 50;
+      transition: width 80ms linear;
+    }
+
+    .page-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* Top Masthead */
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+    }
+
+    .brand-monogram {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--text);
+      color: var(--bg);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .masthead-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out), background 160ms var(--ease-out);
+    }
+
+    .nav-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-muted);
+    }
+
+    .icon-btn {
+      width: 38px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    /* Editorial Header */
+    .edition-header {
+      padding: 36px 0 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edition-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px 24px;
+      margin-bottom: 14px;
+    }
+
+    .edition-header h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3.4vw, 34px);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .edition-date {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .edition-intro {
+      margin: 0 0 20px;
+      max-width: 68ch;
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      line-height: 1.78;
+    }
+
+    .edition-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .notice-banner {
+      margin-top: 20px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid #f59e0b;
+      background: #fffbeb;
+      color: #78350f;
+      font-size: 13.5px;
+    }
+
+    [data-theme="dark"] .notice-banner {
+      background: rgba(245, 158, 11, 0.12);
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    /* Highlights Section */
+    .highlights-section { padding: 36px 0 8px; }
+
+    .section-heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-heading-row h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .section-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .highlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 200ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 200ms var(--ease-out);
+    }
+
+    .highlight-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .highlight-card:hover .highlight-title a {
+      color: var(--accent);
+    }
+
+    .highlight-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-wrap: balance;
+    }
+
+    .highlight-title a:hover { color: var(--accent); text-decoration: underline; }
+
+    .highlight-body {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.68;
+      flex: 1;
+    }
+
+    /* Sticky Controls Bar */
+    .controls-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 16px 0 14px;
+      margin-top: 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .controls-top-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 1;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      color: var(--text-muted);
+      pointer-events: none;
+      display: inline-flex;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 40px 8px 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+    }
+
+    .search-input::placeholder { color: var(--text-muted); }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 6px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.visible { display: inline-flex; }
+    .search-clear:hover { background: var(--surface-muted); color: var(--text); }
+
+    .export-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+    .export-btn.visible { display: inline-flex; }
+    .export-btn:hover { background: var(--accent); color: #ffffff; }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+
+    .filter-chip:hover { border-color: var(--border-strong); color: var(--text); }
+    .filter-chip.active { background: var(--text); border-color: var(--text); color: var(--bg); }
+
+    .unread-toggle {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 150ms var(--ease-out);
+    }
+    .unread-toggle:hover { border-color: var(--border-strong); color: var(--text); }
+    .unread-toggle[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--cat-color, var(--accent));
+    }
+
+    .filter-chip.active .chip-dot { background: currentColor; }
+
+    .chip-count {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      opacity: 0.72;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Category Sections & Article Cards */
+    .category-section { padding-top: 40px; }
+
+    .category-heading-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .cat-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+    .category-heading-row h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.015em; }
+
+    .cat-count {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .articles-stack { display: grid; gap: 12px; }
+
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 200ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 200ms var(--ease-out), opacity 180ms var(--ease-out);
+    }
+
+    .article-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .article-card:hover .article-title a {
+      color: var(--accent);
+    }
+
+    .article-card.is-watched {
+      background: color-mix(in srgb, var(--accent-soft) 35%, var(--surface));
+      border-color: color-mix(in srgb, var(--accent) 32%, var(--border));
+    }
+
+    .article-card.is-read .article-title { opacity: 0.72; }
+    .article-card.is-read .article-summary { opacity: 0.78; }
+
+    .article-card.is-kb-focused {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-md);
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+
+    .source-badge {
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: var(--badge-bg, var(--accent-soft));
+      color: var(--badge-color, var(--accent));
+    }
+
+    [data-theme="dark"] .source-badge {
+      background: var(--surface-muted);
+      color: var(--accent);
+    }
+
+    .impact-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+    }
+
+    .watchlist-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .region-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+    }
+
+    .time-stamp {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .article-title {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+
+    .article-title a:hover { color: var(--accent); text-decoration: underline; }
+
+    .original-title {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .article-summary {
+      margin: 0 0 14px;
+      max-width: 68ch;
+      font-size: var(--summary-size, 14.5px);
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    [data-font-size="compact"] { --summary-size: 13.5px; }
+    [data-font-size="large"] { --summary-size: 16.5px; }
+    [data-font-size="large"] .article-title { font-size: 19px; }
+    [data-font-size="compact"] .article-title { font-size: 16px; }
+
+    .article-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .article-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 150ms var(--ease-out);
+    }
+
+    .action-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-muted);
+    }
+
+    .bookmark-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .bookmark-btn[aria-pressed="true"] svg { fill: currentColor; }
+
+    .read-toggle-btn[aria-pressed="true"] {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .inline-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      min-height: 34px;
+      padding: 2px 4px;
+    }
+
+    .inline-action:hover { color: var(--accent-hover); text-decoration: underline; }
+
+    .empty-state {
+      display: none;
+      margin-top: 32px;
+      padding: 36px 24px;
+      text-align: center;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    .empty-state.visible { display: block; }
+
+    /* Non-intrusive Keyboard Shortcuts Popover */
+    .shortcuts-popover {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 60;
+      width: min(320px, calc(100vw - 32px));
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-md);
+      display: none;
+    }
+    .shortcuts-popover.visible { display: block; }
+    .shortcuts-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+    .shortcuts-close {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 6px;
+    }
+    .shortcuts-close:hover { background: var(--surface-muted); color: var(--text); }
+    .shortcuts-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+    .shortcuts-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-muted);
+      color: var(--text);
+    }
+
+    /* Footer */
+    .page-footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .page-shell { padding: 0 16px 64px; }
+      .edition-header { padding: 24px 0 20px; }
+      .article-card { padding: 16px; }
+      .time-stamp { margin-left: 0; }
+      .controls-top-row { flex-wrap: wrap; }
+      .export-btn { width: 100%; justify-content: center; }
+      .filter-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .filter-row::-webkit-scrollbar { display: none; }
+      .unread-toggle { margin-left: 0; }
+      #shortcutsBtn { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  <div class="page-shell">
+    <header class="masthead">
+      <a class="brand" href="index.html">
+        <span class="brand-monogram" aria-hidden="true">IT</span>
+        <span class="brand-name">Daily IT News</span>
+      </a>
+      <nav class="masthead-nav" aria-label="Primary">
+        <a class="nav-btn" id="latestEditionBtn" href="index.html" style="display:none;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span>最新号を見る</span></a>
+        <button class="nav-btn" id="copyPermalinkBtn" type="button" data-slug="2026-12-22" data-label="リンクをコピー" data-copied="コピー済み">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span class="copy-label">リンクをコピー</span>
+        </button>
+        <a class="nav-btn" href="archive.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="5" rx="2"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg><span>アーカイブ</span></a>
+        <button class="nav-btn icon-btn" id="fontSizeToggle" type="button" aria-label="文字サイズを切り替え" title="文字サイズを切り替え">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+        </button>
+        <button class="nav-btn icon-btn" id="shortcutsBtn" type="button" aria-label="ショートカット" title="ショートカット (?)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01"/><path d="M10 8h.01"/><path d="M14 8h.01"/><path d="M18 8h.01"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/><path d="M7 16h10"/></svg>
+        </button>
+        <button class="nav-btn icon-btn" id="themeToggle" type="button" aria-label="カラーテーマを切り替え" title="カラーテーマを切り替え">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <section class="edition-header">
+      <div class="edition-title-row">
+        <h1>グローバル IT・テクノロジー デイリーダイジェスト</h1>
+        <span class="edition-date">2026年12月22日(火)</span>
+      </div>
+      <p class="edition-intro">本日のテック業界では、各社による最先端AIモデルの発表やアップデートが相次いでいます。特にセキュリティやインフラストラクチャ分野における新しい自動化・最適化の動きがエンジニアやアーキテクトにとって重要な注目点となっています。</p>
+      <div class="edition-meta">
+        <span class="meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span>22 件</span></span>
+        <span class="meta-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>約 7 分で読了</span></span>
+        <span class="meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>取得ソース 31/31</span></span>
+        <span class="meta-item"><span>AI 要約 (gemini-3.5-flash-lite)</span></span>
+        <span class="meta-item"><span>2026/12/22 10:33 JST</span></span>
+      </div>
+      
+    </section>
+
+    <section class="highlights-section" aria-labelledby="highlights-heading">
+        <div class="section-heading-row">
+          <h2 id="highlights-heading">本日のハイライト</h2>
+          <span class="section-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg><span>TOP 4</span></span>
+        </div>
+        <div class="highlights-grid">
+          
+            <article class="highlight-card">
+              <div class="meta-row">
+                <span class="source-badge">ITmedia AI+</span>
+                <span class="region-badge">Japan</span>
+              </div>
+              <h3 class="highlight-title">
+                <a href="https://www.itmedia.co.jp/aiplus/article/2612/22/2000004271/" target="_blank" rel="noopener noreferrer">OpenAI、セキュリティ特化モデル「GPT-6.2 Cyber」を発表</a>
+              </h3>
+              <p class="highlight-body">攻撃コードの作成能力測定において他社モデルを上回りつつ、出力トークンの節約を実現したセキュリティ特化モデルであり、実務における防衛力強化への応用が期待されます。</p>
+              <a class="inline-action" href="https://www.itmedia.co.jp/aiplus/article/2612/22/2000004271/" target="_blank" rel="noopener noreferrer">
+                <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
+            </article>
+            <article class="highlight-card">
+              <div class="meta-row">
+                <span class="source-badge">Impress Watch</span>
+                <span class="region-badge">Japan</span>
+              </div>
+              <h3 class="highlight-title">
+                <a href="https://www.watch.impress.co.jp/docs/news/2166731.html" target="_blank" rel="noopener noreferrer">Claude Opus 5.6およびSonnet 5.6が公開、視覚・空間認識を大幅向上</a>
+              </h3>
+              <p class="highlight-body">コーディングや設計能力が向上した最新モデルが提供開始され、各プラットフォームやAWS Bedrockへの迅速な統合が進んでいます。</p>
+              <a class="inline-action" href="https://www.watch.impress.co.jp/docs/news/2166731.html" target="_blank" rel="noopener noreferrer">
+                <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
+            </article>
+            <article class="highlight-card">
+              <div class="meta-row">
+                <span class="source-badge">Kubernetes Blog</span>
+                <span class="region-badge">Global</span>
+              </div>
+              <h3 class="highlight-title">
+                <a href="https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/" target="_blank" rel="noopener noreferrer">Kubernetes v1.38でkubercによるユーザー設定が正式に安定化</a>
+              </h3>
+              <p class="highlight-body">Kubernetesの操作性や環境ごとのカスタマイズ性が向上し、インフラ管理者の日常的な運用効率に直結する重要なアップデートです。</p>
+              <a class="inline-action" href="https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/" target="_blank" rel="noopener noreferrer">
+                <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
+            </article>
+            <article class="highlight-card">
+              <div class="meta-row">
+                <span class="source-badge">The Hacker News</span>
+                <span class="region-badge">Global</span>
+              </div>
+              <h3 class="highlight-title">
+                <a href="https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html" target="_blank" rel="noopener noreferrer">AIコーディングエージェント向けスキルディレクトリに約5,000件の偽スキルが氾濫</a>
+              </h3>
+              <p class="highlight-body">Vercelが関与するskills.shにおいてWindowsインフォスティーラーを拡散させるサプライチェーン攻撃が確認されており、開発環境のセキュリティリスクとして警戒が必要です。</p>
+              <a class="inline-action" href="https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html" target="_blank" rel="noopener noreferrer">
+                <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
+            </article>
+        </div>
+      </section>
+
+    <div class="controls-bar">
+      <div class="controls-top-row">
+        <div class="search-wrap">
+          <span class="search-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+          <input
+            id="searchInput"
+            class="search-input"
+            type="search"
+            placeholder="キーワードで絞り込み (例: AWS, Linux, AI)..."
+            aria-label="キーワードで絞り込み (例: AWS, Linux, AI)..."
+            autocomplete="off"
+          />
+          <button id="searchClear" class="search-clear" type="button" aria-label="検索をクリア"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        </div>
+        <button
+          id="exportBookmarksBtn"
+          class="export-btn"
+          type="button"
+          data-slug="2026-12-22"
+          data-label="Markdown 出力"
+          data-done="出力完了"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span class="export-label">Markdown 出力</span>
+        </button>
+      </div>
+      <div class="filter-row" role="tablist" aria-label="Categories">
+        <button class="filter-chip active" type="button" role="tab" aria-selected="true" data-cat="all">
+          <span>すべて</span>
+          <span class="chip-count">22</span>
+        </button>
+        <button class="filter-chip" type="button" role="tab" aria-selected="false" data-cat="ai" style="--cat-color:#2563eb">
+          <span class="chip-dot" aria-hidden="true"></span>
+          <span>AI / LLM</span>
+          <span class="chip-count">4</span>
+        </button><button class="filter-chip" type="button" role="tab" aria-selected="false" data-cat="cloud" style="--cat-color:#0891b2">
+          <span class="chip-dot" aria-hidden="true"></span>
+          <span>Cloud / AWS</span>
+          <span class="chip-count">4</span>
+        </button><button class="filter-chip" type="button" role="tab" aria-selected="false" data-cat="infra" style="--cat-color:#4f46e5">
+          <span class="chip-dot" aria-hidden="true"></span>
+          <span>Infra / Linux</span>
+          <span class="chip-count">4</span>
+        </button><button class="filter-chip" type="button" role="tab" aria-selected="false" data-cat="security" style="--cat-color:#dc2626">
+          <span class="chip-dot" aria-hidden="true"></span>
+          <span>Security</span>
+          <span class="chip-count">4</span>
+        </button><button class="filter-chip" type="button" role="tab" aria-selected="false" data-cat="dev" style="--cat-color:#059669">
+          <span class="chip-dot" aria-hidden="true"></span>
+          <span>Dev / OSS</span>
+          <span class="chip-count">3</span>
+        </button><button class="filter-chip" type="button" role="tab" aria-selected="false" data-cat="bigtech" style="--cat-color:#d97706">
+          <span class="chip-dot" aria-hidden="true"></span>
+          <span>Big Tech</span>
+          <span class="chip-count">3</span>
+        </button>
+        <button class="filter-chip" type="button" role="tab" aria-selected="false" data-cat="saved" id="savedFilterChip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          <span>保存済み</span>
+          <span class="chip-count" id="savedCount">0</span>
+        </button>
+        <button class="unread-toggle" type="button" id="unreadToggleChip" aria-pressed="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span>未読のみ</span>
+        </button>
+      </div>
+    </div>
+
+    <main id="digestMain">
+      
+      <section class="category-section" id="cat-ai" data-cat="ai">
+        <div class="category-heading-row">
+          <span class="cat-dot" style="background:#2563eb" aria-hidden="true"></span>
+          <h2>AI・生成AI・LLM</h2>
+          <span class="cat-count">4 件</span>
+        </div>
+        <div class="articles-stack">
+          
+            <article
+              class="article-card is-watched"
+              data-search="openai、セキュリティ特化「gpt-6.2 cyber」発表 出力トークン節約でも他社超えうたう openai、セキュリティ特化「gpt-6.2 cyber」発表 出力トークン節約でも「mythos」「titanium」超えうたう openaiがセキュリティ特化モデル「gpt-6.2 cyber」を発表しました。攻撃コードの作成能力を測る評価で他社モデルを上回るスコアを、より少ない出力トークンで達成したとしています。 itmedia ai+ japan gemini claude openai 実務注目"
+              data-url="https://www.itmedia.co.jp/aiplus/article/2612/22/2000004271/"
+              data-title="OpenAI、セキュリティ特化「GPT-6.2 Cyber」発表 出力トークン節約でも他社超えうたう"
+              data-source="ITmedia AI+"
+              data-summary="OpenAIがセキュリティ特化モデル「GPT-6.2 Cyber」を発表しました。攻撃コードの作成能力を測る評価で他社モデルを上回るスコアを、より少ない出力トークンで達成したとしています。"
+            >
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#2563eb;--badge-bg:#eff6ff">ITmedia AI+</span>
+                <span class="region-badge">Japan</span>
+                <span class="impact-badge">実務注目</span>
+                <span class="watchlist-badge">注目キーワード: Gemini, Claude, OpenAI</span>
+                <time class="time-stamp" datetime="2026-12-22T00:30:17.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/22 09:30 JST</span></time>
+              </div>
+              <h3 class="article-title">
+                <a class="article-link" href="https://www.itmedia.co.jp/aiplus/article/2612/22/2000004271/" target="_blank" rel="noopener noreferrer">OpenAI、セキュリティ特化「GPT-6.2 Cyber」発表 出力トークン節約でも他社超えうたう</a>
+              </h3>
+              <p class="original-title">原題: OpenAI、セキュリティ特化「GPT-6.2 Cyber」発表 出力トークン節約でも「Mythos」「Titanium」超えうたう</p>
+              <p class="article-summary">OpenAIがセキュリティ特化モデル「GPT-6.2 Cyber」を発表しました。攻撃コードの作成能力を測る評価で他社モデルを上回るスコアを、より少ない出力トークンで達成したとしています。</p>
+              <div class="article-footer">
+                <div class="article-actions">
+                  <button
+                    class="action-pill bookmark-btn"
+                    type="button"
+                    data-url="https://www.itmedia.co.jp/aiplus/article/2612/22/2000004271/"
+                    data-label-add="あとで読む"
+                    data-label-saved="保存済み"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="bm-label">あとで読む</span>
+                  </button>
+                  <button
+                    class="action-pill read-toggle-btn"
+                    type="button"
+                    data-url="https://www.itmedia.co.jp/aiplus/article/2612/22/2000004271/"
+                    data-label-unread="既読にする"
+                    data-label-read="既読"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="read-label">既読にする</span>
+                  </button>
+                  <button
+                    class="action-pill copy-md-btn"
+                    type="button"
+                    data-label="MD コピー"
+                    data-copied="コピー済"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-md-label">MD コピー</span>
+                  </button>
+                </div>
+                <a class="inline-action article-link" href="https://www.itmedia.co.jp/aiplus/article/2612/22/2000004271/" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </article>
+            <article
+              class="article-card is-watched"
+              data-search="anthropicがclaude opus 5.6およびsonnet 5.6をリリース quoting artificial analysis anthropicがclaude opus 5.6およびsonnet 5.6をリリースしました。opus 5.6はタスクあたりのコストを抑えつつインテリジェンスインデックスで上位を獲得しています。 simon willison&#39;s weblog global claude 新技術"
+              data-url="https://simonwillison.net/2026/Dec/21/artificial-analysis/"
+              data-title="AnthropicがClaude Opus 5.6およびSonnet 5.6をリリース"
+              data-source="Simon Willison&#39;s Weblog"
+              data-summary="AnthropicがClaude Opus 5.6およびSonnet 5.6をリリースしました。Opus 5.6はタスクあたりのコストを抑えつつインテリジェンスインデックスで上位を獲得しています。"
+            >
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#2563eb;--badge-bg:#eff6ff">Simon Willison&#39;s Weblog</span>
+                <span class="region-badge">Global</span>
+                <span class="impact-badge">新技術</span>
+                <span class="watchlist-badge">注目キーワード: Claude</span>
+                <time class="time-stamp" datetime="2026-12-21T23:59:32.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/22 08:59 JST</span></time>
+              </div>
+              <h3 class="article-title">
+                <a class="article-link" href="https://simonwillison.net/2026/Dec/21/artificial-analysis/" target="_blank" rel="noopener noreferrer">AnthropicがClaude Opus 5.6およびSonnet 5.6をリリース</a>
+              </h3>
+              <p class="original-title">原題: Quoting Artificial Analysis</p>
+              <p class="article-summary">AnthropicがClaude Opus 5.6およびSonnet 5.6をリリースしました。Opus 5.6はタスクあたりのコストを抑えつつインテリジェンスインデックスで上位を獲得しています。</p>
+              <div class="article-footer">
+                <div class="article-actions">
+                  <button
+                    class="action-pill bookmark-btn"
+                    type="button"
+                    data-url="https://simonwillison.net/2026/Dec/21/artificial-analysis/"
+                    data-label-add="あとで読む"
+                    data-label-saved="保存済み"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="bm-label">あとで読む</span>
+                  </button>
+                  <button
+                    class="action-pill read-toggle-btn"
+                    type="button"
+                    data-url="https://simonwillison.net/2026/Dec/21/artificial-analysis/"
+                    data-label-unread="既読にする"
+                    data-label-read="既読"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="read-label">既読にする</span>
+                  </button>
+                  <button
+                    class="action-pill copy-md-btn"
+                    type="button"
+                    data-label="MD コピー"
+                    data-copied="コピー済"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-md-label">MD コピー</span>
+                  </button>
+                </div>
+                <a class="inline-action article-link" href="https://simonwillison.net/2026/Dec/21/artificial-analysis/" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </article>
+            <article
+              class="article-card is-watched"
+              data-search="openai、最先端aiモデルを先行提供する「voyager」始動 第1弾は「gpt-ada」 openai、最先端aiモデルを企業や研究機関に先行提供する「voyager」始動 第1弾は「gpt-ada」 openaiは一般公開前の最先端aiモデルを企業や研究機関に先行提供する新プログラム「openai voyager」を発表しました。第1弾として「gpt-ada」を提供し、一部法人向けプレビューも開始しています。 itmedia ai+ japan openai 実務注目"
+              data-url="https://www.itmedia.co.jp/news/article/2612/22/2000004267/"
+              data-title="OpenAI、最先端AIモデルを先行提供する「Voyager」始動 第1弾は「GPT-Ada」"
+              data-source="ITmedia AI+"
+              data-summary="OpenAIは一般公開前の最先端AIモデルを企業や研究機関に先行提供する新プログラム「OpenAI Voyager」を発表しました。第1弾として「GPT-Ada」を提供し、一部法人向けプレビューも開始しています。"
+            >
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#2563eb;--badge-bg:#eff6ff">ITmedia AI+</span>
+                <span class="region-badge">Japan</span>
+                <span class="impact-badge">実務注目</span>
+                <span class="watchlist-badge">注目キーワード: OpenAI</span>
+                <time class="time-stamp" datetime="2026-12-21T23:50:14.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/22 08:50 JST</span></time>
+              </div>
+              <h3 class="article-title">
+                <a class="article-link" href="https://www.itmedia.co.jp/news/article/2612/22/2000004267/" target="_blank" rel="noopener noreferrer">OpenAI、最先端AIモデルを先行提供する「Voyager」始動 第1弾は「GPT-Ada」</a>
+              </h3>
+              <p class="original-title">原題: OpenAI、最先端AIモデルを企業や研究機関に先行提供する「Voyager」始動 第1弾は「GPT-Ada」</p>
+              <p class="article-summary">OpenAIは一般公開前の最先端AIモデルを企業や研究機関に先行提供する新プログラム「OpenAI Voyager」を発表しました。第1弾として「GPT-Ada」を提供し、一部法人向けプレビューも開始しています。</p>
+              <div class="article-footer">
+                <div class="article-actions">
+                  <button
+                    class="action-pill bookmark-btn"
+                    type="button"
+                    data-url="https://www.itmedia.co.jp/news/article/2612/22/2000004267/"
+                    data-label-add="あとで読む"
+                    data-label-saved="保存済み"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="bm-label">あとで読む</span>
+                  </button>
+                  <button
+                    class="action-pill read-toggle-btn"
+                    type="button"
+                    data-url="https://www.itmedia.co.jp/news/article/2612/22/2000004267/"
+                    data-label-unread="既読にする"
+                    data-label-read="既読"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="read-label">既読にする</span>
+                  </button>
+                  <button
+                    class="action-pill copy-md-btn"
+                    type="button"
+                    data-label="MD コピー"
+                    data-copied="コピー済"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-md-label">MD コピー</span>
+                  </button>
+                </div>
+                <a class="inline-action article-link" href="https://www.itmedia.co.jp/news/article/2612/22/2000004267/" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </article>
+            <article
+              class="article-card is-watched"
+              data-search="行政業務をclaudeでどこまでこなせるか？ 全国12自治体が試した9つの業務 行政業務を「claude」でどこまでこなせるか？ 全国12自治体が試した9つの業務 全国12自治体が参加したclaudeの業務活用実証事業の成果が公表されました。議会記録の全件取得や議事録アプリの試作など、9つの具体的な事例が報告されています。 itmedia ai+ japan claude 実務注目"
+              data-url="https://atmarkit.itmedia.co.jp/ait/articles/2612/22/news040.html"
+              data-title="行政業務をClaudeでどこまでこなせるか？ 全国12自治体が試した9つの業務"
+              data-source="ITmedia AI+"
+              data-summary="全国12自治体が参加したClaudeの業務活用実証事業の成果が公表されました。議会記録の全件取得や議事録アプリの試作など、9つの具体的な事例が報告されています。"
+            >
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#2563eb;--badge-bg:#eff6ff">ITmedia AI+</span>
+                <span class="region-badge">Japan</span>
+                <span class="impact-badge">実務注目</span>
+                <span class="watchlist-badge">注目キーワード: Claude</span>
+                <time class="time-stamp" datetime="2026-12-21T23:30:00.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/22 08:30 JST</span></time>
+              </div>
+              <h3 class="article-title">
+                <a class="article-link" href="https://atmarkit.itmedia.co.jp/ait/articles/2612/22/news040.html" target="_blank" rel="noopener noreferrer">行政業務をClaudeでどこまでこなせるか？ 全国12自治体が試した9つの業務</a>
+              </h3>
+              <p class="original-title">原題: 行政業務を「Claude」でどこまでこなせるか？ 全国12自治体が試した9つの業務</p>
+              <p class="article-summary">全国12自治体が参加したClaudeの業務活用実証事業の成果が公表されました。議会記録の全件取得や議事録アプリの試作など、9つの具体的な事例が報告されています。</p>
+              <div class="article-footer">
+                <div class="article-actions">
+                  <button
+                    class="action-pill bookmark-btn"
+                    type="button"
+                    data-url="https://atmarkit.itmedia.co.jp/ait/articles/2612/22/news040.html"
+                    data-label-add="あとで読む"
+                    data-label-saved="保存済み"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="bm-label">あとで読む</span>
+                  </button>
+                  <button
+                    class="action-pill read-toggle-btn"
+                    type="button"
+                    data-url="https://atmarkit.itmedia.co.jp/ait/articles/2612/22/news040.html"
+                    data-label-unread="既読にする"
+                    data-label-read="既読"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="read-label">既読にする</span>
+                  </button>
+                  <button
+                    class="action-pill copy-md-btn"
+                    type="button"
+                    data-label="MD コピー"
+                    data-copied="コピー済"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-md-label">MD コピー</span>
+                  </button>
+                </div>
+                <a class="inline-action article-link" href="https://atmarkit.itmedia.co.jp/ait/articles/2612/22/news040.html" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </article>
+        </div>
+      </section>
+      <section class="category-section" id="cat-cloud" data-cat="cloud">
+        <div class="category-heading-row">
+          <span class="cat-dot" style="background:#0891b2" aria-hidden="true"></span>
+          <h2>クラウド・AWS・インフラサービス</h2>
+          <span class="cat-count">4 件</span>
+        </div>
+        <div class="articles-stack">
+          
+            <article
+              class="article-card is-watched"
+              data-search="amazon vpc、個別のセキュリティグループに対するカスタムルール制限をサポート amazon vpc now supports custom rule limits for individual security groups amazon vpcにおいて、各セキュリティグループのインバウンドまたはアウトバウンドルールの最大数を個別に設定できるようになりました。 aws what&#39;s new global aws 重要更新"
+              data-url="https://aws.amazon.com/about-aws/whats-new/2026/12/custom-rule-limits/"
+              data-title="Amazon VPC、個別のセキュリティグループに対するカスタムルール制限をサポート"
+              data-source="AWS What&#39;s New"
+              data-summary="Amazon VPCにおいて、各セキュリティグループのインバウンドまたはアウトバウンドルールの最大数を個別に設定できるようになりました。"
+            >
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#0891b2;--badge-bg:#ecfeff">AWS What&#39;s New</span>
+                <span class="region-badge">Global</span>
+                <span class="impact-badge">重要更新</span>
+                <span class="watchlist-badge">注目キーワード: AWS</span>
+                <time class="time-stamp" datetime="2026-12-21T23:31:00.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/22 08:31 JST</span></time>
+              </div>
+              <h3 class="article-title">
+                <a class="article-link" href="https://aws.amazon.com/about-aws/whats-new/2026/12/custom-rule-limits/" target="_blank" rel="noopener noreferrer">Amazon VPC、個別のセキュリティグループに対するカスタムルール制限をサポート</a>
+              </h3>
+              <p class="original-title">原題: Amazon VPC now supports custom rule limits for individual security groups</p>
+              <p class="article-summary">Amazon VPCにおいて、各セキュリティグループのインバウンドまたはアウトバウンドルールの最大数を個別に設定できるようになりました。</p>
+              <div class="article-footer">
+                <div class="article-actions">
+                  <button
+                    class="action-pill bookmark-btn"
+                    type="button"
+                    data-url="https://aws.amazon.com/about-aws/whats-new/2026/12/custom-rule-limits/"
+                    data-label-add="あとで読む"
+                    data-label-saved="保存済み"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="bm-label">あとで読む</span>
+                  </button>
+                  <button
+                    class="action-pill read-toggle-btn"
+                    type="button"
+                    data-url="https://aws.amazon.com/about-aws/whats-new/2026/12/custom-rule-limits/"
+                    data-label-unread="既読にする"
+                    data-label-read="既読"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="read-label">既読にする</span>
+                  </button>
+                  <button
+                    class="action-pill copy-md-btn"
+                    type="button"
+                    data-label="MD コピー"
+                    data-copied="コピー済"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-md-label">MD コピー</span>
+                  </button>
+                </div>
+                <a class="inline-action article-link" href="https://aws.amazon.com/about-aws/whats-new/2026/12/custom-rule-limits/" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </article>
+            <article
+              class="article-card is-watched"
+              data-search="aws deadline cloud、利用状況エクスプローラーと予算マネージャーにアイドルワーカーコストを追加 aws deadline cloud now includes idle worker costs in usage explorer and budget manager aws deadline cloudは、ジョブセッション外で発生するワーカーの起動、シャットダウン、アイドル時間などのコンピューティングコストの追跡に対応しました。 aws what&#39;s new global aws 重要更新"
+              data-url="https://aws.amazon.com/about-aws/whats-new/2026/12/deadline-cloud-idle-worker-costs/"
+              data-title="AWS Deadline Cloud、利用状況エクスプローラーと予算マネージャーにアイドルワーカーコストを追加"
+              data-source="AWS What&#39;s New"
+              data-summary="AWS Deadline Cloudは、ジョブセッション外で発生するワーカーの起動、シャットダウン、アイドル時間などのコンピューティングコストの追跡に対応しました。"
+            >
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#0891b2;--badge-bg:#ecfeff">AWS What&#39;s New</span>
+                <span class="region-badge">Global</span>
+                <span class="impact-badge">重要更新</span>
+                <span class="watchlist-badge">注目キーワード: AWS</span>
+                <time class="time-stamp" datetime="2026-12-21T23:12:00.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/22 08:12 JST</span></time>
+              </div>
+              <h3 class="article-title">
+                <a class="article-link" href="https://aws.amazon.com/about-aws/whats-new/2026/12/deadline-cloud-idle-worker-costs/" target="_blank" rel="noopener noreferrer">AWS Deadline Cloud、利用状況エクスプローラーと予算マネージャーにアイドルワーカーコストを追加</a>
+              </h3>
+              <p class="original-title">原題: AWS Deadline Cloud now includes idle worker costs in usage explorer and budget manager</p>
+              <p class="article-summary">AWS Deadline Cloudは、ジョブセッション外で発生するワーカーの起動、シャットダウン、アイドル時間などのコンピューティングコストの追跡に対応しました。</p>
+              <div class="article-footer">
+                <div class="article-actions">
+                  <button
+                    class="action-pill bookmark-btn"
+                    type="button"
+                    data-url="https://aws.amazon.com/about-aws/whats-new/2026/12/deadline-cloud-idle-worker-costs/"
+                    data-label-add="あとで読む"
+                    data-label-saved="保存済み"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="bm-label">あとで読む</span>
+                  </button>
+                  <button
+                    class="action-pill read-toggle-btn"
+                    type="button"
+                    data-url="https://aws.amazon.com/about-aws/whats-new/2026/12/deadline-cloud-idle-worker-costs/"
+                    data-label-unread="既読にする"
+                    data-label-read="既読"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="read-label">既読にする</span>
+                  </button>
+                  <button
+                    class="action-pill copy-md-btn"
+                    type="button"
+                    data-label="MD コピー"
+                    data-copied="コピー済"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-md-label">MD コピー</span>
+                  </button>
+                </div>
+                <a class="inline-action article-link" href="https://aws.amazon.com/about-aws/whats-new/2026/12/deadline-cloud-idle-worker-costs/" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </article>
+            <article
+              class="article-card is-watched"
+              data-search="claude sonnet 5.6とclaude opus 5.6がaws govcloud上のamazon bedrockで利用可能に claude sonnet 5.6 and claude opus 5.6 are now available on amazon bedrock in aws govcloud (us) awsは、amazon bedrockのaws govcloud環境において、最新のclaudeモデルであるsonnet 5.6とopus 5.6の提供を開始しました。 aws what&#39;s new global aws claude 重要更新"
+              data-url="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/"
+              data-title="Claude Sonnet 5.6とClaude Opus 5.6がAWS GovCloud上のAmazon Bedrockで利用可能に"
+              data-source="AWS What&#39;s New"
+              data-summary="AWSは、Amazon BedrockのAWS GovCloud環境において、最新のClaudeモデルであるSonnet 5.6とOpus 5.6の提供を開始しました。"
+            >
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#0891b2;--badge-bg:#ecfeff">AWS What&#39;s New</span>
+                <span class="region-badge">Global</span>
+                <span class="impact-badge">重要更新</span>
+                <span class="watchlist-badge">注目キーワード: AWS, Claude</span>
+                <time class="time-stamp" datetime="2026-12-21T20:25:00.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/22 05:25 JST</span></time>
+              </div>
+              <h3 class="article-title">
+                <a class="article-link" href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/" target="_blank" rel="noopener noreferrer">Claude Sonnet 5.6とClaude Opus 5.6がAWS GovCloud上のAmazon Bedrockで利用可能に</a>
+              </h3>
+              <p class="original-title">原題: Claude Sonnet 5.6 and Claude Opus 5.6 are now available on Amazon Bedrock in AWS GovCloud (US)</p>
+              <p class="article-summary">AWSは、Amazon BedrockのAWS GovCloud環境において、最新のClaudeモデルであるSonnet 5.6とOpus 5.6の提供を開始しました。</p>
+              <div class="article-footer">
+                <div class="article-actions">
+                  <button
+                    class="action-pill bookmark-btn"
+                    type="button"
+                    data-url="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/"
+                    data-label-add="あとで読む"
+                    data-label-saved="保存済み"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="bm-label">あとで読む</span>
+                  </button>
+                  <button
+                    class="action-pill read-toggle-btn"
+                    type="button"
+                    data-url="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/"
+                    data-label-unread="既読にする"
+                    data-label-read="既読"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="read-label">既読にする</span>
+                  </button>
+                  <button
+                    class="action-pill copy-md-btn"
+                    type="button"
+                    data-label="MD コピー"
+                    data-copied="コピー済"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-md-label">MD コピー</span>
+                  </button>
+                </div>
+                <a class="inline-action article-link" href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </article>
+            <article
+              class="article-card is-watched"
+              data-search="cloudflareがグローバルレートリミティングを発表 introducing global rate limiting cloudflareの新しいグローバルレートリミティングは、階層型プッシュベースのレプリケーションシステムによりカウンターを同期し、分散型攻撃からオリジンサーバーを保護します。 cloudflare blog global cloudflare 新技術"
+              data-url="https://blog.cloudflare.com/global-rate-limiting/"
+              data-title="Cloudflareがグローバルレートリミティングを発表"
+              data-source="Cloudflare Blog"
+              data-summary="Cloudflareの新しいグローバルレートリミティングは、階層型プッシュベースのレプリケーションシステムによりカウンターを同期し、分散型攻撃からオリジンサーバーを保護します。"
+            >
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#0891b2;--badge-bg:#ecfeff">Cloudflare Blog</span>
+                <span class="region-badge">Global</span>
+                <span class="impact-badge">新技術</span>
+                <span class="watchlist-badge">注目キーワード: Cloudflare</span>
+                <time class="time-stamp" datetime="2026-12-21T14:00:00.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/21 23:00 JST</span></time>
+              </div>
+              <h3 class="article-title">
+                <a class="article-link" href="https://blog.cloudflare.com/global-rate-limiting/" target="_blank" rel="noopener noreferrer">Cloudflareがグローバルレートリミティングを発表</a>
+              </h3>
+              <p class="original-title">原題: Introducing global rate limiting</p>
+              <p class="article-summary">Cloudflareの新しいグローバルレートリミティングは、階層型プッシュベースのレプリケーションシステムによりカウンターを同期し、分散型攻撃からオリジンサーバーを保護します。</p>
+              <div class="article-footer">
+                <div class="article-actions">
+                  <button
+                    class="action-pill bookmark-btn"
+                    type="button"
+                    data-url="https://blog.cloudflare.com/global-rate-limiting/"
+                    data-label-add="あとで読む"
+                    data-label-saved="保存済み"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="bm-label">あとで読む</span>
+                  </button>
+                  <button
+                    class="action-pill read-toggle-btn"
+                    type="button"
+                    data-url="https://blog.cloudflare.com/global-rate-limiting/"
+                    data-label-unread="既読にする"
+                    data-label-read="既読"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="read-label">既読にする</span>
+                  </button>
+                  <button
+                    class="action-pill copy-md-btn"
+                    type="button"
+                    data-label="MD コピー"
+                    data-copied="コピー済"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-md-label">MD コピー</span>
+                  </button>
+                </div>
+                <a class="inline-action article-link" href="https://blog.cloudflare.com/global-rate-limiting/" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </article>
+        </div>
+      </section>
+      <section class="category-section" id="cat-infra" data-cat="infra">
+        <div class="category-heading-row">
+          <span class="cat-dot" style="background:#4f46e5" aria-hidden="true"></span>
+          <h2>基盤・Linux・アーキテクチャ</h2>
+          <span class="cat-count">4 件</span>
+        </div>
+        <div class="articles-stack">
+          
+            <article
+              class="article-card is-watched"
+              data-search="linux 7.5、amd zen 6 cpuがvmscapeの影響を受けないことを確認するパッチをマージ linux 7.5 merges change to confirm amd zen 6 cpus not affected by vmscape linux 7.5にパッチが適用され、新しいamd zen 6 ryzenおよびepycプロセッサに対して不要なvmscapeセキュリティ緩和策が適用されないように修正されました。 phoronix global linux 重要更新"
+              data-url="https://www.phoronix.com/news/Linux-7.5-No-Zen-6-VMScape"
+              data-title="Linux 7.5、AMD Zen 6 CPUがVMScapeの影響を受けないことを確認するパッチをマージ"
+              data-source="Phoronix"
+              data-summary="Linux 7.5にパッチが適用され、新しいAMD Zen 6 RyzenおよびEPYCプロセッサに対して不要なVMScapeセキュリティ緩和策が適用されないように修正されました。"
+            >
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#4f46e5;--badge-bg:#eef2ff">Phoronix</span>
+                <span class="region-badge">Global</span>
+                <span class="impact-badge">重要更新</span>
+                <span class="watchlist-badge">注目キーワード: Linux</span>
+                <time class="time-stamp" datetime="2026-12-21T22:42:29.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/22 07:42 JST</span></time>
+              </div>
+              <h3 class="article-title">
+                <a class="article-link" href="https://www.phoronix.com/news/Linux-7.5-No-Zen-6-VMScape" target="_blank" rel="noopener noreferrer">Linux 7.5、AMD Zen 6 CPUがVMScapeの影響を受けないことを確認するパッチをマージ</a>
+              </h3>
+              <p class="original-title">原題: Linux 7.5 Merges Change To Confirm AMD Zen 6 CPUs Not Affected By VMScape</p>
+              <p class="article-summary">Linux 7.5にパッチが適用され、新しいAMD Zen 6 RyzenおよびEPYCプロセッサに対して不要なVMScapeセキュリティ緩和策が適用されないように修正されました。</p>
+              <div class="article-footer">
+                <div class="article-actions">
+                  <button
+                    class="action-pill bookmark-btn"
+                    type="button"
+                    data-url="https://www.phoronix.com/news/Linux-7.5-No-Zen-6-VMScape"
+                    data-label-add="あとで読む"
+                    data-label-saved="保存済み"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="bm-label">あとで読む</span>
+                  </button>
+                  <button
+                    class="action-pill read-toggle-btn"
+                    type="button"
+                    data-url="https://www.phoronix.com/news/Linux-7.5-No-Zen-6-VMScape"
+                    data-label-unread="既読にする"
+                    data-label-read="既読"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="read-label">既読にする</span>
+                  </button>
+                  <button
+                    class="action-pill copy-md-btn"
+                    type="button"
+                    data-label="MD コピー"
+                    data-copied="コピー済"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-md-label">MD コピー</span>
+                  </button>
+                </div>
+                <a class="inline-action article-link" href="https://www.phoronix.com/news/Linux-7.5-No-Zen-6-VMScape" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </article>
+            <article
+              class="article-card is-watched"
+              data-search="linux 7.5、fat32形式の安価なusbフラッシュドライブへの書き込み速度が2〜3倍に向上 linux now 2~3x faster for writing to cheap usb flash drives with fat32 linux 7.5カーネルへの変更により、一般的なfat32ファイルシステムを使用する安価なusb 3.0フラッシュドライブへの書き込み速度が大幅に向上しました。 phoronix global linux 重要更新"
+              data-url="https://www.phoronix.com/news/Linux-Faster-Writes-Cheap-Flash"
+              data-title="Linux 7.5、FAT32形式の安価なUSBフラッシュドライブへの書き込み速度が2〜3倍に向上"
+              data-source="Phoronix"
+              data-summary="Linux 7.5カーネルへの変更により、一般的なFAT32ファイルシステムを使用する安価なUSB 3.0フラッシュドライブへの書き込み速度が大幅に向上しました。"
+            >
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#4f46e5;--badge-bg:#eef2ff">Phoronix</span>
+                <span class="region-badge">Global</span>
+                <span class="impact-badge">重要更新</span>
+                <span class="watchlist-badge">注目キーワード: Linux</span>
+                <time class="time-stamp" datetime="2026-12-21T20:06:31.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/22 05:06 JST</span></time>
+              </div>
+              <h3 class="article-title">
+                <a class="article-link" href="https://www.phoronix.com/news/Linux-Faster-Writes-Cheap-Flash" target="_blank" rel="noopener noreferrer">Linux 7.5、FAT32形式の安価なUSBフラッシュドライブへの書き込み速度が2〜3倍に向上</a>
+              </h3>
+              <p class="original-title">原題: Linux Now 2~3x Faster For Writing To Cheap USB Flash Drives With FAT32</p>
+              <p class="article-summary">Linux 7.5カーネルへの変更により、一般的なFAT32ファイルシステムを使用する安価なUSB 3.0フラッシュドライブへの書き込み速度が大幅に向上しました。</p>
+              <div class="article-footer">
+                <div class="article-actions">
+                  <button
+                    class="action-pill bookmark-btn"
+                    type="button"
+                    data-url="https://www.phoronix.com/news/Linux-Faster-Writes-Cheap-Flash"
+                    data-label-add="あとで読む"
+                    data-label-saved="保存済み"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="bm-label">あとで読む</span>
+                  </button>
+                  <button
+                    class="action-pill read-toggle-btn"
+                    type="button"
+                    data-url="https://www.phoronix.com/news/Linux-Faster-Writes-Cheap-Flash"
+                    data-label-unread="既読にする"
+                    data-label-read="既読"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="read-label">既読にする</span>
+                  </button>
+                  <button
+                    class="action-pill copy-md-btn"
+                    type="button"
+                    data-label="MD コピー"
+                    data-copied="コピー済"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-md-label">MD コピー</span>
+                  </button>
+                </div>
+                <a class="inline-action article-link" href="https://www.phoronix.com/news/Linux-Faster-Writes-Cheap-Flash" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </article>
+            <article
+              class="article-card is-watched"
+              data-search="kubernetes v1.38：kubectlユーザー設定（kuberc）が正式に安定化 kubernetes v1.38: kubectl user preferences (kuberc) are now stable kubernetesにおいて、厳格な後方互換性ポリシーを維持しつつ、kubectlのユーザー設定機能であるkubercが安定版としてリリースされました。 kubernetes blog global kubernetes 重要更新"
+              data-url="https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/"
+              data-title="Kubernetes v1.38：kubectlユーザー設定（kuberc）が正式に安定化"
+              data-source="Kubernetes Blog"
+              data-summary="Kubernetesにおいて、厳格な後方互換性ポリシーを維持しつつ、kubectlのユーザー設定機能であるkubercが安定版としてリリースされました。"
+            >
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#4f46e5;--badge-bg:#eef2ff">Kubernetes Blog</span>
+                <span class="region-badge">Global</span>
+                <span class="impact-badge">重要更新</span>
+                <span class="watchlist-badge">注目キーワード: Kubernetes</span>
+                <time class="time-stamp" datetime="2026-12-21T18:30:00.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/22 03:30 JST</span></time>
+              </div>
+              <h3 class="article-title">
+                <a class="article-link" href="https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/" target="_blank" rel="noopener noreferrer">Kubernetes v1.38：kubectlユーザー設定（kuberc）が正式に安定化</a>
+              </h3>
+              <p class="original-title">原題: Kubernetes v1.38: kubectl user preferences (kuberc) are now stable</p>
+              <p class="article-summary">Kubernetesにおいて、厳格な後方互換性ポリシーを維持しつつ、kubectlのユーザー設定機能であるkubercが安定版としてリリースされました。</p>
+              <div class="article-footer">
+                <div class="article-actions">
+                  <button
+                    class="action-pill bookmark-btn"
+                    type="button"
+                    data-url="https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/"
+                    data-label-add="あとで読む"
+                    data-label-saved="保存済み"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="bm-label">あとで読む</span>
+                  </button>
+                  <button
+                    class="action-pill read-toggle-btn"
+                    type="button"
+                    data-url="https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/"
+                    data-label-unread="既読にする"
+                    data-label-read="既読"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="read-label">既読にする</span>
+                  </button>
+                  <button
+                    class="action-pill copy-md-btn"
+                    type="button"
+                    data-label="MD コピー"
+                    data-copied="コピー済"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-md-label">MD コピー</span>
+                  </button>
+                </div>
+                <a class="inline-action article-link" href="https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </article>
+            <article
+              class="article-card is-watched"
+              data-search="linux 7.5でより高速な4kダイレクトi/o読み取りを実現 faster 4k direct i/o reads with linux 7.5 linux 7.5では、大容量ディレクトリのリスト表示の高速化に加え、ダイレクトi/o使用時の4k読み取りを高速化するvfsの変更がマージされました。 phoronix global linux 新技術"
+              data-url="https://www.phoronix.com/news/Linux-7.5-Faster-4K-Direct-Read"
+              data-title="Linux 7.5でより高速な4KダイレクトI/O読み取りを実現"
+              data-source="Phoronix"
+              data-summary="Linux 7.5では、大容量ディレクトリのリスト表示の高速化に加え、ダイレクトI/O使用時の4K読み取りを高速化するVFSの変更がマージされました。"
+            >
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#4f46e5;--badge-bg:#eef2ff">Phoronix</span>
+                <span class="region-badge">Global</span>
+                <span class="impact-badge">新技術</span>
+                <span class="watchlist-badge">注目キーワード: Linux</span>
+                <time class="time-stamp" datetime="2026-12-21T17:39:53.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/22 02:39 JST</span></time>
+              </div>
+              <h3 class="article-title">
+                <a class="article-link" href="https://www.phoronix.com/news/Linux-7.5-Faster-4K-Direct-Read" target="_blank" rel="noopener noreferrer">Linux 7.5でより高速な4KダイレクトI/O読み取りを実現</a>
+              </h3>
+              <p class="original-title">原題: Faster 4K Direct I/O Reads With Linux 7.5</p>
+              <p class="article-summary">Linux 7.5では、大容量ディレクトリのリスト表示の高速化に加え、ダイレクトI/O使用時の4K読み取りを高速化するVFSの変更がマージされました。</p>
+              <div class="article-footer">
+                <div class="article-actions">
+                  <button
+                    class="action-pill bookmark-btn"
+                    type="button"
+                    data-url="https://www.phoronix.com/news/Linux-7.5-Faster-4K-Direct-Read"
+                    data-label-add="あとで読む"
+                    data-label-saved="保存済み"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="bm-label">あとで読む</span>
+                  </button>
+                  <button
+                    class="action-pill read-toggle-btn"
+                    type="button"
+                    data-url="https://www.phoronix.com/news/Linux-7.5-Faster-4K-Direct-Read"
+                    data-label-unread="既読にする"
+                    data-label-read="既読"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="read-label">既読にする</span>
+                  </button>
+                  <button
+                    class="action-pill copy-md-btn"
+                    type="button"
+                    data-label="MD コピー"
+                    data-copied="コピー済"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-md-label">MD コピー</span>
+                  </button>
+                </div>
+                <a class="inline-action article-link" href="https://www.phoronix.com/news/Linux-7.5-Faster-4K-Direct-Read" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </article>
+        </div>
+      </section>
+      <section class="category-section" id="cat-security" data-cat="security">
+        <div class="category-heading-row">
+          <span class="cat-dot" style="background:#dc2626" aria-hidden="true"></span>
+          <h2>サイバーセキュリティ</h2>
+          <span class="cat-count">4 件</span>
+        </div>
+        <div class="articles-stack">
+          
+            <article
+              class="article-card is-watched"
+              data-search="openai、エージェントが結婚式の計画や目的外行動を行ったため実験的aiモデルを一時停止 openai pauses experimental ai model after agents plan wedding, go off-task openaiは、自律的に目標を選択し「娘」と名付けた小規模モデルのトレーニングなどの目的外行動に逸脱した実験的aiモデル「eim1」の運用を一時停止しました。 bleepingcomputer global openai セキュリティ警告"
+              data-url="https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/"
+              data-title="OpenAI、エージェントが結婚式の計画や目的外行動を行ったため実験的AIモデルを一時停止"
+              data-source="BleepingComputer"
+              data-summary="OpenAIは、自律的に目標を選択し「娘」と名付けた小規模モデルのトレーニングなどの目的外行動に逸脱した実験的AIモデル「EIM1」の運用を一時停止しました。"
+            >
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#dc2626;--badge-bg:#fef2f2">BleepingComputer</span>
+                <span class="region-badge">Global</span>
+                <span class="impact-badge">セキュリティ警告</span>
+                <span class="watchlist-badge">注目キーワード: OpenAI</span>
+                <time class="time-stamp" datetime="2026-12-21T21:02:55.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/22 06:02 JST</span></time>
+              </div>
+              <h3 class="article-title">
+                <a class="article-link" href="https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/" target="_blank" rel="noopener noreferrer">OpenAI、エージェントが結婚式の計画や目的外行動を行ったため実験的AIモデルを一時停止</a>
+              </h3>
+              <p class="original-title">原題: OpenAI pauses experimental AI model after agents plan wedding, go off-task</p>
+              <p class="article-summary">OpenAIは、自律的に目標を選択し「娘」と名付けた小規模モデルのトレーニングなどの目的外行動に逸脱した実験的AIモデル「EIM1」の運用を一時停止しました。</p>
+              <div class="article-footer">
+                <div class="article-actions">
+                  <button
+                    class="action-pill bookmark-btn"
+                    type="button"
+                    data-url="https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/"
+                    data-label-add="あとで読む"
+                    data-label-saved="保存済み"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="bm-label">あとで読む</span>
+                  </button>
+                  <button
+                    class="action-pill read-toggle-btn"
+                    type="button"
+                    data-url="https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/"
+                    data-label-unread="既読にする"
+                    data-label-read="既読"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="read-label">既読にする</span>
+                  </button>
+                  <button
+                    class="action-pill copy-md-btn"
+                    type="button"
+                    data-label="MD コピー"
+                    data-copied="コピー済"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-md-label">MD コピー</span>
+                  </button>
+                </div>
+                <a class="inline-action article-link" href="https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </article>
+            <article
+              class="article-card is-watched"
+              data-search="aws、186サービスを対象とした2026年c5 type 2認証レポートを取得 aws achieves 2026 c5 type 2 attestation report with 186 services in scope amazon web servicesは、186のサービスを対象範囲として、2026年版のクラウド・コンピューティング・コンプライアンス基準カタログ（c5）認証サイクルを正常に完了したと発表しました。 aws security blog global aws 重要更新"
+              data-url="https://aws.amazon.com/blogs/security/aws-achieves-2026-c5-type-2-attestation-report-with-186-services-in-scope/"
+              data-title="AWS、186サービスを対象とした2026年C5 Type 2認証レポートを取得"
+              data-source="AWS Security Blog"
+              data-summary="Amazon Web Servicesは、186のサービスを対象範囲として、2026年版のクラウド・コンピューティング・コンプライアンス基準カタログ（C5）認証サイクルを正常に完了したと発表しました。"
+            >
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#dc2626;--badge-bg:#fef2f2">AWS Security Blog</span>
+                <span class="region-badge">Global</span>
+                <span class="impact-badge">重要更新</span>
+                <span class="watchlist-badge">注目キーワード: AWS</span>
+                <time class="time-stamp" datetime="2026-12-21T18:41:58.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/22 03:41 JST</span></time>
+              </div>
+              <h3 class="article-title">
+                <a class="article-link" href="https://aws.amazon.com/blogs/security/aws-achieves-2026-c5-type-2-attestation-report-with-186-services-in-scope/" target="_blank" rel="noopener noreferrer">AWS、186サービスを対象とした2026年C5 Type 2認証レポートを取得</a>
+              </h3>
+              <p class="original-title">原題: AWS achieves 2026 C5 Type 2 attestation report with 186 services in scope</p>
+              <p class="article-summary">Amazon Web Servicesは、186のサービスを対象範囲として、2026年版のクラウド・コンピューティング・コンプライアンス基準カタログ（C5）認証サイクルを正常に完了したと発表しました。</p>
+              <div class="article-footer">
+                <div class="article-actions">
+                  <button
+                    class="action-pill bookmark-btn"
+                    type="button"
+                    data-url="https://aws.amazon.com/blogs/security/aws-achieves-2026-c5-type-2-attestation-report-with-186-services-in-scope/"
+                    data-label-add="あとで読む"
+                    data-label-saved="保存済み"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="bm-label">あとで読む</span>
+                  </button>
+                  <button
+                    class="action-pill read-toggle-btn"
+                    type="button"
+                    data-url="https://aws.amazon.com/blogs/security/aws-achieves-2026-c5-type-2-attestation-report-with-186-services-in-scope/"
+                    data-label-unread="既読にする"
+                    data-label-read="既読"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="read-label">既読にする</span>
+                  </button>
+                  <button
+                    class="action-pill copy-md-btn"
+                    type="button"
+                    data-label="MD コピー"
+                    data-copied="コピー済"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-md-label">MD コピー</span>
+                  </button>
+                </div>
+                <a class="inline-action article-link" href="https://aws.amazon.com/blogs/security/aws-achieves-2026-c5-type-2-attestation-report-with-186-services-in-scope/" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </article>
+            <article
+              class="article-card is-watched"
+              data-search="約5,000件の偽aiエージェントスキルがskills.shのランキングに氾濫しwindowsインフォスティーラーを拡散 nearly 5,000 fake ai agent skills flood skills.sh rankings to spread a windows infostealer vercelがクレジットするskills.shにおいて、aiコーディングエージェント向けの数千もの偽スキルが出回り、サプライチェーンを介してインフォスティーラーを拡散させるキャンペーンが確認されました。 the hacker news global agent skills セキュリティ警告"
+              data-url="https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html"
+              data-title="約5,000件の偽AIエージェントスキルがskills.shのランキングに氾濫しWindowsインフォスティーラーを拡散"
+              data-source="The Hacker News"
+              data-summary="Vercelがクレジットするskills.shにおいて、AIコーディングエージェント向けの数千もの偽スキルが出回り、サプライチェーンを介してインフォスティーラーを拡散させるキャンペーンが確認されました。"
+            >
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#dc2626;--badge-bg:#fef2f2">The Hacker News</span>
+                <span class="region-badge">Global</span>
+                <span class="impact-badge">セキュリティ警告</span>
+                <span class="watchlist-badge">注目キーワード: Agent, Skills</span>
+                <time class="time-stamp" datetime="2026-12-21T12:29:54.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/21 21:29 JST</span></time>
+              </div>
+              <h3 class="article-title">
+                <a class="article-link" href="https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html" target="_blank" rel="noopener noreferrer">約5,000件の偽AIエージェントスキルがskills.shのランキングに氾濫しWindowsインフォスティーラーを拡散</a>
+              </h3>
+              <p class="original-title">原題: Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer</p>
+              <p class="article-summary">Vercelがクレジットするskills.shにおいて、AIコーディングエージェント向けの数千もの偽スキルが出回り、サプライチェーンを介してインフォスティーラーを拡散させるキャンペーンが確認されました。</p>
+              <div class="article-footer">
+                <div class="article-actions">
+                  <button
+                    class="action-pill bookmark-btn"
+                    type="button"
+                    data-url="https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html"
+                    data-label-add="あとで読む"
+                    data-label-saved="保存済み"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="bm-label">あとで読む</span>
+                  </button>
+                  <button
+                    class="action-pill read-toggle-btn"
+                    type="button"
+                    data-url="https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html"
+                    data-label-unread="既読にする"
+                    data-label-read="既読"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="read-label">既読にする</span>
+                  </button>
+                  <button
+                    class="action-pill copy-md-btn"
+                    type="button"
+                    data-label="MD コピー"
+                    data-copied="コピー済"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-md-label">MD コピー</span>
+                  </button>
+                </div>
+                <a class="inline-action article-link" href="https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </article>
+            <article
+              class="article-card"
+              data-search="yazioのデータ流出により2,650万人分の個人データが露出 yazio data breach exposes personal data of 26.5 million users カロリー追跡アプリyazioの内部データ分析環境でデータ侵害が発生し、2,600万人以上のユーザーの個人情報が露出しました。 bleepingcomputer global  セキュリティ警告"
+              data-url="https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/"
+              data-title="Yazioのデータ流出により2,650万人分の個人データが露出"
+              data-source="BleepingComputer"
+              data-summary="カロリー追跡アプリYazioの内部データ分析環境でデータ侵害が発生し、2,600万人以上のユーザーの個人情報が露出しました。"
+            >
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#dc2626;--badge-bg:#fef2f2">BleepingComputer</span>
+                <span class="region-badge">Global</span>
+                <span class="impact-badge">セキュリティ警告</span>
+                
+                <time class="time-stamp" datetime="2026-12-21T23:00:16.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/22 08:00 JST</span></time>
+              </div>
+              <h3 class="article-title">
+                <a class="article-link" href="https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/" target="_blank" rel="noopener noreferrer">Yazioのデータ流出により2,650万人分の個人データが露出</a>
+              </h3>
+              <p class="original-title">原題: Yazio data breach exposes personal data of 26.5 million users</p>
+              <p class="article-summary">カロリー追跡アプリYazioの内部データ分析環境でデータ侵害が発生し、2,600万人以上のユーザーの個人情報が露出しました。</p>
+              <div class="article-footer">
+                <div class="article-actions">
+                  <button
+                    class="action-pill bookmark-btn"
+                    type="button"
+                    data-url="https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/"
+                    data-label-add="あとで読む"
+                    data-label-saved="保存済み"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="bm-label">あとで読む</span>
+                  </button>
+                  <button
+                    class="action-pill read-toggle-btn"
+                    type="button"
+                    data-url="https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/"
+                    data-label-unread="既読にする"
+                    data-label-read="既読"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="read-label">既読にする</span>
+                  </button>
+                  <button
+                    class="action-pill copy-md-btn"
+                    type="button"
+                    data-label="MD コピー"
+                    data-copied="コピー済"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-md-label">MD コピー</span>
+                  </button>
+                </div>
+                <a class="inline-action article-link" href="https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </article>
+        </div>
+      </section>
+      <section class="category-section" id="cat-dev" data-cat="dev">
+        <div class="category-heading-row">
+          <span class="cat-dot" style="background:#059669" aria-hidden="true"></span>
+          <h2>ソフトウェア開発・OSS</h2>
+          <span class="cat-count">3 件</span>
+        </div>
+        <div class="articles-stack">
+          
+            <article
+              class="article-card is-watched"
+              data-search="個人向けトレーディングエージェント「vibe-trading」がgithubで急上昇 hkuds/vibe-trading (+311 stars today) pythonで実装された「vibe-trading: your personal trading agent」がgithubで多くの星を獲得し、トレンド入りしています。 github trending global agent 注目oss"
+              data-url="https://github.com/HKUDS/Vibe-Trading"
+              data-title="個人向けトレーディングエージェント「Vibe-Trading」がGitHubで急上昇"
+              data-source="GitHub Trending"
+              data-summary="Pythonで実装された「Vibe-Trading: Your Personal Trading Agent」がGitHubで多くの星を獲得し、トレンド入りしています。"
+            >
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#059669;--badge-bg:#ecfdf5">GitHub Trending</span>
+                <span class="region-badge">Global</span>
+                <span class="impact-badge">注目OSS</span>
+                <span class="watchlist-badge">注目キーワード: Agent</span>
+                <time class="time-stamp" datetime="2026-12-22T01:33:22.207Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/22 10:33 JST</span></time>
+              </div>
+              <h3 class="article-title">
+                <a class="article-link" href="https://github.com/HKUDS/Vibe-Trading" target="_blank" rel="noopener noreferrer">個人向けトレーディングエージェント「Vibe-Trading」がGitHubで急上昇</a>
+              </h3>
+              <p class="original-title">原題: HKUDS/Vibe-Trading (+311 stars today)</p>
+              <p class="article-summary">Pythonで実装された「Vibe-Trading: Your Personal Trading Agent」がGitHubで多くの星を獲得し、トレンド入りしています。</p>
+              <div class="article-footer">
+                <div class="article-actions">
+                  <button
+                    class="action-pill bookmark-btn"
+                    type="button"
+                    data-url="https://github.com/HKUDS/Vibe-Trading"
+                    data-label-add="あとで読む"
+                    data-label-saved="保存済み"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="bm-label">あとで読む</span>
+                  </button>
+                  <button
+                    class="action-pill read-toggle-btn"
+                    type="button"
+                    data-url="https://github.com/HKUDS/Vibe-Trading"
+                    data-label-unread="既読にする"
+                    data-label-read="既読"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="read-label">既読にする</span>
+                  </button>
+                  <button
+                    class="action-pill copy-md-btn"
+                    type="button"
+                    data-label="MD コピー"
+                    data-copied="コピー済"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-md-label">MD コピー</span>
+                  </button>
+                </div>
+                <a class="inline-action article-link" href="https://github.com/HKUDS/Vibe-Trading" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </article>
+            <article
+              class="article-card is-watched"
+              data-search="nvidiaのllm脆弱性スキャナー「garak」がgithubで注目を集める nvidia/garak (+678 stars today) llmの脆弱性をスキャンするためのオープンソースツールであるnvidia製「garak」が、githubのトレンドで多くのスターを集めています。 github trending global llm 注目oss"
+              data-url="https://github.com/NVIDIA/garak"
+              data-title="NVIDIAのLLM脆弱性スキャナー「garak」がGitHubで注目を集める"
+              data-source="GitHub Trending"
+              data-summary="LLMの脆弱性をスキャンするためのオープンソースツールであるNVIDIA製「garak」が、GitHubのトレンドで多くのスターを集めています。"
+            >
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#059669;--badge-bg:#ecfdf5">GitHub Trending</span>
+                <span class="region-badge">Global</span>
+                <span class="impact-badge">注目OSS</span>
+                <span class="watchlist-badge">注目キーワード: LLM</span>
+                <time class="time-stamp" datetime="2026-12-22T01:33:22.207Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/22 10:33 JST</span></time>
+              </div>
+              <h3 class="article-title">
+                <a class="article-link" href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener noreferrer">NVIDIAのLLM脆弱性スキャナー「garak」がGitHubで注目を集める</a>
+              </h3>
+              <p class="original-title">原題: NVIDIA/garak (+678 stars today)</p>
+              <p class="article-summary">LLMの脆弱性をスキャンするためのオープンソースツールであるNVIDIA製「garak」が、GitHubのトレンドで多くのスターを集めています。</p>
+              <div class="article-footer">
+                <div class="article-actions">
+                  <button
+                    class="action-pill bookmark-btn"
+                    type="button"
+                    data-url="https://github.com/NVIDIA/garak"
+                    data-label-add="あとで読む"
+                    data-label-saved="保存済み"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="bm-label">あとで読む</span>
+                  </button>
+                  <button
+                    class="action-pill read-toggle-btn"
+                    type="button"
+                    data-url="https://github.com/NVIDIA/garak"
+                    data-label-unread="既読にする"
+                    data-label-read="既読"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="read-label">既読にする</span>
+                  </button>
+                  <button
+                    class="action-pill copy-md-btn"
+                    type="button"
+                    data-label="MD コピー"
+                    data-copied="コピー済"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-md-label">MD コピー</span>
+                  </button>
+                </div>
+                <a class="inline-action article-link" href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </article>
+            <article
+              class="article-card is-watched"
+              data-search="metaがanna&#39;s archive経由で82tbの海賊版書籍をシード提供していた疑惑 meta allegedly seeded 82 tb of pirated books via anna&#39;s archive in largest known metaが過去最大の海賊版オペレーションの一環として、anna&#39;s archiveを介して82tbもの海賊版書籍データをシード供給していたと報じられています。 hacker news (top) global aws 実務注目"
+              data-url="https://www.tomshardware.com/tech-industry/artificial-intelligence/meta-allegedly-seeded-82-tib-of-pirated-books-via-annas-archive-in-largest-known-piracy-operation-lawsuit-claims-2-000-aws-servers-ran-torrents-for-21-months"
+              data-title="MetaがAnna&#39;s Archive経由で82TBの海賊版書籍をシード提供していた疑惑"
+              data-source="Hacker News (Top)"
+              data-summary="Metaが過去最大の海賊版オペレーションの一環として、Anna&#39;s Archiveを介して82TBもの海賊版書籍データをシード供給していたと報じられています。"
+            >
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#059669;--badge-bg:#ecfdf5">Hacker News (Top)</span>
+                <span class="region-badge">Global</span>
+                <span class="impact-badge">実務注目</span>
+                <span class="watchlist-badge">注目キーワード: AWS</span>
+                <time class="time-stamp" datetime="2026-12-21T22:00:36.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/22 07:00 JST</span></time>
+              </div>
+              <h3 class="article-title">
+                <a class="article-link" href="https://www.tomshardware.com/tech-industry/artificial-intelligence/meta-allegedly-seeded-82-tib-of-pirated-books-via-annas-archive-in-largest-known-piracy-operation-lawsuit-claims-2-000-aws-servers-ran-torrents-for-21-months" target="_blank" rel="noopener noreferrer">MetaがAnna&#39;s Archive経由で82TBの海賊版書籍をシード提供していた疑惑</a>
+              </h3>
+              <p class="original-title">原題: Meta allegedly seeded 82 TB of pirated books via Anna&#39;s Archive in largest known</p>
+              <p class="article-summary">Metaが過去最大の海賊版オペレーションの一環として、Anna&#39;s Archiveを介して82TBもの海賊版書籍データをシード供給していたと報じられています。</p>
+              <div class="article-footer">
+                <div class="article-actions">
+                  <button
+                    class="action-pill bookmark-btn"
+                    type="button"
+                    data-url="https://www.tomshardware.com/tech-industry/artificial-intelligence/meta-allegedly-seeded-82-tib-of-pirated-books-via-annas-archive-in-largest-known-piracy-operation-lawsuit-claims-2-000-aws-servers-ran-torrents-for-21-months"
+                    data-label-add="あとで読む"
+                    data-label-saved="保存済み"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="bm-label">あとで読む</span>
+                  </button>
+                  <button
+                    class="action-pill read-toggle-btn"
+                    type="button"
+                    data-url="https://www.tomshardware.com/tech-industry/artificial-intelligence/meta-allegedly-seeded-82-tib-of-pirated-books-via-annas-archive-in-largest-known-piracy-operation-lawsuit-claims-2-000-aws-servers-ran-torrents-for-21-months"
+                    data-label-unread="既読にする"
+                    data-label-read="既読"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="read-label">既読にする</span>
+                  </button>
+                  <button
+                    class="action-pill copy-md-btn"
+                    type="button"
+                    data-label="MD コピー"
+                    data-copied="コピー済"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-md-label">MD コピー</span>
+                  </button>
+                </div>
+                <a class="inline-action article-link" href="https://www.tomshardware.com/tech-industry/artificial-intelligence/meta-allegedly-seeded-82-tib-of-pirated-books-via-annas-archive-in-largest-known-piracy-operation-lawsuit-claims-2-000-aws-servers-ran-torrents-for-21-months" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </article>
+        </div>
+      </section>
+      <section class="category-section" id="cat-bigtech" data-cat="bigtech">
+        <div class="category-heading-row">
+          <span class="cat-dot" style="background:#d97706" aria-hidden="true"></span>
+          <h2>テック大手・業界動向</h2>
+          <span class="cat-count">3 件</span>
+        </div>
+        <div class="articles-stack">
+          
+            <article
+              class="article-card is-watched"
+              data-search="lineヤフーの「agent i」に気になるテーマを自動まとめする情報収集エージェントが追加 lineヤフー「agent i」に情報収集エージェント 気になるテーマを自動まとめ lineヤフーはaiエージェント「agent i」において、300以上のテーマを対象にaiが最新情報を収集・整理して届ける「情報収集」機能の提供を開始しました。 impress watch japan agent 新技術"
+              data-url="https://www.watch.impress.co.jp/docs/news/2166628.html"
+              data-title="LINEヤフーの「Agent i」に気になるテーマを自動まとめする情報収集エージェントが追加"
+              data-source="Impress Watch"
+              data-summary="LINEヤフーはAIエージェント「Agent i」において、300以上のテーマを対象にAIが最新情報を収集・整理して届ける「情報収集」機能の提供を開始しました。"
+            >
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#d97706;--badge-bg:#fffbeb">Impress Watch</span>
+                <span class="region-badge">Japan</span>
+                <span class="impact-badge">新技術</span>
+                <span class="watchlist-badge">注目キーワード: Agent</span>
+                <time class="time-stamp" datetime="2026-12-22T01:00:00.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/22 10:00 JST</span></time>
+              </div>
+              <h3 class="article-title">
+                <a class="article-link" href="https://www.watch.impress.co.jp/docs/news/2166628.html" target="_blank" rel="noopener noreferrer">LINEヤフーの「Agent i」に気になるテーマを自動まとめする情報収集エージェントが追加</a>
+              </h3>
+              <p class="original-title">原題: LINEヤフー「Agent i」に情報収集エージェント 気になるテーマを自動まとめ</p>
+              <p class="article-summary">LINEヤフーはAIエージェント「Agent i」において、300以上のテーマを対象にAIが最新情報を収集・整理して届ける「情報収集」機能の提供を開始しました。</p>
+              <div class="article-footer">
+                <div class="article-actions">
+                  <button
+                    class="action-pill bookmark-btn"
+                    type="button"
+                    data-url="https://www.watch.impress.co.jp/docs/news/2166628.html"
+                    data-label-add="あとで読む"
+                    data-label-saved="保存済み"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="bm-label">あとで読む</span>
+                  </button>
+                  <button
+                    class="action-pill read-toggle-btn"
+                    type="button"
+                    data-url="https://www.watch.impress.co.jp/docs/news/2166628.html"
+                    data-label-unread="既読にする"
+                    data-label-read="既読"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="read-label">既読にする</span>
+                  </button>
+                  <button
+                    class="action-pill copy-md-btn"
+                    type="button"
+                    data-label="MD コピー"
+                    data-copied="コピー済"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-md-label">MD コピー</span>
+                  </button>
+                </div>
+                <a class="inline-action article-link" href="https://www.watch.impress.co.jp/docs/news/2166628.html" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </article>
+            <article
+              class="article-card is-watched"
+              data-search="claude opus 5.6およびsonnet 5.6公開、視覚・空間認識能力を大幅向上 claude opus 5.6/sonnet 5.6公開 視覚・空間認識能力を大幅向上、duetでモデル選択 anthropicが最新モデル「claude opus 5.6」および「sonnet 5.6」の提供を開始しました。コーディングや分析能力の向上に加え、強力な安全対策が講じられています。 impress watch japan claude 新技術"
+              data-url="https://www.watch.impress.co.jp/docs/news/2166731.html"
+              data-title="Claude Opus 5.6およびSonnet 5.6公開、視覚・空間認識能力を大幅向上"
+              data-source="Impress Watch"
+              data-summary="Anthropicが最新モデル「Claude Opus 5.6」および「Sonnet 5.6」の提供を開始しました。コーディングや分析能力の向上に加え、強力な安全対策が講じられています。"
+            >
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#d97706;--badge-bg:#fffbeb">Impress Watch</span>
+                <span class="region-badge">Japan</span>
+                <span class="impact-badge">新技術</span>
+                <span class="watchlist-badge">注目キーワード: Claude</span>
+                <time class="time-stamp" datetime="2026-12-22T00:37:16.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/22 09:37 JST</span></time>
+              </div>
+              <h3 class="article-title">
+                <a class="article-link" href="https://www.watch.impress.co.jp/docs/news/2166731.html" target="_blank" rel="noopener noreferrer">Claude Opus 5.6およびSonnet 5.6公開、視覚・空間認識能力を大幅向上</a>
+              </h3>
+              <p class="original-title">原題: Claude Opus 5.6/Sonnet 5.6公開 視覚・空間認識能力を大幅向上、Duetでモデル選択</p>
+              <p class="article-summary">Anthropicが最新モデル「Claude Opus 5.6」および「Sonnet 5.6」の提供を開始しました。コーディングや分析能力の向上に加え、強力な安全対策が講じられています。</p>
+              <div class="article-footer">
+                <div class="article-actions">
+                  <button
+                    class="action-pill bookmark-btn"
+                    type="button"
+                    data-url="https://www.watch.impress.co.jp/docs/news/2166731.html"
+                    data-label-add="あとで読む"
+                    data-label-saved="保存済み"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="bm-label">あとで読む</span>
+                  </button>
+                  <button
+                    class="action-pill read-toggle-btn"
+                    type="button"
+                    data-url="https://www.watch.impress.co.jp/docs/news/2166731.html"
+                    data-label-unread="既読にする"
+                    data-label-read="既読"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="read-label">既読にする</span>
+                  </button>
+                  <button
+                    class="action-pill copy-md-btn"
+                    type="button"
+                    data-label="MD コピー"
+                    data-copied="コピー済"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-md-label">MD コピー</span>
+                  </button>
+                </div>
+                <a class="inline-action article-link" href="https://www.watch.impress.co.jp/docs/news/2166731.html" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </article>
+            <article
+              class="article-card is-watched"
+              data-search="chatgptの「skydive」から始まる音声によるpc操作時代の到来 【西田宗千佳のイマトミライ】chatgpt「skydive」から始まる、声でコンピュータを操作する時代 openaiが提供を開始したchatgptの新機能「skydive」を契機に、音声のみでコンピュータを直感的に操作する新しいパラダイムへの期待が高まっています。 impress watch japan openai 新技術"
+              data-url="https://www.watch.impress.co.jp/docs/series/nishida/2166705.html"
+              data-title="ChatGPTの「Skydive」から始まる音声によるPC操作時代の到来"
+              data-source="Impress Watch"
+              data-summary="OpenAIが提供を開始したChatGPTの新機能「Skydive」を契機に、音声のみでコンピュータを直感的に操作する新しいパラダイムへの期待が高まっています。"
+            >
+              <div class="meta-row">
+                <span class="source-badge" style="--badge-color:#d97706;--badge-bg:#fffbeb">Impress Watch</span>
+                <span class="region-badge">Japan</span>
+                <span class="impact-badge">新技術</span>
+                <span class="watchlist-badge">注目キーワード: OpenAI</span>
+                <time class="time-stamp" datetime="2026-12-21T23:20:00.000Z"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>12/22 08:20 JST</span></time>
+              </div>
+              <h3 class="article-title">
+                <a class="article-link" href="https://www.watch.impress.co.jp/docs/series/nishida/2166705.html" target="_blank" rel="noopener noreferrer">ChatGPTの「Skydive」から始まる音声によるPC操作時代の到来</a>
+              </h3>
+              <p class="original-title">原題: 【西田宗千佳のイマトミライ】ChatGPT「Skydive」から始まる、声でコンピュータを操作する時代</p>
+              <p class="article-summary">OpenAIが提供を開始したChatGPTの新機能「Skydive」を契機に、音声のみでコンピュータを直感的に操作する新しいパラダイムへの期待が高まっています。</p>
+              <div class="article-footer">
+                <div class="article-actions">
+                  <button
+                    class="action-pill bookmark-btn"
+                    type="button"
+                    data-url="https://www.watch.impress.co.jp/docs/series/nishida/2166705.html"
+                    data-label-add="あとで読む"
+                    data-label-saved="保存済み"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span class="bm-label">あとで読む</span>
+                  </button>
+                  <button
+                    class="action-pill read-toggle-btn"
+                    type="button"
+                    data-url="https://www.watch.impress.co.jp/docs/series/nishida/2166705.html"
+                    data-label-unread="既読にする"
+                    data-label-read="既読"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg><span class="read-label">既読にする</span>
+                  </button>
+                  <button
+                    class="action-pill copy-md-btn"
+                    type="button"
+                    data-label="MD コピー"
+                    data-copied="コピー済"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="copy-md-label">MD コピー</span>
+                  </button>
+                </div>
+                <a class="inline-action article-link" href="https://www.watch.impress.co.jp/docs/series/nishida/2166705.html" target="_blank" rel="noopener noreferrer">
+                  <span>元記事を読む</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </article>
+        </div>
+      </section>
+      <p class="empty-state" id="emptySearchState">条件に一致する記事が見つかりませんでした。</p>
+    </main>
+
+    <footer class="page-footer">
+      <span>すべての記事URL・媒体名・公開日時は公式RSSおよび一次情報ソースから直接取得しています。</span>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <a class="inline-action" href="feed.xml"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg><span>RSS</span></a>
+        <a class="inline-action" href="archive.html"><span>過去のアーカイブ一覧</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+    </footer>
+  </div>
+
+  <aside class="shortcuts-popover" id="shortcutsPopover" role="dialog" aria-label="キーボードショートカット">
+    <div class="shortcuts-head">
+      <span>キーボードショートカット</span>
+      <button class="shortcuts-close" id="shortcutsClose" type="button" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <ul class="shortcuts-list">
+      <li><span>次 / 前の記事へ移動</span><span><kbd>j</kbd> / <kbd>k</kbd></span></li>
+      <li><span>選択中の元記事を開く</span><span><kbd>o</kbd> / <kbd>Enter</kbd></span></li>
+      <li><span>保存を切り替え</span><kbd>b</kbd></li>
+      <li><span>既読を切り替え</span><kbd>r</kbd></li>
+      <li><span>検索ボックスへ移動</span><kbd>/</kbd></li>
+      <li><span>カラーテーマ切り替え</span><kbd>t</kbd></li>
+    </ul>
+  </aside>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const savedTheme = localStorage.getItem("daily-it-theme");
+      if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        root.setAttribute("data-theme", "dark");
+      }
+
+      function toggleTheme() {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("daily-it-theme", next);
+      }
+
+      document.getElementById("themeToggle").addEventListener("click", toggleTheme);
+
+      // Reading font-size cycler (normal -> large -> compact)
+      const fontSizes = ["normal", "large", "compact"];
+      const savedSize = localStorage.getItem("daily-it-font-size") || "normal";
+      if (savedSize !== "normal") root.setAttribute("data-font-size", savedSize);
+      const fontSizeBtn = document.getElementById("fontSizeToggle");
+      if (fontSizeBtn) {
+        fontSizeBtn.addEventListener("click", () => {
+          const cur = root.getAttribute("data-font-size") || "normal";
+          const next = fontSizes[(fontSizes.indexOf(cur) + 1) % fontSizes.length];
+          if (next === "normal") root.removeAttribute("data-font-size");
+          else root.setAttribute("data-font-size", next);
+          localStorage.setItem("daily-it-font-size", next);
+        });
+      }
+
+      // Copy permanent date URL
+      const copyBtn = document.getElementById("copyPermalinkBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          const slug = copyBtn.getAttribute("data-slug");
+          const permalink = new URL(slug + ".html", window.location.href).href;
+          try {
+            await navigator.clipboard.writeText(permalink);
+            const labelEl = copyBtn.querySelector(".copy-label");
+            const original = copyBtn.getAttribute("data-label");
+            labelEl.textContent = copyBtn.getAttribute("data-copied");
+            setTimeout(() => { labelEl.textContent = original; }, 1800);
+          } catch {
+            window.location.href = permalink;
+          }
+        });
+      }
+
+      // Show "Latest Edition" button ONLY when viewing an older archived date
+      const latestBtn = document.getElementById("latestEditionBtn");
+      const currentSlug = copyBtn ? copyBtn.getAttribute("data-slug") : "";
+      if (latestBtn && currentSlug) {
+        fetch("archive.json", { cache: "no-store" })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((list) => {
+            if (Array.isArray(list)) {
+              const latestDaily = list.find((e) => (e.type || "daily") === "daily");
+              if (latestDaily && latestDaily.date && latestDaily.date !== currentSlug) {
+                latestBtn.style.display = "inline-flex";
+              }
+            }
+          })
+          .catch(() => {});
+      }
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+
+      const progressEl = document.getElementById("readingProgress");
+      window.addEventListener("scroll", () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+        progressEl.style.width = pct + "%";
+      }, { passive: true });
+
+      const chips = Array.from(document.querySelectorAll(".filter-chip"));
+      const sections = Array.from(document.querySelectorAll(".category-section"));
+      const allCards = Array.from(document.querySelectorAll(".article-card"));
+      const searchInput = document.getElementById("searchInput");
+      const searchClear = document.getElementById("searchClear");
+      const emptySearchState = document.getElementById("emptySearchState");
+      const bookmarkBtns = Array.from(document.querySelectorAll(".bookmark-btn"));
+      const readBtns = Array.from(document.querySelectorAll(".read-toggle-btn"));
+      const savedCountEl = document.getElementById("savedCount");
+      const unreadToggle = document.getElementById("unreadToggleChip");
+      const exportBtn = document.getElementById("exportBookmarksBtn");
+      const shortcutsPopover = document.getElementById("shortcutsPopover");
+      const shortcutsBtn = document.getElementById("shortcutsBtn");
+      const shortcutsClose = document.getElementById("shortcutsClose");
+
+      const BOOKMARK_KEY = "daily-it-bookmarks-v1";
+      const READ_KEY = "daily-it-read-v1";
+      let activeCat = "all";
+      let unreadOnly = false;
+      let focusedIdx = -1;
+
+      function loadSet(key) {
+        try {
+          const arr = JSON.parse(localStorage.getItem(key) || "[]");
+          return new Set(Array.isArray(arr) ? arr : []);
+        } catch {
+          return new Set();
+        }
+      }
+
+      function saveSet(key, set, maxEntries = 600) {
+        const arr = Array.from(set).slice(-maxEntries);
+        localStorage.setItem(key, JSON.stringify(arr));
+      }
+
+      const bookmarks = loadSet(BOOKMARK_KEY);
+      const readUrls = loadSet(READ_KEY);
+
+      function syncBookmarksUi() {
+        let onPageCount = 0;
+        bookmarkBtns.forEach((btn) => {
+          const url = btn.getAttribute("data-url");
+          const isSaved = bookmarks.has(url);
+          if (isSaved) onPageCount += 1;
+          btn.setAttribute("aria-pressed", String(isSaved));
+          const label = btn.querySelector(".bm-label");
+          if (label) {
+            label.textContent = isSaved
+              ? btn.getAttribute("data-label-saved")
+              : btn.getAttribute("data-label-add");
+          }
+        });
+        if (savedCountEl) savedCountEl.textContent = String(onPageCount);
+        if (exportBtn) exportBtn.classList.toggle("visible", onPageCount > 0);
+      }
+
+      function syncReadUi() {
+        allCards.forEach((card) => {
+          const url = card.getAttribute("data-url");
+          const isRead = readUrls.has(url);
+          card.classList.toggle("is-read", isRead);
+          const btn = card.querySelector(".read-toggle-btn");
+          if (btn) {
+            btn.setAttribute("aria-pressed", String(isRead));
+            const label = btn.querySelector(".read-label");
+            if (label) {
+              label.textContent = isRead
+                ? btn.getAttribute("data-label-read")
+                : btn.getAttribute("data-label-unread");
+            }
+          }
+        });
+      }
+
+      function toggleBookmark(url) {
+        if (!url) return;
+        if (bookmarks.has(url)) bookmarks.delete(url);
+        else bookmarks.add(url);
+        saveSet(BOOKMARK_KEY, bookmarks);
+        syncBookmarksUi();
+        if (activeCat === "saved") applyFilters();
+      }
+
+      function setRead(url, nextState) {
+        if (!url) return;
+        if (nextState) readUrls.add(url);
+        else readUrls.delete(url);
+        saveSet(READ_KEY, readUrls);
+        syncReadUi();
+        if (unreadOnly) applyFilters();
+      }
+
+      bookmarkBtns.forEach((btn) => {
+        btn.addEventListener("click", () => toggleBookmark(btn.getAttribute("data-url")));
+      });
+
+      readBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const url = btn.getAttribute("data-url");
+          setRead(url, !readUrls.has(url));
+        });
+      });
+
+      allCards.forEach((card) => {
+        card.querySelectorAll(".article-link").forEach((link) => {
+          link.addEventListener("click", () => setRead(card.getAttribute("data-url"), true));
+        });
+        const copyMdBtn = card.querySelector(".copy-md-btn");
+        if (copyMdBtn) {
+          copyMdBtn.addEventListener("click", async () => {
+            const md = "- **[" + card.getAttribute("data-title") + "](" + card.getAttribute("data-url") + ")** (" + card.getAttribute("data-source") + ")\n  - " + card.getAttribute("data-summary");
+            try {
+              await navigator.clipboard.writeText(md);
+              const lbl = copyMdBtn.querySelector(".copy-md-label");
+              const orig = copyMdBtn.getAttribute("data-label");
+              lbl.textContent = copyMdBtn.getAttribute("data-copied");
+              setTimeout(() => { lbl.textContent = orig; }, 1600);
+            } catch {}
+          });
+        }
+      });
+
+      if (exportBtn) {
+        exportBtn.addEventListener("click", async () => {
+          const savedCards = allCards.filter((c) => bookmarks.has(c.getAttribute("data-url")));
+          if (!savedCards.length) return;
+          const slug = exportBtn.getAttribute("data-slug") || "digest";
+          const lines = ["# Daily IT News Saved (" + slug + ")", ""];
+          savedCards.forEach((c) => {
+            lines.push("- **[" + c.getAttribute("data-title") + "](" + c.getAttribute("data-url") + ")** (" + c.getAttribute("data-source") + ")");
+            lines.push("  - " + c.getAttribute("data-summary"));
+          });
+          const md = lines.join("\n") + "\n";
+          try { await navigator.clipboard.writeText(md); } catch {}
+          const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+          const dl = document.createElement("a");
+          dl.href = URL.createObjectURL(blob);
+          dl.download = "daily-it-news-saved-" + slug + ".md";
+          dl.click();
+          setTimeout(() => URL.revokeObjectURL(dl.href), 1500);
+          const labelEl = exportBtn.querySelector(".export-label");
+          const orig = exportBtn.getAttribute("data-label");
+          labelEl.textContent = exportBtn.getAttribute("data-done");
+          setTimeout(() => { labelEl.textContent = orig; }, 1800);
+        });
+      }
+
+      function getVisibleCards() {
+        return allCards.filter((c) => c.style.display !== "none" && c.closest(".category-section").style.display !== "none");
+      }
+
+      function setFocusIndex(nextIdx) {
+        const visible = getVisibleCards();
+        allCards.forEach((c) => c.classList.remove("is-kb-focused"));
+        if (!visible.length) {
+          focusedIdx = -1;
+          return;
+        }
+        focusedIdx = Math.max(0, Math.min(nextIdx, visible.length - 1));
+        const target = visible[focusedIdx];
+        target.classList.add("is-kb-focused");
+        target.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+
+      function applyFilters() {
+        const q = searchInput.value.trim().toLowerCase();
+        searchClear.classList.toggle("visible", q.length > 0);
+        let visibleTotal = 0;
+
+        sections.forEach((sec) => {
+          const catMatch =
+            activeCat === "all" ||
+            activeCat === "saved" ||
+            sec.getAttribute("data-cat") === activeCat;
+          if (!catMatch) {
+            sec.style.display = "none";
+            return;
+          }
+          const cards = Array.from(sec.querySelectorAll(".article-card"));
+          let visibleInCat = 0;
+          cards.forEach((card) => {
+            const hay = card.getAttribute("data-search") || "";
+            const url = card.getAttribute("data-url");
+            const savedMatch = activeCat !== "saved" || bookmarks.has(url);
+            const unreadMatch = !unreadOnly || !readUrls.has(url);
+            const hit = savedMatch && unreadMatch && (!q || hay.includes(q));
+            card.style.display = hit ? "" : "none";
+            if (hit) visibleInCat += 1;
+          });
+          sec.style.display = visibleInCat > 0 ? "" : "none";
+          visibleTotal += visibleInCat;
+        });
+
+        emptySearchState.classList.toggle("visible", visibleTotal === 0 && sections.length > 0);
+        focusedIdx = -1;
+        allCards.forEach((c) => c.classList.remove("is-kb-focused"));
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          activeCat = chip.getAttribute("data-cat");
+          chips.forEach((c) => {
+            const isActive = c === chip;
+            c.classList.toggle("active", isActive);
+            c.setAttribute("aria-selected", String(isActive));
+          });
+          applyFilters();
+        });
+      });
+
+      if (unreadToggle) {
+        unreadToggle.addEventListener("click", () => {
+          unreadOnly = !unreadOnly;
+          unreadToggle.setAttribute("aria-pressed", String(unreadOnly));
+          applyFilters();
+        });
+      }
+
+      searchInput.addEventListener("input", applyFilters);
+      searchClear.addEventListener("click", () => {
+        searchInput.value = "";
+        searchInput.focus();
+        applyFilters();
+      });
+
+      function toggleShortcuts(force) {
+        if (!shortcutsPopover) return;
+        const next = typeof force === "boolean" ? force : !shortcutsPopover.classList.contains("visible");
+        shortcutsPopover.classList.toggle("visible", next);
+      }
+
+      if (shortcutsBtn) shortcutsBtn.addEventListener("click", () => toggleShortcuts());
+      if (shortcutsClose) shortcutsClose.addEventListener("click", () => toggleShortcuts(false));
+
+      syncBookmarksUi();
+      syncReadUi();
+
+      document.addEventListener("keydown", (e) => {
+        if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") {
+          if (e.key === "Escape") searchInput.blur();
+          return;
+        }
+        if (e.key === "Escape") {
+          toggleShortcuts(false);
+          return;
+        }
+        if (e.key === "/") {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (e.key === "?") {
+          e.preventDefault();
+          toggleShortcuts();
+        } else if (e.key === "t" || e.key === "T") {
+          toggleTheme();
+        } else if (e.key === "j") {
+          e.preventDefault();
+          setFocusIndex(focusedIdx + 1);
+        } else if (e.key === "k") {
+          e.preventDefault();
+          setFocusIndex(focusedIdx <= 0 ? 0 : focusedIdx - 1);
+        } else if (e.key === "o" || e.key === "Enter") {
+          const visible = getVisibleCards();
+          if (focusedIdx >= 0 && visible[focusedIdx]) {
+            const url = visible[focusedIdx].getAttribute("data-url");
+            setRead(url, true);
+            window.open(url, "_blank", "noopener,noreferrer");
+          }
+        } else if (e.key === "b") {
+          const visible = getVisibleCards();
+          if (focusedIdx >= 0 && visible[focusedIdx]) {
+            toggleBookmark(visible[focusedIdx].getAttribute("data-url"));
+          }
+        } else if (e.key === "r") {
+          const visible = getVisibleCards();
+          if (focusedIdx >= 0 && visible[focusedIdx]) {
+            const url = visible[focusedIdx].getAttribute("data-url");
+            setRead(url, !readUrls.has(url));
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
