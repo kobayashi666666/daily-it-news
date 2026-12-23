@@ -1,312 +1,312 @@
 {
   "OpenAI News": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
-    "lastFetchedCount": 4,
-    "lastDurationMs": 223
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
+    "lastFetchedCount": 3,
+    "lastDurationMs": 217
   },
   "Google DeepMind": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
     "lastFetchedCount": 1,
-    "lastDurationMs": 282
+    "lastDurationMs": 259
   },
   "Hugging Face Blog": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
-    "lastFetchedCount": 2,
-    "lastDurationMs": 234
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
+    "lastFetchedCount": 0,
+    "lastDurationMs": 75
   },
   "The Verge AI": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
     "lastFetchedCount": 6,
-    "lastDurationMs": 294
+    "lastDurationMs": 231
   },
   "ITmedia AI+": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
     "lastFetchedCount": 6,
-    "lastDurationMs": 768
+    "lastDurationMs": 932
   },
   "Simon Willison's Weblog": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
-    "lastFetchedCount": 3,
-    "lastDurationMs": 308
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
+    "lastFetchedCount": 5,
+    "lastDurationMs": 262
   },
   "AWS News Blog": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
     "lastFetchedCount": 0,
-    "lastDurationMs": 334
+    "lastDurationMs": 274
   },
   "AWS What's New": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
     "lastFetchedCount": 6,
-    "lastDurationMs": 323
+    "lastDurationMs": 287
   },
   "Google Cloud Blog": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
-    "lastFetchedCount": 4,
-    "lastDurationMs": 1335
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
+    "lastFetchedCount": 2,
+    "lastDurationMs": 994
   },
   "Cloudflare Blog": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
     "lastFetchedCount": 4,
-    "lastDurationMs": 262
+    "lastDurationMs": 138
   },
   "Publickey": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
     "lastFetchedCount": 2,
-    "lastDurationMs": 258
+    "lastDurationMs": 168
   },
   "Phoronix": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
     "lastFetchedCount": 6,
-    "lastDurationMs": 207
+    "lastDurationMs": 136
   },
   "LWN.net": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
     "lastFetchedCount": 6,
-    "lastDurationMs": 284
+    "lastDurationMs": 163
   },
   "CNCF Blog": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
-    "lastFetchedCount": 4,
-    "lastDurationMs": 293
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
+    "lastFetchedCount": 3,
+    "lastDurationMs": 291
   },
   "InfoQ Japan": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
     "lastFetchedCount": 1,
-    "lastDurationMs": 457
+    "lastDurationMs": 458
   },
   "Red Hat Blog": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
-    "lastFetchedCount": 2,
-    "lastDurationMs": 207
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
+    "lastFetchedCount": 0,
+    "lastDurationMs": 173
   },
   "Kubernetes Blog": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
     "lastFetchedCount": 1,
-    "lastDurationMs": 336
+    "lastDurationMs": 279
   },
   "The Hacker News": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
     "lastFetchedCount": 6,
-    "lastDurationMs": 364
+    "lastDurationMs": 286
   },
   "BleepingComputer": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
     "lastFetchedCount": 6,
-    "lastDurationMs": 168
+    "lastDurationMs": 247
   },
   "Krebs on Security": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
-    "lastFetchedCount": 1,
-    "lastDurationMs": 289
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
+    "lastFetchedCount": 0,
+    "lastDurationMs": 180
   },
   "JPCERT/CC Eyes": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
     "lastFetchedCount": 0,
-    "lastDurationMs": 1040
+    "lastDurationMs": 1240
   },
   "AWS Security Blog": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
-    "lastFetchedCount": 4,
-    "lastDurationMs": 101
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
+    "lastFetchedCount": 2,
+    "lastDurationMs": 73
   },
   "Hacker News (Top)": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
     "lastFetchedCount": 6,
-    "lastDurationMs": 5497
+    "lastDurationMs": 2331
   },
   "GitHub Blog": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
-    "lastFetchedCount": 3,
-    "lastDurationMs": 356
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
+    "lastFetchedCount": 1,
+    "lastDurationMs": 432
   },
   "Zenn": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
     "lastFetchedCount": 6,
-    "lastDurationMs": 161
+    "lastDurationMs": 200
   },
   "Qiita Popular": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
     "lastFetchedCount": 6,
-    "lastDurationMs": 425
+    "lastDurationMs": 460
   },
   "Hatena Bookmark IT": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
     "lastFetchedCount": 6,
-    "lastDurationMs": 352
+    "lastDurationMs": 359
   },
   "TechCrunch": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
     "lastFetchedCount": 6,
-    "lastDurationMs": 211
+    "lastDurationMs": 207
   },
   "Ars Technica": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
     "lastFetchedCount": 0,
-    "lastDurationMs": 192
+    "lastDurationMs": 153
   },
   "ITmedia NEWS": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
     "lastFetchedCount": 6,
-    "lastDurationMs": 141
+    "lastDurationMs": 165
   },
   "Impress Watch": {
     "consecutiveFailures": 0,
-    "lastOkAt": "2026-12-22T23:52:53.824Z",
+    "lastOkAt": "2026-12-23T23:45:05.888Z",
     "lastError": null,
-    "lastCheckedAt": "2026-12-22T23:52:53.824Z",
-    "totalRuns": 8,
-    "totalSuccesses": 8,
+    "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+    "totalRuns": 9,
+    "totalSuccesses": 9,
     "lastFetchedCount": 6,
-    "lastDurationMs": 733
+    "lastDurationMs": 896
   }
 }
