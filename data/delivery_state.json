@@ -57,5 +57,11 @@
     "messageId": "<b0af7bcf-98f3-3364-23bf-bbf9bd3c2ef0@gmail.com>",
     "webhookSent": false,
     "lang": "ja"
+  },
+  "daily:2026-12-26": {
+    "deliveredAt": "2026-12-25T23:27:48.742Z",
+    "messageId": "<ac0b7809-e836-71a2-bd98-7c03013d0167@gmail.com>",
+    "webhookSent": false,
+    "lang": "ja"
   }
 }

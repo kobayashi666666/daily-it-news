@@ -1,34 +1,10 @@
 {
-  "updatedAt": "2026-12-23T23:45:27.971Z",
-  "dateSlug": "2026-12-24",
+  "updatedAt": "2026-12-25T23:27:47.493Z",
+  "dateSlug": "2026-12-26",
   "totalFeeds": 31,
   "healthyFeeds": 31,
   "failingFeeds": 0,
   "feeds": [
-    {
-      "name": "AWS What's New",
-      "category": "cloud",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 6,
-      "lastDurationMs": 287,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
-      "lastError": null
-    },
-    {
-      "name": "BleepingComputer",
-      "category": "security",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 6,
-      "lastDurationMs": 247,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
-      "lastError": null
-    },
     {
       "name": "Hacker News (Top)",
       "category": "dev",
@@ -37,8 +13,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 2331,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+      "lastDurationMs": 175,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
       "lastError": null
     },
     {
@@ -49,8 +25,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 359,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+      "lastDurationMs": 241,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
       "lastError": null
     },
     {
@@ -61,8 +37,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 896,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+      "lastDurationMs": 994,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
       "lastError": null
     },
     {
@@ -73,8 +49,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 932,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+      "lastDurationMs": 882,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
       "lastError": null
     },
     {
@@ -85,8 +61,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 165,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+      "lastDurationMs": 158,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
       "lastError": null
     },
     {
@@ -97,8 +73,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 163,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+      "lastDurationMs": 134,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
       "lastError": null
     },
     {
@@ -109,8 +85,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 136,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+      "lastDurationMs": 99,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
       "lastError": null
     },
     {
@@ -121,8 +97,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 460,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+      "lastDurationMs": 408,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
       "lastError": null
     },
     {
@@ -133,8 +109,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 207,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+      "lastDurationMs": 195,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
       "lastError": null
     },
     {
@@ -145,20 +121,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 286,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
-      "lastError": null
-    },
-    {
-      "name": "The Verge AI",
-      "category": "ai",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 6,
-      "lastDurationMs": 231,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+      "lastDurationMs": 307,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
       "lastError": null
     },
     {
@@ -169,32 +133,32 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 200,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+      "lastDurationMs": 171,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
       "lastError": null
     },
     {
-      "name": "Simon Willison's Weblog",
-      "category": "ai",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 5,
-      "lastDurationMs": 262,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
-      "lastError": null
-    },
-    {
-      "name": "Cloudflare Blog",
-      "category": "cloud",
+      "name": "BleepingComputer",
+      "category": "security",
       "region": "Global",
       "healthy": true,
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 4,
-      "lastDurationMs": 138,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+      "lastDurationMs": 232,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
+      "lastError": null
+    },
+    {
+      "name": "The Verge AI",
+      "category": "ai",
+      "region": "Global",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 4,
+      "lastDurationMs": 253,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
       "lastError": null
     },
     {
@@ -205,32 +169,20 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 3,
-      "lastDurationMs": 291,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+      "lastDurationMs": 212,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
       "lastError": null
     },
     {
-      "name": "OpenAI News",
+      "name": "Simon Willison's Weblog",
       "category": "ai",
       "region": "Global",
       "healthy": true,
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 3,
-      "lastDurationMs": 217,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
-      "lastError": null
-    },
-    {
-      "name": "AWS Security Blog",
-      "category": "security",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 2,
-      "lastDurationMs": 73,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+      "lastDurationMs": 322,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
       "lastError": null
     },
     {
@@ -241,44 +193,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 2,
-      "lastDurationMs": 994,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
-      "lastError": null
-    },
-    {
-      "name": "Publickey",
-      "category": "cloud",
-      "region": "Japan",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 2,
-      "lastDurationMs": 168,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
-      "lastError": null
-    },
-    {
-      "name": "GitHub Blog",
-      "category": "dev",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 1,
-      "lastDurationMs": 432,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
-      "lastError": null
-    },
-    {
-      "name": "Google DeepMind",
-      "category": "ai",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 1,
-      "lastDurationMs": 259,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+      "lastDurationMs": 1599,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
       "lastError": null
     },
     {
@@ -288,21 +204,45 @@
       "healthy": true,
       "consecutiveFailures": 0,
       "uptimePct": 100,
-      "lastFetchedCount": 1,
-      "lastDurationMs": 458,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+      "lastFetchedCount": 2,
+      "lastDurationMs": 482,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
       "lastError": null
     },
     {
-      "name": "Kubernetes Blog",
+      "name": "AWS What's New",
+      "category": "cloud",
+      "region": "Global",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 1,
+      "lastDurationMs": 293,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
+      "lastError": null
+    },
+    {
+      "name": "Publickey",
+      "category": "cloud",
+      "region": "Japan",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 1,
+      "lastDurationMs": 289,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
+      "lastError": null
+    },
+    {
+      "name": "Red Hat Blog",
       "category": "infra",
       "region": "Global",
       "healthy": true,
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 1,
-      "lastDurationMs": 279,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+      "lastDurationMs": 272,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
       "lastError": null
     },
     {
@@ -313,8 +253,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 153,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+      "lastDurationMs": 219,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
       "lastError": null
     },
     {
@@ -325,8 +265,56 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 274,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+      "lastDurationMs": 307,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
+      "lastError": null
+    },
+    {
+      "name": "AWS Security Blog",
+      "category": "security",
+      "region": "Global",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 0,
+      "lastDurationMs": 65,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
+      "lastError": null
+    },
+    {
+      "name": "Cloudflare Blog",
+      "category": "cloud",
+      "region": "Global",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 0,
+      "lastDurationMs": 114,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
+      "lastError": null
+    },
+    {
+      "name": "GitHub Blog",
+      "category": "dev",
+      "region": "Global",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 0,
+      "lastDurationMs": 343,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
+      "lastError": null
+    },
+    {
+      "name": "Google DeepMind",
+      "category": "ai",
+      "region": "Global",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 0,
+      "lastDurationMs": 245,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
       "lastError": null
     },
     {
@@ -337,8 +325,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 75,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+      "lastDurationMs": 66,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
       "lastError": null
     },
     {
@@ -349,8 +337,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 1240,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+      "lastDurationMs": 1416,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
       "lastError": null
     },
     {
@@ -361,20 +349,32 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 180,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+      "lastDurationMs": 258,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
       "lastError": null
     },
     {
-      "name": "Red Hat Blog",
+      "name": "Kubernetes Blog",
       "category": "infra",
       "region": "Global",
       "healthy": true,
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 173,
-      "lastCheckedAt": "2026-12-23T23:45:05.888Z",
+      "lastDurationMs": 365,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
+      "lastError": null
+    },
+    {
+      "name": "OpenAI News",
+      "category": "ai",
+      "region": "Global",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 0,
+      "lastDurationMs": 229,
+      "lastCheckedAt": "2026-12-25T23:27:38.654Z",
       "lastError": null
     }
   ]

@@ -1,5 +1,16 @@
-const CACHE_NAME = "daily-it-news-v4";
-const CORE_ASSETS = ["./", "./index.html", "./archive.html", "./archive.json", "./manifest.json", "./icon.svg"];
+const CACHE_NAME = "daily-it-news-v5";
+const CORE_ASSETS = [
+  "./",
+  "./index.html",
+  "./archive.html",
+  "./archive.json",
+  "./manifest.json",
+  "./icon.svg",
+  "./assets/app.css?v=5",
+  "./assets/daily.js?v=5",
+  "./assets/archive.js?v=5",
+  "./assets/weekly.js?v=5",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
