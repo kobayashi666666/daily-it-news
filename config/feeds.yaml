@@ -12,8 +12,9 @@ settings:
   fetch_concurrency: 8
   # 每个 RSS 源最多提取条数
   max_items_per_feed: 6
-  # 最终日报精选总条数目标范围
+  # 最终日报精选总条数目标范围与硬上限
   target_total_items: 20
+  max_total_items: 22
   # 各分类送入 AI 摘要的候选配额（总和保持 <= 36 以防免费层 Gemini API 超时）
   category_quotas:
     ai: 7

@@ -1,4 +1,5 @@
-import { ICONS, SHARED_THEME_CSS, escapeHtml } from "./utils.js";
+import { ICONS, escapeHtml, renderThemeInitScript } from "./utils.js";
+import { ASSET_VERSION } from "./assets.js";
 
 function renderWeeklyChartsWeb(analytics, ui) {
   if (!analytics || (!analytics.categoryBreakdown?.length && !analytics.topKeywords?.length)) {
@@ -97,6 +98,14 @@ function renderWeeklyChartsEmail(analytics, ui) {
 export function renderWeeklyWebHtml({ weekSlug, weekly, locale, analytics = null }) {
   const ui = locale.ui;
 
+  const metricsBarHtml = analytics
+    ? `<div class="weekly-metrics-bar">
+        <span><span class="weekly-metric-value">${analytics.totalItems || 0}</span>${escapeHtml(ui.weeklySummaryItems)}</span>
+        <span><span class="weekly-metric-value">${(analytics.categoryBreakdown || []).length}</span>${escapeHtml(ui.weeklySummaryCategories)}</span>
+        <span><span class="weekly-metric-value">${(analytics.topKeywords || []).length}</span>${escapeHtml(ui.weeklySummaryKeywords)}</span>
+      </div>`
+    : "";
+
   const trendsHtml = (weekly.trends || [])
     .map(
       (t) => `
@@ -140,112 +149,28 @@ export function renderWeeklyWebHtml({ weekSlug, weekly, locale, analytics = null
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <style>
-${SHARED_THEME_CSS}
-    .container { max-width: 880px; margin: 0 auto; padding: 24px 24px 72px; }
-    .header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
-    .nav { display: flex; gap: 8px; align-items: center; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 38px;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 0 12px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: var(--surface);
-      color: var(--text-secondary);
-      font-family: inherit;
-      cursor: pointer;
-    }
-    .btn:hover { border-color: var(--border-strong); color: var(--text); background: var(--surface-muted); }
-    .icon-btn { width: 38px; padding: 0; justify-content: center; }
-    h1 { margin: 0 0 12px; font-family: var(--font-serif); font-size: clamp(24px, 3vw, 32px); font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
-    .week-tag { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--accent); }
-    .intro { margin: 0 0 28px; max-width: 68ch; font-size: 15.5px; color: var(--text-secondary); }
-    h2 { margin: 32px 0 16px; font-size: 19px; font-weight: 800; letter-spacing: -0.015em; }
-    .analytics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px;
-      margin-bottom: 28px;
-    }
-    .analytics-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-sm);
-    }
-    .analytics-title { margin: 0 0 14px; font-size: 14.5px; font-weight: 800; color: var(--text); }
-    .bars-stack { display: flex; flex-direction: column; gap: 10px; }
-    .bar-row { display: flex; flex-direction: column; gap: 4px; }
-    .bar-label-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 12.5px;
-      gap: 8px;
-    }
-    .bar-name { font-weight: 600; color: var(--text-secondary); }
-    .bar-val { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-    .bar-track { height: 7px; border-radius: 999px; background: var(--surface-muted); overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; }
-    .trend-card, .pick-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow-sm);
-    }
-    .trend-card h3, .pick-card h3 { margin: 0 0 8px; font-size: 16.5px; font-weight: 700; line-height: 1.45; }
-    .pick-card h3 a:hover { color: var(--accent); text-decoration: underline; }
-    .trend-card p, .pick-card p { margin: 0; font-size: 14.5px; color: var(--text-secondary); }
-    .trend-sources { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid var(--border); }
-    .trend-sources a { font-size: 13px; font-weight: 600; color: var(--accent); }
-    .pick-meta { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
-    @media (max-width: 640px) {
-      .container { padding: 18px 16px 56px; }
-    }
-  </style>
+  ${renderThemeInitScript()}
+  <link rel="stylesheet" href="assets/app.css?v=${ASSET_VERSION}" />
 </head>
 <body>
-  <div class="container">
-    <header class="header">
+  <div class="page-shell page-shell--narrow">
+    <header class="subpage-header">
       <span class="week-tag">${escapeHtml(weekSlug)}</span>
-      <nav class="nav">
-        <a class="btn" href="index.html">${ICONS.arrowLeft}<span>${escapeHtml(ui.latestLink)}</span></a>
-        <a class="btn" href="archive.html">${ICONS.archive}<span>${escapeHtml(ui.archiveLink)}</span></a>
-        <button class="btn icon-btn" id="themeToggle" type="button" aria-label="${escapeHtml(ui.themeToggleLabel)}" title="${escapeHtml(ui.themeToggleLabel)}">${ICONS.sunMoon}</button>
+      <nav class="header-actions" aria-label="Weekly navigation">
+        <a class="nav-btn" href="index.html">${ICONS.arrowLeft}<span>${escapeHtml(ui.latestLink)}</span></a>
+        <a class="nav-btn" href="archive.html">${ICONS.archive}<span>${escapeHtml(ui.archiveLink)}</span></a>
+        <button class="nav-btn icon-btn" id="themeToggle" type="button" aria-label="${escapeHtml(ui.themeToggleLabel)}" title="${escapeHtml(ui.themeToggleLabel)}">${ICONS.sunMoon}</button>
       </nav>
     </header>
-    <h1>${escapeHtml(ui.weeklyHeroTitle)}</h1>
-    <p class="intro">${escapeHtml(weekly.weeklyIntro)}</p>
+    <h1 class="weekly-hero-title">${escapeHtml(ui.weeklyHeroTitle)}</h1>
+    <p class="weekly-intro">${escapeHtml(weekly.weeklyIntro)}</p>
+    ${metricsBarHtml}
     ${renderWeeklyChartsWeb(analytics, ui)}
-    ${trendsHtml ? `<h2>${escapeHtml(ui.weeklyTrendsTitle)}</h2>${trendsHtml}` : ""}
-    <h2>${escapeHtml(ui.weeklyTopPicksTitle)}</h2>
+    ${trendsHtml ? `<h2 class="section-title-serif">${escapeHtml(ui.weeklyTrendsTitle)}</h2>${trendsHtml}` : ""}
+    <h2 class="section-title-serif">${escapeHtml(ui.weeklyTopPicksTitle)}</h2>
     ${picksHtml}
   </div>
-  <script>
-    (function () {
-      const root = document.documentElement;
-      const saved = localStorage.getItem("daily-it-theme");
-      if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
-        root.setAttribute("data-theme", "dark");
-      }
-      const btn = document.getElementById("themeToggle");
-      if (btn) {
-        btn.addEventListener("click", () => {
-          const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-          root.setAttribute("data-theme", next);
-          localStorage.setItem("daily-it-theme", next);
-        });
-      }
-    })();
-  </script>
+  <script src="assets/weekly.js?v=${ASSET_VERSION}" defer></script>
 </body>
 </html>`;
 }

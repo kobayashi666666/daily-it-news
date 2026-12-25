@@ -217,19 +217,92 @@ export function selectBalancedCandidates(
   return balanced;
 }
 
-function buildFallbackDigest(candidates, categories, locale, reason) {
+/**
+ * Enforce a hard editorial cap on curated digest items while preserving
+ * highlight picks, watchlist matches, and balanced representation across categories.
+ */
+export function capAndBalanceDigestItems(
+  items,
+  categories,
+  highlightIds = new Set(),
+  maxTotal = 22
+) {
+  if (!Array.isArray(items) || items.length <= maxTotal) {
+    return Array.isArray(items) ? items : [];
+  }
+
+  const chosenIds = new Set();
+  const pick = (item) => {
+    if (chosenIds.has(item.id) || chosenIds.size >= maxTotal) return;
+    chosenIds.add(item.id);
+  };
+
+  // Priority 1: Highlighted stories
+  for (const item of items) {
+    if (highlightIds.has(item.id)) pick(item);
+  }
+
+  // Priority 2: Watchlist-matched stories (round-robin across categories)
+  const catOrder = categories.map((c) => c.id);
+  const byCat = new Map(catOrder.map((id) => [id, []]));
+  for (const item of items) {
+    if (!byCat.has(item.category)) byCat.set(item.category, []);
+    byCat.get(item.category).push(item);
+  }
+  const allCats = Array.from(byCat.keys());
+
+  const maxWatched = Math.max(
+    0,
+    ...allCats.map(
+      (id) => byCat.get(id).filter((i) => !chosenIds.has(i.id) && (i.watchlistMatches || []).length > 0).length
+    )
+  );
+  for (let round = 0; round < maxWatched && chosenIds.size < maxTotal; round++) {
+    for (const catId of allCats) {
+      const watched = byCat
+        .get(catId)
+        .filter((i) => !chosenIds.has(i.id) && (i.watchlistMatches || []).length > 0);
+      if (watched[0]) pick(watched[0]);
+      if (chosenIds.size >= maxTotal) break;
+    }
+  }
+
+  // Priority 3: Remaining items round-robin across categories
+  const maxRemaining = Math.max(
+    0,
+    ...allCats.map((id) => byCat.get(id).filter((i) => !chosenIds.has(i.id)).length)
+  );
+  for (let round = 0; round < maxRemaining && chosenIds.size < maxTotal; round++) {
+    for (const catId of allCats) {
+      const rem = byCat.get(catId).filter((i) => !chosenIds.has(i.id));
+      if (rem[0]) pick(rem[0]);
+      if (chosenIds.size >= maxTotal) break;
+    }
+  }
+
+  // Preserve original ordering (watchlist items stay pinned at the top of each category)
+  return items.filter((item) => chosenIds.has(item.id));
+}
+
+function buildFallbackDigest(candidates, categories, locale, reason, settings = {}) {
   const validCatIds = new Set(categories.map((c) => c.id));
-  const perCategoryLimit = 4;
+  const categoryQuotas = settings.category_quotas || null;
+  const maxGithubPerCat = settings.max_github_per_category ?? 2;
+  const maxTotal = settings.max_total_items ?? 22;
   const buckets = new Map(categories.map((c) => [c.id, []]));
   const ghPerCat = new Map(categories.map((c) => [c.id, 0]));
+  const quotaFor = (catId) => {
+    const q = categoryQuotas && Number(categoryQuotas[catId]);
+    return Number.isFinite(q) && q > 0 ? Math.min(q, 5) : 4;
+  };
 
   for (const item of candidates) {
     const cat = validCatIds.has(item.category) ? item.category : "bigtech";
     const list = buckets.get(cat);
-    if (list.length >= perCategoryLimit) continue;
+    if (list.length >= quotaFor(cat)) continue;
     if (item.isTrending) {
       const ghCount = ghPerCat.get(cat) || 0;
-      if (ghCount >= 2) continue;
+      if (ghCount >= maxGithubPerCat) continue;
       ghPerCat.set(cat, ghCount + 1);
     }
     list.push({
@@ -248,7 +321,7 @@ function buildFallbackDigest(candidates, categories, locale, reason) {
     });
   }
 
-  const allItems = categories.flatMap((c) => buckets.get(c.id));
+  const rawAllItems = categories.flatMap((c) => buckets.get(c.id));
 
   // Pick highlights across DIFFERENT categories (preferring non-GitHub news first)
   const highlights = [];
@@ -268,6 +341,9 @@ function buildFallbackDigest(candidates, categories, locale, reason) {
       });
     }
   }
+
+  const highlightIds = new Set(highlights.map((h) => h.id));
+  const allItems = capAndBalanceDigestItems(rawAllItems, categories, highlightIds, maxTotal);
 
   return {
     mode: "fallback",
@@ -419,6 +495,7 @@ async function callLlmJson({ providers, systemInstruction, userPrompt, schema })
 export async function summarizeWithGemini(candidates, config, locale) {
   const providers = resolveLlmProviders(process.env);
   const targetCount = config.settings?.target_total_items ?? 20;
+  const maxTotal = config.settings?.max_total_items ?? Math.max(targetCount + 2, 22);
 
   if (!candidates.length) {
     return {
@@ -436,7 +513,8 @@ export async function summarizeWithGemini(candidates, config, locale) {
       candidates,
       config.categories,
       locale,
-      "No GEMINI_API_KEY or LLM_API_KEY is set; running in direct RSS mode."
+      "No GEMINI_API_KEY or LLM_API_KEY is set; running in direct RSS mode.",
+      config.settings
     );
   }
 
@@ -474,11 +552,12 @@ export async function summarizeWithGemini(candidates, config, locale) {
     `4. TITLE TRANSLATION (CRITICAL): ${locale.promptStrictTranslationRule}`,
     `5. SUMMARY: ${locale.promptSummaryRule}`,
     "6. Keep a balanced distribution across all 6 categories (ai, cloud, infra, security, dev, bigtech). Highlights MUST span different categories and must NOT all be GitHub repositories.",
+    `7. EDITORIAL CURATION (HARD CAP): Filter out low-signal lifestyle pieces, minor gadget trivia, or off-topic human-interest stories. Aim for ~${targetCount} high-value engineering stories and NEVER exceed ${maxTotal} items.`,
   ].join("\n");
 
   const userPrompt = [
-    `Select ~${targetCount} highest-value IT news stories from the candidate list below and produce the digest strictly in ${locale.languageNameNative} (${locale.languageNameEn}).`,
-    `Remember: EVERY foreign-language title MUST be fully translated into natural ${locale.languageNameNative} in both 'items[].title' and 'highlights[].headline'.`,
+    `Select ~${targetCount} (strict maximum: ${maxTotal}) highest-value IT news stories from the candidate list below and produce the digest strictly in ${locale.languageNameNative} (${locale.languageNameEn}).`,
+    `Remember: EVERY foreign-language title MUST be fully translated into natural ${locale.languageNameNative} in both 'items[].title' and 'highlights[].headline'. Discard low-signal or off-topic articles.`,
     "",
     "Candidate list (JSON):",
     JSON.stringify(promptItems),
@@ -547,13 +626,21 @@ export async function summarizeWithGemini(candidates, config, locale) {
       throw new Error("No valid item IDs matched fetched candidates");
     }
 
+    const highlightIds = new Set(verifiedHighlights.map((h) => h.id));
+    const cappedItems = capAndBalanceDigestItems(
+      verifiedItems,
+      config.categories,
+      highlightIds,
+      maxTotal
+    );
+
     return {
       mode: "ai",
       fallbackReason: null,
       modelUsed,
       editorialIntro: (parsed.editorial_intro || "").trim(),
       highlights: verifiedHighlights,
-      items: verifiedItems,
+      items: cappedItems,
     };
   } catch (err) {
     console.warn(`[summarizer] Daily Gemini summarization failed, falling back: ${err.message}`);
@@ -561,7 +648,8 @@ export async function summarizeWithGemini(candidates, config, locale) {
       candidates,
       config.categories,
       locale,
-      `Gemini API error: ${err.message}`
+      `Gemini API error: ${err.message}`,
+      config.settings
     );
   }
 }

@@ -2,7 +2,7 @@ import "dotenv/config";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import yaml from "js-yaml";
+import { loadConfig } from "./config.js";
 import { resolveLocale, formatDateInfo } from "./i18n.js";
 import { fetchAllFeeds, loadSeenUrls, saveSeenUrls } from "./fetcher.js";
 import { fetchGitHubTrending, fetchGitHubTopicRadar } from "./trending.js";
@@ -275,7 +275,7 @@ async function run() {
   const { isDryRun, isWeekly, skipEmail, langArg, lookbackArg } = parseCliArgs(process.argv);
 
   const configPath = path.join(ROOT_DIR, "config", "feeds.yaml");
-  const config = yaml.load(fs.readFileSync(configPath, "utf8"));
+  const config = loadConfig(configPath);
 
   const lookbackOverride = Number(lookbackArg || process.env.LOOKBACK_HOURS || "");
   if (Number.isFinite(lookbackOverride) && lookbackOverride > 0) {

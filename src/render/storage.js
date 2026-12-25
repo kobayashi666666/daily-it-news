@@ -4,7 +4,7 @@ import path from "node:path";
 /**
  * Maintain incremental full-history search index in docs/search-index.json (up to retentionDays).
  */
-export function updateSearchIndex(docsDir, dateSlug, items, retentionDays = 180) {
+export function updateSearchIndex(docsDir, dateSlug, items, retentionDays = 180, nowMs = Date.now()) {
   const indexPath = path.join(docsDir, "search-index.json");
   let existing = [];
   if (fs.existsSync(indexPath)) {
@@ -16,7 +16,7 @@ export function updateSearchIndex(docsDir, dateSlug, items, retentionDays = 180)
     }
   }
 
-  const cutoffDate = new Date(Date.now() - retentionDays * 24 * 60 * 60 * 1000)
+  const cutoffDate = new Date(nowMs - retentionDays * 24 * 60 * 60 * 1000)
     .toISOString()
     .slice(0, 10);
 
@@ -43,13 +43,13 @@ export function updateSearchIndex(docsDir, dateSlug, items, retentionDays = 180)
 /**
  * Load past N days of archived items from docs/search-index.json for Weekly Recap.
  */
-export function loadRecentSearchItems(docsDir, days = 7) {
+export function loadRecentSearchItems(docsDir, days = 7, nowMs = Date.now()) {
   const indexPath = path.join(docsDir, "search-index.json");
   if (!fs.existsSync(indexPath)) return [];
   try {
     const parsed = JSON.parse(fs.readFileSync(indexPath, "utf8"));
     if (!Array.isArray(parsed)) return [];
-    const cutoffDate = new Date(Date.now() - days * 24 * 60 * 60 * 1000)
+    const cutoffDate = new Date(nowMs - days * 24 * 60 * 60 * 1000)
       .toISOString()
       .slice(0, 10);
     return parsed.filter((item) => item.date && item.date >= cutoffDate);

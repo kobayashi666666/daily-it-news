@@ -11,6 +11,7 @@ import {
 import { renderDailyWebHtml } from "./render/daily-web.js";
 import { renderArchiveHtml } from "./render/archive-web.js";
 import { renderEmailHtml, renderPlainText, renderRssFeedXml } from "./render/email.js";
+import { writeStaticAssets } from "./render/assets.js";
 import {
   renderWeeklyWebHtml,
   renderWeeklyEmailHtml,
@@ -31,6 +32,7 @@ export function renderAllOutputs({
   feedHealthState = null,
 }) {
   fs.mkdirSync(docsDir, { recursive: true });
+  writeStaticAssets(docsDir);
 
   const grouped = groupByCategory(digest.items, config.categories, locale);
 
@@ -120,6 +122,7 @@ export function renderWeeklyOutputs({
   analytics = null,
 }) {
   fs.mkdirSync(docsDir, { recursive: true });
+  writeStaticAssets(docsDir);
   const weeklyFileName = `weekly-${weekSlug}.html`;
   const weeklyFilePath = path.join(docsDir, weeklyFileName);
 

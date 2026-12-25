@@ -4,7 +4,7 @@
   <a href="../README.md">English</a> | <a href="README.ja.md">日本語</a> | <strong>简体中文</strong>
 </p>
 
-**零成本、全自动、多语言的全球与日本 IT 行业每日资讯聚合与邮件推送系统（v4.0）。**  
+**零成本、全自动、多语言的全球与日本 IT 行业每日资讯聚合与邮件推送系统（v5.0）。**  
 每天早上 08:00 左右（JST，可自由修改时区与时间）由 GitHub Actions 自动抓取 31 个权威 RSS 源 + GitHub Trending 与 MCP/Agent Skills 开源雷达，调用 Gemini API 完成筛选、分类、全标题翻译与摘要，发布到 **GitHub Pages（永久静态归档）**，并通过 **任意 SMTP 邮箱（QQ 邮箱、网易 163/126、Gmail、Outlook、iCloud、企业邮箱等）** 推送精美 HTML 日报。每周日 08:30 还会自动生成带分类与关键词趋势图表的**每周趋势周报**。
 
 > 🔗 **在线演示（最新一期）**: https://kobayashi666666.github.io/daily-it-news/
@@ -25,11 +25,14 @@
   - **关注词置顶（Watchlist）**：命中 `AWS`、`Linux`、`RHEL`、`Kubernetes`、`LLM`、`MCP` 等关注词的文章自动置顶高亮。
   - **静音词过滤（`mute_keywords`）**：自动屏蔽 `[PR]`、`Sponsored`、`Webinar`、`広告` 等软文和推广噪声。
   - **分类精细配额（`category_quotas`）**：均衡各分类候选数并限制单分类 GitHub 仓库数，避免单一领域霸榜。
-- **沉浸式网页阅读器 & PWA**：
-  - **已读追踪 & 仅看未读**：点击文章自动记为已读（`localStorage`），支持一键只看未读。
+- **沉浸式网页阅读器 & PWA（v5.0 外联共享资产架构）**:
+  - 抽离公共 `docs/assets/app.css` 与 `daily.js` / `archive.js` / `weekly.js`，实现首屏零白屏闪烁（FOUC 消除）、轻量高速缓存与 `@media print` 杂志打印排版。
+  - **已读追踪、进度与前后翻期**：点击文章自动记为已读（`localStorage`），实时显示 `X/N 已读` 进度条，支持一键只看未读、杂志式上一期/下一期翻页（`[` / `]`）与回到顶部按钮。
   - **书签收藏 & 一键导出 Markdown**：收藏的文章可一键下载 `.md` 文件并复制到剪贴板，方便导入 Obsidian / Notion。
-  - **完整键盘快捷键**：`j`/`k` 上下切换、`o`/`Enter` 打开原文、`b` 收藏、`r` 标记已读、`/` 搜索、`t` 切换明暗主题、`?` 查看快捷键面板。
-  - **PWA 离线阅读 + 跨全历史秒搜 + 标准 RSS 2.0**：支持手机添加到主屏幕离线阅读、`archive.html` 跨全历史检索，以及 `docs/feed.xml`。
+  - **完整键盘快捷键**：`j`/`k` 上下切换、`o`/`Enter` 打开原文、`b` 收藏、`r` 标记已读、`[`/`]` 前后翻期、`/` 搜索、`t` 切换明暗主题、`?` 查看快捷键面板。
+  - **PWA 离线阅读 + 分类筛选高亮检索 + 标准 RSS 2.0**：`archive.html` 支持跨全历史分类筛选与安全 `<mark>` 关键词高亮，并输出 `docs/feed.xml`。
+- **内容质量上限 & 中日文跨源去重 & CI 门禁**:
+  - 新增 `max_total_items: 22` 精选硬上限防信息过载，升级 CJK 2-gram 双字切词精准识别日文/中文近重复新闻，完整解码数字 HTML 实体并清洗非法 XML 控制字符，配套 `.github/workflows/ci.yml` 守护每次推送。
 - **周报趋势图表 & 源站健康监控**：
   - 周报页面（`docs/weekly-YYYY-Www.html`）与周报邮件均附带「分类占比」与「高频关注关键词」条形图。
   - `archive.html` 底部内置可展开的「信息源健康状态与抓取统计」面板（读取 `docs/status.json`，展示可用率、抓取篇数与响应耗时），源站连续失败 3 天自动在邮件底部告警。

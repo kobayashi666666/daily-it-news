@@ -1,16 +1,11 @@
 import "dotenv/config";
-import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import yaml from "js-yaml";
 import nodemailer from "nodemailer";
+import { DEFAULT_CONFIG_PATH, loadConfig, validateConfig } from "./config.js";
 import { resolveLlmProviders } from "./summarizer.js";
 import { hasEmailCredentials, resolveSmtpConfig } from "./mailer.js";
 import { detectWebhookPlatform } from "./notifier.js";
-import { sanitizeHttpUrl } from "./fetcher.js";
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DEFAULT_CONFIG_PATH = path.resolve(__dirname, "..", "config", "feeds.yaml");
 
 /**
  * Run self-diagnostics on feeds.yaml, LLM provider config, SMTP config/handshake, and webhooks.
@@ -33,33 +28,22 @@ export async function runDiagnostics({
     fail("Node.js", `v${process.versions.node} (requires >= 20)`);
   }
 
-  // 2. feeds.yaml validation
+  // 2. feeds.yaml validation (shared config module)
   try {
-    const raw = fs.readFileSync(configPath, "utf8");
-    const cfg = yaml.load(raw);
-    const feeds = Array.isArray(cfg?.feeds) ? cfg.feeds : [];
-    const invalidFeeds = feeds.filter((f) => !f?.name || !sanitizeHttpUrl(f?.url) || !f?.category);
-    if (!feeds.length) {
-      fail("config/feeds.yaml", "No feeds configured.");
-    } else if (invalidFeeds.length) {
-      fail(
+    const cfg = loadConfig(configPath);
+    const result = validateConfig(cfg);
+    if (!result.valid) {
+      fail("config/feeds.yaml", result.errors.join("; "));
+    } else if (result.warnings.length) {
+      warn(
         "config/feeds.yaml",
-        `${invalidFeeds.length} invalid feed entries: ${invalidFeeds.map((f) => f?.name || "(unnamed)").join(", ")}`
+        `${result.stats.feedCount} feeds valid — ${result.warnings.join("; ")}`
       );
     } else {
-      const quotas = cfg?.settings?.category_quotas || {};
-      const quotaSum = Object.values(quotas).reduce((sum, v) => sum + (Number(v) || 0), 0);
-      if (quotaSum > 40) {
-        warn(
-          "config/feeds.yaml",
-          `${feeds.length} feeds valid, but category_quotas sum=${quotaSum} (>40 may slow free LLM tiers).`
-        );
-      } else {
-        pass(
-          "config/feeds.yaml",
-          `${feeds.length} feeds, ${(cfg.watchlist || []).length} watchlist, ${(cfg.mute_keywords || []).length} mute keywords.`
-        );
-      }
+      pass(
+        "config/feeds.yaml",
+        `${result.stats.feedCount} feeds, ${result.stats.watchlistCount} watchlist, ${result.stats.muteCount} mute keywords, max_total_items=${cfg.settings.max_total_items}.`
+      );
     }
   } catch (err) {
     fail("config/feeds.yaml", `YAML parse error: ${err.message}`);

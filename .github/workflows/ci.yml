@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "data/**"
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Run unit & integration tests
+        run: npm test
+
+      - name: Validate YAML & config schema
+        run: |
+          node -e "import('fs').then(async fs => { const yaml = (await import('js-yaml')).default; for (const f of ['config/feeds.yaml', '.github/workflows/daily-digest.yml', '.github/workflows/weekly-digest.yml', '.github/workflows/ci.yml']) { yaml.load(fs.readFileSync(f, 'utf8')); console.log('YAML OK:', f); } })"
+          node src/doctor.js

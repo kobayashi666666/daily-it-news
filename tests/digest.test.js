@@ -279,8 +279,12 @@ test("renderer & pwa: escapes XSS, builds daily, weekly, search-index, feed.xml,
     assert.ok(dailyHtml.includes("watchlist-badge"));
     assert.ok(out.emailHtml.includes("Dead Feed (4d)"));
 
-    const recent = loadRecentSearchItems(tmpDir, 7);
+    // Use fixed reference clock so this test never rots as calendar dates advance
+    const fixedNow = Date.parse("2026-12-16T12:00:00Z");
+    const recent = loadRecentSearchItems(tmpDir, 7, fixedNow);
     assert.equal(recent.length, 1);
+    const expired = loadRecentSearchItems(tmpDir, 7, fixedNow + 8 * 24 * 60 * 60 * 1000);
+    assert.equal(expired.length, 0);
 
     const weeklyOut = renderWeeklyOutputs({
       docsDir: tmpDir,
@@ -307,7 +311,12 @@ test("renderer & pwa: escapes XSS, builds daily, weekly, search-index, feed.xml,
     assert.ok(dailyHtml.includes("copy-md-btn"));
     assert.ok(dailyHtml.includes("fontSizeToggle"));
 
-    // Compile-check every inline <script> across daily, archive, and weekly HTML to guarantee zero JS syntax errors
+    // Compile-check every inline <script>, JSON config block, and external asset JS
+    assert.ok(fs.existsSync(path.join(tmpDir, "assets", "app.css")));
+    for (const assetName of ["daily.js", "archive.js", "weekly.js"]) {
+      const assetCode = fs.readFileSync(path.join(tmpDir, "assets", assetName), "utf8");
+      assert.doesNotThrow(() => new Function(assetCode), `assets/${assetName} has JS syntax error`);
+    }
     const weeklyHtmlForCheck = fs.readFileSync(weeklyOut.weeklyFilePath, "utf8");
     for (const [label, htmlDoc] of [
       ["daily", dailyHtml],
@@ -315,9 +324,15 @@ test("renderer & pwa: escapes XSS, builds daily, weekly, search-index, feed.xml,
       ["weekly", weeklyHtmlForCheck],
     ]) {
       const scripts = [...htmlDoc.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
-      assert.ok(scripts.length > 0, `${label} HTML should contain inline script`);
+      assert.ok(scripts.length > 0, `${label} HTML should contain inline theme-init script`);
       for (const code of scripts) {
         assert.doesNotThrow(() => new Function(code), `${label} inline <script> has JS syntax error`);
+      }
+      const jsonBlocks = [
+        ...htmlDoc.matchAll(/<script[^>]*type="application\/json"[^>]*>([\s\S]*?)<\/script>/gi),
+      ].map((m) => m[1]);
+      for (const rawJson of jsonBlocks) {
+        assert.doesNotThrow(() => JSON.parse(rawJson), `${label} JSON script block is invalid`);
       }
     }
   } finally {

@@ -23,6 +23,7 @@ export const ICONS = {
   activity: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
   copy: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
   typeSize: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>`,
+  arrowUp: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>`,
 };
 
 /**
@@ -182,4 +183,18 @@ export function estimateReadingMinutes(digest) {
       0
     );
   return Math.max(1, Math.round(charCount / 450));
+}
+
+/**
+ * Tiny synchronous <head> script to apply persisted theme & font-size before first paint (zero FOUC).
+ */
+export function renderThemeInitScript() {
+  return `<script>(function(){try{var r=document.documentElement,t=localStorage.getItem("daily-it-theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme:dark)").matches))r.setAttribute("data-theme","dark");var f=localStorage.getItem("daily-it-font-size");if(f&&f!=="normal")r.setAttribute("data-font-size",f);}catch(e){}})();</script>`;
+}
+
+/**
+ * Safely serialize JSON for embedding inside <script type="application/json"> (escapes closing tags).
+ */
+export function serializeConfigForScript(data) {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
 }

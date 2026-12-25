@@ -9,7 +9,7 @@
 ![Zero Cost](https://img.shields.io/badge/Hosting-%240%20%2F%20month-1d4ed8)
 ![Languages](https://img.shields.io/badge/i18n-JA%20%7C%20ZH%20%7C%20ZH--TW%20%7C%20EN%20%7C%20KO-0f172a)
 
-**A zero-cost, fully automated, multilingual global & Japan IT news digest and newsletter system (v4.0).**  
+**A zero-cost, fully automated, multilingual global & Japan IT news digest and newsletter system (v5.0).**  
 Every morning (~08:00 JST), GitHub Actions fetches 31 authoritative RSS feeds + GitHub Trending & MCP/Agent Skills radars, curates & translates stories via the Gemini API, publishes an interactive static web archive to **GitHub Pages**, and delivers a crisp HTML newsletter via **any SMTP email provider** (Gmail, Outlook, QQ, 163, iCloud, Fastmail, Resend, AWS SES, etc.). Every Sunday (08:30 JST), it also compiles a **Weekly Trend Recap** with category & keyword charts.
 
 > 🔗 **Live Demo (Latest Edition)**: https://kobayashi666666.github.io/daily-it-news/
@@ -26,11 +26,14 @@ Every morning (~08:00 JST), GitHub Actions fetches 31 authoritative RSS feeds + 
   - **Watchlist Pinning**: Highlight and pin stories matching your keywords (`AWS`, `Linux`, `RHEL`, `Kubernetes`, `LLM`, `MCP`, etc.).
   - **Mute Keywords**: Automatically drop sponsored posts, PR blasts, and webinar noise (`mute_keywords` in `config/feeds.yaml`).
   - **Per-Category Quotas**: Balanced candidate selection (`category_quotas`) preventing any single category or GitHub repo list from dominating.
-- **Editorial Web Reader & PWA**:
-  - **Read Tracking & Unread Filter**: Automatically marks opened articles as read in `localStorage` with a one-click "Unread only" toggle.
+- **Editorial Web Reader & PWA (v5.0 External Asset Architecture)**:
+  - Shared cacheable `docs/assets/app.css` & modular client scripts (`daily.js`, `archive.js`, `weekly.js`) with zero-FOUC theme initialization and print-ready `@media print` styling.
+  - **Read Tracking, Progress & Edition Pager**: Automatically marks opened articles as read in `localStorage` with a live `X/N` read counter, "Unread only" toggle, Prev/Next edition pager (`[` / `]`), and smooth back-to-top button.
   - **Bookmarks & Markdown Export**: Save articles locally and export your reading list as a clean `.md` file (Obsidian / Notion ready).
-  - **Full Keyboard Navigation**: `j`/`k` navigate, `o`/`Enter` open, `b` bookmark, `r` toggle read, `/` search, `t` dark/light theme, `?` shortcut cheat sheet.
-  - **Installable PWA + Full-History Search + RSS 2.0**: Offline-capable mobile web app (`manifest.json` + `sw.js`), cross-archive search (`archive.html`), and `docs/feed.xml`.
+  - **Full Keyboard Navigation**: `j`/`k` navigate, `o`/`Enter` open, `b` bookmark, `r` toggle read, `[`/`]` prev/next edition, `/` search, `t` dark/light theme, `?` shortcut cheat sheet.
+  - **Installable PWA + Category-Filtered Highlighted Search + RSS 2.0**: Offline-capable mobile web app (`manifest.json` + `sw.js`), XSS-safe `<mark>` search highlighting with category chips in `archive.html`, and `docs/feed.xml`.
+- **Quality Gates & CJK-Aware Deduplication**:
+  - Hard editorial cap (`max_total_items: 22`) keeps every edition crisp and balanced, CJK 2-gram title tokenization catches Japanese/Chinese cross-outlet duplicates, full HTML numeric entity & XML control-char sanitization prevents feed breakage, and `.github/workflows/ci.yml` guards every code push.
 - **Weekly Analytics & Feed Telemetry**:
   - Sunday Weekly Recap (`docs/weekly-YYYY-Www.html`) includes category breakdown and trending watchlist keyword bar charts (in both web and email).
   - Live **Feed Health & Contributions** panel in `archive.html` backed by `docs/status.json` (uptime %, fetched count, latency) plus consecutive-failure alerts.

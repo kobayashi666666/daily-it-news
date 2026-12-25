@@ -4,29 +4,64 @@ import Parser from "rss-parser";
 
 const FETCH_TIMEOUT_MS = 12_000;
 const USER_AGENT =
-  "DailyITNewsDigest/4.0 (+https://github.com/kobayashi666666/daily-it-news)";
+  "DailyITNewsDigest/5.0 (+https://github.com/kobayashi666666/daily-it-news)";
 
 const parser = new Parser();
 
+const NAMED_HTML_ENTITIES = {
+  nbsp: " ",
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  mdash: "—",
+  ndash: "–",
+  rsquo: "’",
+  lsquo: "‘",
+  rdquo: "”",
+  ldquo: "“",
+  hellip: "…",
+};
+
 /**
- * Strip HTML tags, CDATA, and decode common entities for clean snippets.
+ * Decode common named HTML entities and numeric (decimal/hex) character references.
+ */
+export function decodeHtmlEntities(str) {
+  if (!str) return "";
+  return String(str).replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, entity) => {
+    const lower = entity.toLowerCase();
+    if (lower.startsWith("#x")) {
+      const codePoint = parseInt(lower.slice(2), 16);
+      if (Number.isInteger(codePoint) && codePoint >= 0 && codePoint <= 0x10ffff) {
+        return String.fromCodePoint(codePoint);
+      }
+      return match;
+    }
+    if (lower.startsWith("#")) {
+      const codePoint = parseInt(lower.slice(1), 10);
+      if (Number.isInteger(codePoint) && codePoint >= 0 && codePoint <= 0x10ffff) {
+        return String.fromCodePoint(codePoint);
+      }
+      return match;
+    }
+    return Object.prototype.hasOwnProperty.call(NAMED_HTML_ENTITIES, lower)
+      ? NAMED_HTML_ENTITIES[lower]
+      : match;
+  });
+}
+
+/**
+ * Strip HTML tags, CDATA, and decode HTML entities for clean snippets.
  */
 export function cleanText(raw, maxLen = 420) {
   if (!raw) return "";
-  const text = String(raw)
+  const stripped = String(raw)
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/gi, " ")
-    .replace(/&amp;/gi, "&")
-    .replace(/&lt;/gi, "<")
-    .replace(/&gt;/gi, ">")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;/gi, "'")
-    .replace(/&#x27;/gi, "'")
-    .replace(/\s+/g, " ")
-    .trim();
+    .replace(/<[^>]+>/g, " ");
+  const text = decodeHtmlEntities(stripped).replace(/\s+/g, " ").trim();
   return text.length > maxLen ? `${text.slice(0, maxLen - 1)}…` : text;
 }
 
@@ -77,15 +112,34 @@ export function normalizeUrl(rawUrl) {
 
 /**
  * Tokenize a title for cross-source near-duplicate detection.
+ * Splits ASCII/Latin words (>=3 chars) and generates 2-grams for contiguous CJK sequences
+ * so Japanese and Chinese headlines without spaces are also deduplicated accurately.
  */
 export function tokenizeTitle(title) {
-  return new Set(
-    String(title || "")
-      .toLowerCase()
-      .replace(/[^\p{L}\p{N}\s]/gu, " ")
-      .split(/\s+/)
-      .filter((w) => w.length >= 3)
-  );
+  const normalized = String(title || "").toLowerCase();
+  const tokens = new Set();
+
+  // Extract CJK contiguous runs as overlapping 2-grams
+  const cjkRegex = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]+/g;
+  const cjkMatches = normalized.match(cjkRegex) || [];
+  for (const run of cjkMatches) {
+    if (run.length === 1) {
+      continue;
+    }
+    for (let i = 0; i < run.length - 1; i++) {
+      tokens.add(run.slice(i, i + 2));
+    }
+  }
+
+  // Extract non-CJK alphanumeric word tokens (>=3 chars)
+  const latinPart = normalized.replace(cjkRegex, " ").replace(/[^\p{L}\p{N}\s]/gu, " ");
+  for (const word of latinPart.split(/\s+/)) {
+    if (word.length >= 3) {
+      tokens.add(word);
+    }
+  }
+
+  return tokens;
 }
 
 /**
@@ -103,13 +157,13 @@ export function titleSimilarity(titleA, titleB) {
   return union === 0 ? 0 : intersection / union;
 }
 
-export function loadSeenUrls(seenFilePath, retentionDays = 14) {
+export function loadSeenUrls(seenFilePath, retentionDays = 14, nowMs = Date.now()) {
   if (!fs.existsSync(seenFilePath)) {
     return {};
   }
   try {
     const data = JSON.parse(fs.readFileSync(seenFilePath, "utf8"));
-    const cutoff = Date.now() - retentionDays * 24 * 60 * 60 * 1000;
+    const cutoff = nowMs - retentionDays * 24 * 60 * 60 * 1000;
     const pruned = {};
     for (const [url, ts] of Object.entries(data)) {
       if (typeof ts === "number" && ts >= cutoff) {
@@ -180,9 +234,12 @@ async function fetchXmlWithRetry(url, retries = 1) {
         throw err;
       }
       const raw = await res.text();
-      // Strip UTF-8 BOM and any stray leading non-tag whitespace/characters before '<'
-      const firstTag = raw.indexOf("<");
-      return firstTag > 0 ? raw.slice(firstTag) : raw.replace(/^\uFEFF/, "").trimStart();
+      // Strip illegal XML 1.0 control characters, UTF-8 BOM, and stray leading garbage before '<'
+      const sanitized = raw.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "");
+      const firstTag = sanitized.indexOf("<");
+      return firstTag > 0
+        ? sanitized.slice(firstTag)
+        : sanitized.replace(/^\uFEFF/, "").trimStart();
     } catch (err) {
       lastErr = err;
       if (attempt < retries) {
@@ -333,15 +390,10 @@ export async function enrichSparseSnippets(items, maxToEnrich = 10) {
         html.match(/<main[\s\S]*?<\/main>/i)?.[0] ||
         html;
 
-      const stripped = mainBlock
+      const rawStripped = mainBlock
         .replace(/<(script|style|nav|header|footer|aside|noscript|svg)[\s\S]*?<\/\1>/gi, " ")
-        .replace(/<[^>]+>/g, " ")
-        .replace(/&nbsp;/gi, " ")
-        .replace(/&amp;/gi, "&")
-        .replace(/&quot;/gi, '"')
-        .replace(/&#39;/gi, "'")
-        .replace(/\s+/g, " ")
-        .trim();
+        .replace(/<[^>]+>/g, " ");
+      const stripped = decodeHtmlEntities(rawStripped).replace(/\s+/g, " ").trim();
 
       if (stripped.length >= 120) {
         item.snippet = stripped.slice(0, 1500);
