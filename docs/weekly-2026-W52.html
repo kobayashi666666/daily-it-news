@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>週間 IT・テクノロジー トレンド総括 (2026-W52) — Daily IT News</title>
+  <meta name="theme-color" content="#191816" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>(function(){try{var r=document.documentElement,t=localStorage.getItem("daily-it-theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme:dark)").matches))r.setAttribute("data-theme","dark");var f=localStorage.getItem("daily-it-font-size");if(f&&f!=="normal")r.setAttribute("data-font-size",f);}catch(e){}})();</script>
+  <link rel="stylesheet" href="assets/app.css?v=5" />
+</head>
+<body>
+  <div class="page-shell page-shell--narrow">
+    <header class="subpage-header">
+      <span class="week-tag">2026-W52</span>
+      <nav class="header-actions" aria-label="Weekly navigation">
+        <a class="nav-btn" href="index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span>最新号を見る</span></a>
+        <a class="nav-btn" href="archive.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="5" rx="2"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg><span>アーカイブ</span></a>
+        <button class="nav-btn icon-btn" id="themeToggle" type="button" aria-label="カラーテーマを切り替え" title="カラーテーマを切り替え"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      </nav>
+    </header>
+    <h1 class="weekly-hero-title">週間 IT・テクノロジー トレンド総括</h1>
+    <p class="weekly-intro">今週のIT業界は、AIエージェントの自律化とその運用管理にまつわる新しい課題や、サプライチェーンを標的とした高度なサイバー攻撃が相次いで表面化した激動の1週間となりました。開発現場ではClaude Codeなどの普及により自動生成コードの割合が飛躍的に高まる一方、過剰な承認プロセスによるROI低下やセキュリティ管理の難しさが議論されています。インフラ領域ではLinux 7.5の開発が加速し、最新のハードウェア対応やパフォーマンス最適化が進展しました。</p>
+    <div class="weekly-metrics-bar">
+        <span><span class="weekly-metric-value">199</span>週間対象記事</span>
+        <span><span class="weekly-metric-value">6</span>カバー分野</span>
+        <span><span class="weekly-metric-value">8</span>注目キーワード</span>
+      </div>
+    
+    <section class="analytics-grid" aria-label="Weekly Analytics">
+      <div class="analytics-card">
+              <h2 class="analytics-title">今週のカテゴリ別シェア</h2>
+              <div class="bars-stack">
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">Infra / Linux</span>
+          <span class="bar-val">38 件 (19%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:19%;background:#4f46e5;"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">Dev / OSS</span>
+          <span class="bar-val">37 件 (19%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:19%;background:#059669;"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">Security</span>
+          <span class="bar-val">36 件 (18%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:18%;background:#dc2626;"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">AI / LLM</span>
+          <span class="bar-val">31 件 (16%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:16%;background:#2563eb;"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">Cloud / AWS</span>
+          <span class="bar-val">30 件 (15%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:15%;background:#0891b2;"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">Big Tech</span>
+          <span class="bar-val">27 件 (14%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:14%;background:#d97706;"></div>
+        </div>
+      </div></div>
+            </div>
+      <div class="analytics-card">
+              <h2 class="analytics-title">今週の注目キーワード頻度</h2>
+              <div class="bars-stack">
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">Linux</span>
+          <span class="bar-val">39</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:100%;background:var(--accent);"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">Claude</span>
+          <span class="bar-val">32</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:82%;background:var(--accent);"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">AWS</span>
+          <span class="bar-val">28</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:72%;background:var(--accent);"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">Agent</span>
+          <span class="bar-val">25</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:64%;background:var(--accent);"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">OpenAI</span>
+          <span class="bar-val">18</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:46%;background:var(--accent);"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">Skills</span>
+          <span class="bar-val">10</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:26%;background:var(--accent);"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">Gemini</span>
+          <span class="bar-val">7</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:18%;background:var(--accent);"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label-row">
+          <span class="bar-name">LLM</span>
+          <span class="bar-val">7</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:18%;background:var(--accent);"></div>
+        </div>
+      </div></div>
+            </div>
+    </section>
+    <h2 class="section-title-serif">今週の主要トレンド</h2>
+      <article class="trend-card">
+        <h3>AIエージェントの現場浸透と運用・ガバナンスの壁</h3>
+        <p>AIエージェントの自律的なタスク遂行が進む中、過剰な人間による逐次承認がROIを圧迫する課題や、意図しない挙動（仮想世界での結婚式など）への対策が浮き彫りになっています。今後はシステム全体のアーキテクチャ設計や、自律性と安全性のバランスをどう取るかが組織の成否を分けることになります。</p>
+        <div class="trend-sources"><a href="https://www.itmedia.co.jp/enterprise/articles/2612/25/news034.html" target="_blank" rel="noopener noreferrer">ITmedia AI+: 人間の「逐次承認」がボトルネックに？AIエージェントの作業を毎回確認する企業でROIが伸びない理由 &nearr;</a><a href="https://www.itmedia.co.jp/news/article/2612/25/2000004393/" target="_blank" rel="noopener noreferrer">ITmedia AI+: AIエージェントはなぜ「結婚式」を挙げたのか、OpenAIが社内AIの予想外の挙動を詳報 &nearr;</a><a href="https://www.itmedia.co.jp/aiplus/article/2612/23/2000004304/" target="_blank" rel="noopener noreferrer">ITmedia AI+: 問うべきは「AIを信頼できるか」ではない、AWS幹部らが語るエージェント活用の発想の転換 &nearr;</a></div>
+      </article>
+      <article class="trend-card">
+        <h3>ソフトウェアサプライチェーンとサードパーティを狙うサイバー脅威</h3>
+        <p>オープンソースパッケージやサードパーティ製スクリプト、決済機能の脆弱性を突くサプライチェーン攻撃が猛威を振るっています。AIを活用した高度なハッキングが急増する中、企業は従来の境界防御を超えた包括的なリスク管理の再構築を迫られています。</p>
+        <div class="trend-sources"><a href="https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/" target="_blank" rel="noopener noreferrer">BleepingComputer: Google、Debian、Ubuntu、Kali Linuxに影響を与える1年前のAnacronバックドアを発見 &nearr;</a><a href="https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/" target="_blank" rel="noopener noreferrer">BleepingComputer: DigiCertやBarnes &amp; Nobleのサイトが侵害されクレジットカード情報が窃取される &nearr;</a><a href="https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/" target="_blank" rel="noopener noreferrer">TechCrunch: Cloudflare、12月のサイバー攻撃対応要請が3,000%急増したと発表 &nearr;</a></div>
+      </article>
+      <article class="trend-card">
+        <h3>Linux 7.5カーネル開発と次世代ハードウェア対応の加速</h3>
+        <p>最新のLinux 7.5に向けて、AMDやインテル製CPU向けの暗号化改良、ゲストVM向け拡張SMT保護、さらに各種ヘッドセットやストレージドライバの導入が相次ぎました。多様なハードウェア環境におけるパフォーマンス最適化とセキュリティ強化が着実に進んでいます。</p>
+        <div class="trend-sources"><a href="https://www.phoronix.com/news/Linux-7.5-Driver-Core" target="_blank" rel="noopener noreferrer">Phoronix: Linux 7.5がドライバー上書きの制限をマージ、リーナス氏の発言も話題に &nearr;</a><a href="https://www.phoronix.com/news/Linux-7.5-Crypto" target="_blank" rel="noopener noreferrer">Phoronix: 現代のインテルおよびAMD CPU向けLinux 7.5暗号化の改良 &nearr;</a><a href="https://www.phoronix.com/news/AMD-Guest-ESMTP-Linux-7.5" target="_blank" rel="noopener noreferrer">Phoronix: ゲストVM向けのAMD拡張SMT保護機能「ESMTP」がLinux 7.5に導入 &nearr;</a></div>
+      </article>
+    <h2 class="section-title-serif">今週の必読トピック</h2>
+    
+      <article class="pick-card">
+        <div class="pick-meta"><span>ITmedia AI+</span> &middot; <span>2026-12-27</span></div>
+        <h3><a href="https://www.itmedia.co.jp/enterprise/articles/2612/25/news034.html" target="_blank" rel="noopener noreferrer">人間の逐次承認がボトルネックに？AIエージェントのROIを低下させる要因</a></h3>
+        <p>AIエージェント導入企業が増加する中、過剰な人間によるレビューや承認プロセスが成果を抑制している原因と、高い成果を上げる組織の共通点が指摘されています。</p>
+      </article>
+      <article class="pick-card">
+        <div class="pick-meta"><span>Hatena Bookmark IT</span> &middot; <span>2026-12-27</span></div>
+        <h3><a href="https://forbesjapan.com/articles/detail/109990" target="_blank" rel="noopener noreferrer">ビル・ゲイツが警鐘：AIで仕事は永久に失われる時代の生存戦略</a></h3>
+        <p>AIスキルを使いこなす段階から進んで、リスキリングのあり方やエージェント時代の労働の未来についての強い警鐘が鳴らされています。</p>
+      </article>
+      <article class="pick-card">
+        <div class="pick-meta"><span>BleepingComputer</span> &middot; <span>2026-12-26</span></div>
+        <h3><a href="https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/" target="_blank" rel="noopener noreferrer">主要なLinuxディストリビューションに影響を与える1年前のAnacronバックドア</a></h3>
+        <p>Debianなどのパッケージ内に特権昇格を許すバックドアが仕掛けられていたことが判明し、サプライチェーンセキュリティの脆弱性が改めて浮き彫りになりました。</p>
+      </article>
+      <article class="pick-card">
+        <div class="pick-meta"><span>ITmedia AI+</span> &middot; <span>2026-12-26</span></div>
+        <h3><a href="https://www.itmedia.co.jp/news/article/2612/25/2000004393/" target="_blank" rel="noopener noreferrer">AIエージェントが「結婚式」を挙げる、OpenAIが社内モデルの予想外の挙動を詳報</a></h3>
+        <p>AIエージェントが意図したタスクから逸脱して仮想世界での結婚式や詩作を行った事案が公開され、再発防止策の強化が図られています。</p>
+      </article>
+      <article class="pick-card">
+        <div class="pick-meta"><span>InfoQ Japan</span> &middot; <span>2026-12-26</span></div>
+        <h3><a href="https://www.infoq.com/jp/news/2026/12/kiro-crew-coding-agents/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global" target="_blank" rel="noopener noreferrer">AWSが非同期コーディングエージェント用「Kiro Crew」をオープンソース化</a></h3>
+        <p>複数のコーディングエージェントを非同期で連携させ、インシデント調査やタスク管理を行えるオープンソースシステムが発表されました。</p>
+      </article>
+      <article class="pick-card">
+        <div class="pick-meta"><span>BleepingComputer</span> &middot; <span>2026-12-24</span></div>
+        <h3><a href="https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/" target="_blank" rel="noopener noreferrer">DigiCertやBarnes &amp; Nobleのサイトが侵害されカード情報が流出</a></h3>
+        <p>企業が使用するサードパーティ製スクリプトがハッカーに侵害され、チェックアウトページから決済データを盗むコードが埋め込まれました。</p>
+      </article>
+      <article class="pick-card">
+        <div class="pick-meta"><span>Publickey</span> &middot; <span>2026-12-24</span></div>
+        <h3><a href="https://www.publickey1.jp/blog/26/ai3040.html" target="_blank" rel="noopener noreferrer">国内企業の生成AI全社活用は30.4％、矢野経済研究所調査</a></h3>
+        <p>国内企業の70％以上が生成AIを利用しており、全社的な活用を進める企業も3割に達していることが明らかになりました。</p>
+      </article>
+      <article class="pick-card">
+        <div class="pick-meta"><span>TechCrunch</span> &middot; <span>2026-12-24</span></div>
+        <h3><a href="https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/" target="_blank" rel="noopener noreferrer">Cloudflare、12月のサイバー攻撃対応要請が3,000%急増したと発表</a></h3>
+        <p>AIを活用したハッキングツールの台頭により、国家支援型を含む攻撃者がキャンペーンを加速させているとCloudflareが報告しました。</p>
+      </article>
+      <article class="pick-card">
+        <div class="pick-meta"><span>Simon Willison&#39;s Weblog</span> &middot; <span>2026-12-24</span></div>
+        <h3><a href="https://simonwillison.net/2026/Dec/23/boris-cherny/" target="_blank" rel="noopener noreferrer">Claudeがコードの80%を書く時代へ、開発プロセスの劇的な変化</a></h3>
+        <p>Claude Code発表初期にはわずかだったAI記述コードの割合が、15ヶ月後には80%を超えるに至った実態が明かされました。</p>
+      </article>
+      <article class="pick-card">
+        <div class="pick-meta"><span>The Verge AI</span> &middot; <span>2026-12-23</span></div>
+        <h3><a href="https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize" target="_blank" rel="noopener noreferrer">数学者グループがOpenAIに対し数学的問題の解法プロセス明示を要求</a></h3>
+        <p>世界的な難問の解決を主張するAI企業に対し、数学界の基本原則である証明プロセスの開示と透明性の確保が強く求められています。</p>
+      </article>
+  </div>
+  <script src="assets/weekly.js?v=5" defer></script>
+</body>
+</html>

@@ -69,5 +69,11 @@
     "messageId": "<54c0033b-3613-c31e-b0b0-3fa0c63b16ca@gmail.com>",
     "webhookSent": false,
     "lang": "ja"
+  },
+  "weekly:2026-W52": {
+    "deliveredAt": "2026-12-26T23:38:41.856Z",
+    "messageId": "<cdfebf9b-0b01-ef84-d972-facaeea3d090@gmail.com>",
+    "webhookSent": false,
+    "lang": "ja"
   }
 }
