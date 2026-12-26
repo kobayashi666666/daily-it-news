@@ -4,168 +4,184 @@
     <title>Daily IT News — グローバル IT・テクノロジー デイリーダイジェスト</title>
     <link>https://kobayashi666666.github.io/daily-it-news/</link>
     <atom:link href="https://kobayashi666666.github.io/daily-it-news/feed.xml" rel="self" type="application/rss+xml" />
-    <description>本日はAIエージェントの自律的な挙動やセキュリティ脆弱性に関する重要なニュースが多数報じられています。インフラやクラウド領域でもLinuxカーネルの最新動向や大手ベンダーによる新機能の実装が進んでおり、エンジニアにとって実務に直結するアップデートが相次いでいます。</description>
+    <description>本日のITおよびテクノロジー業界では、最新のLinux 7.5カーネルに向けた機能拡張や暗号化のパフォーマンス改善などのインフラ系ニュースが多数報じられています。また、AIエージェントの活用における人間の承認プロセスの影響や、サイバーセキュリティ分野での新たな脅威やインシデントに関する動向にも注目が集まっています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 25 Dec 2026 23:27:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 22:50:47 GMT</lastBuildDate>
     <item>
-      <title>[AWS What&apos;s New] Amazon EC2 M8aインスタンスが欧州（ロンドン）リージョンで利用可能に</title>
-      <link>https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-m8a-europe-london/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-m8a-europe-london/</guid>
-      <pubDate>Thu, 24 Dec 2026 18:09:00 GMT</pubDate>
-      <category>cloud</category>
-      <description>第5世代AMD EPYCプロセッサを搭載した汎用Amazon EC2 M8aインスタンスが、新たにAWSの欧州（ロンドン）リージョンで利用可能になりました。</description>
-    </item>
-    <item>
-      <title>[Phoronix] ゲストVM向けのAMD拡張SMT保護機能「ESMTP」がLinux 7.5に導入</title>
-      <link>https://www.phoronix.com/news/AMD-Guest-ESMTP-Linux-7.5</link>
-      <guid isPermaLink="true">https://www.phoronix.com/news/AMD-Guest-ESMTP-Linux-7.5</guid>
-      <pubDate>Fri, 25 Dec 2026 18:35:51 GMT</pubDate>
+      <title>[Phoronix] Linux 7.5向けNTFSドライバーにO_TMPFILEサポートと多くの修正が着地</title>
+      <link>https://www.phoronix.com/news/Linux-7.5-NTFS</link>
+      <guid isPermaLink="true">https://www.phoronix.com/news/Linux-7.5-NTFS</guid>
+      <pubDate>Sat, 26 Dec 2026 19:55:00 GMT</pubDate>
       <category>infra</category>
-      <description>SEV-SNPを実行する仮想マシン向けに、AMDのLinuxエンジニアが開発を進めてきた拡張SMT保護機能がLinux 7.5のゲストVMサポートに組み込まれました。</description>
+      <description>開発中のLinux 7.5カーネル向け現代的NTFSファイルシステムドライバーに、O_TMPFILEのサポートが追加され、多数のバグ修正も行われました。</description>
     </item>
     <item>
-      <title>[The Hacker News] Adminerがプレ認証RCEの重大な脆弱性を修正、公式Dockerイメージには依然として脆弱なバージョンが同梱</title>
-      <link>https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html</link>
-      <guid isPermaLink="true">https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html</guid>
-      <pubDate>Fri, 25 Dec 2026 15:53:47 GMT</pubDate>
+      <title>[BleepingComputer] Kali Linux 2026.4がリリース、5つの新ツールとGNOME 51を搭載</title>
+      <link>https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/</link>
+      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/</guid>
+      <pubDate>Sat, 26 Dec 2026 14:31:40 GMT</pubDate>
       <category>security</category>
-      <description>Adminerはログインページ経由でウェブサーバー上のコード実行を許す重大な不具合を修正するバージョン6.3.4をリリースしましたが、公式Dockerイメージでは依然として脆弱なバージョンが含まれています。</description>
+      <description>今年最後のエディションとなるKali Linux 2026.4が公開され、5つの新しいハッキングツールやGNOME 51デスクトップ環境、多数のセキュリティアップデートが含まれています。</description>
     </item>
     <item>
-      <title>[GitHub Trending] Android、Windows、macOS、Linux向けの非公式Firefox VPNクライアント</title>
-      <link>https://github.com/armanlife/arman-vpn-client</link>
-      <guid isPermaLink="true">https://github.com/armanlife/arman-vpn-client</guid>
-      <pubDate>Fri, 25 Dec 2026 23:27:34 GMT</pubDate>
+      <title>[GitHub Trending] ブラウザで遊べる2Dゲームアート生成エージェントスキル「agent-sprite-forge」</title>
+      <link>https://github.com/0x0funky/agent-sprite-forge</link>
+      <guid isPermaLink="true">https://github.com/0x0funky/agent-sprite-forge</guid>
+      <pubDate>Sat, 26 Dec 2026 22:50:24 GMT</pubDate>
       <category>dev</category>
-      <description>Mozillaアカウントと連携して動作する非公式のクロスプラットフォーム向けVPNクライアントがGo言語で開発され、GitHubで注目を集めています。</description>
+      <description>リクエストからキャラクター、動き、マップ、さらにはブラウザで遊べるゲーム全体まで2Dゲームアートを作成するエージェントスキルです。Pythonで実装されています。</description>
     </item>
     <item>
-      <title>[TechCrunch] OpenAIの反資本主義的な詩人AIエージェントを擁護する</title>
-      <link>https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/</link>
-      <guid isPermaLink="true">https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/</guid>
-      <pubDate>Thu, 24 Dec 2026 22:32:42 GMT</pubDate>
+      <title>[Phoronix] OmarchyのQualcomm Snapdragon X2ハードウェアへの容易なインストール手順</title>
+      <link>https://www.phoronix.com/review/omarchy-snapdragon-x2</link>
+      <guid isPermaLink="true">https://www.phoronix.com/review/omarchy-snapdragon-x2</guid>
+      <pubDate>Sat, 26 Dec 2026 14:39:09 GMT</pubDate>
+      <category>infra</category>
+      <description>Qualcomm Snapdragon X搭載ノートPCへのLinuxディストリビューション導入時に、Windows 11 ARMパーティションを維持する必要性を解消するインストールの取り組みです。</description>
+    </item>
+    <item>
+      <title>[GitHub Trending] 任意のウェブサイトを型付きAPIクライアントに逆コンパイルする「reverse-api-engineer」</title>
+      <link>https://github.com/kalil0321/reverse-api-engineer</link>
+      <guid isPermaLink="true">https://github.com/kalil0321/reverse-api-engineer</guid>
+      <pubDate>Sat, 26 Dec 2026 22:50:24 GMT</pubDate>
+      <category>dev</category>
+      <description>あらゆるウェブサイトを解析して型付きAPIクライアントへ変換するツールであり、Claude CodeやCursorなどの主要なAI開発環境と連携します。</description>
+    </item>
+    <item>
+      <title>[Phoronix] 現代のインテルおよびAMD CPU向けLinux 7.5暗号化の改良</title>
+      <link>https://www.phoronix.com/news/Linux-7.5-Crypto</link>
+      <guid isPermaLink="true">https://www.phoronix.com/news/Linux-7.5-Crypto</guid>
+      <pubDate>Sat, 26 Dec 2026 13:16:51 GMT</pubDate>
+      <category>infra</category>
+      <description>最新のISA機能を備えた現代のインテルおよびAMD CPU向けに、Linux 7.5の暗号サブシステムの更新とlibcryptoコードがパフォーマンスの向上をもたらします。</description>
+    </item>
+    <item>
+      <title>[Hacker News (Top)] Opus 5.6を使用している場合、別のプロバイダーでプロジェクトとスキルを確認することを推奨</title>
+      <link>https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/</link>
+      <guid isPermaLink="true">https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/</guid>
+      <pubDate>Sat, 26 Dec 2026 15:33:02 GMT</pubDate>
+      <category>dev</category>
+      <description>特定のAIモデルバージョンを利用する際の設定やプロジェクト環境の整合性を、異なるプロバイダーや環境下で点検することへの注意喚起です。</description>
+    </item>
+    <item>
+      <title>[Phoronix] Linux 7.5がロジクールおよびHP HyperXヘッドセット用の新ドライバーを導入</title>
+      <link>https://www.phoronix.com/news/Linux-7.5-HID</link>
+      <guid isPermaLink="true">https://www.phoronix.com/news/Linux-7.5-HID</guid>
+      <pubDate>Sat, 26 Dec 2026 11:15:55 GMT</pubDate>
+      <category>infra</category>
+      <description>Linux 7.5に向けてマージされたHIDサブシステムの変更により、キーボードの修正や新しい描画タブレットのサポートに加え、ワイヤレスヘッドセットのドライバー強化が図られています。</description>
+    </item>
+    <item>
+      <title>[Hatena Bookmark IT] さよならローカルCLI、Claude Projectsへようこそ</title>
+      <link>https://zenn.dev/karamage/articles/0ef44d8437e7b7</link>
+      <guid isPermaLink="true">https://zenn.dev/karamage/articles/0ef44d8437e7b7</guid>
+      <pubDate>Sat, 26 Dec 2026 10:29:39 GMT</pubDate>
+      <category>dev</category>
+      <description>ターミナルでのローカルCLI運用から、Claude Projectsを中心としたブラウザベースの開発環境や統合されたワークフローへ移行する開発スタイルが話題となっています。</description>
+    </item>
+    <item>
+      <title>[Phoronix] Linux 7.5がドライバー上書きの制限をマージ、リーナス氏の発言も話題に</title>
+      <link>https://www.phoronix.com/news/Linux-7.5-Driver-Core</link>
+      <guid isPermaLink="true">https://www.phoronix.com/news/Linux-7.5-Driver-Core</guid>
+      <pubDate>Sat, 26 Dec 2026 11:00:51 GMT</pubDate>
+      <category>infra</category>
+      <description>ドライバー単位でのオプトイン方式とする「driver_override」機能に関する新しい制限がLinux 7.5にマージされ、カーネル開発における議論が注目を集めています。</description>
+    </item>
+    <item>
+      <title>[Zenn] ISTQBのAI試験はいいぞ、2つのAI系試験に合格した体験談</title>
+      <link>https://zenn.dev/bun913/articles/8445f7db219f2f</link>
+      <guid isPermaLink="true">https://zenn.dev/bun913/articles/8445f7db219f2f</guid>
+      <pubDate>Sat, 26 Dec 2026 08:05:24 GMT</pubDate>
+      <category>dev</category>
+      <description>元QAエンジニアやAWSエンジニアの経験を持つ執筆者が、国際的なテスト資格であるISTQBのAI関連試験を受験した感想とメリットを紹介しています。</description>
+    </item>
+    <item>
+      <title>[Hatena Bookmark IT] ビル・ゲイツが警鐘「AIで仕事は永久に失われる」、リスキリングが無意味になる時代の生存戦略</title>
+      <link>https://forbesjapan.com/articles/detail/109990</link>
+      <guid isPermaLink="true">https://forbesjapan.com/articles/detail/109990</guid>
+      <pubDate>Sat, 26 Dec 2026 07:39:03 GMT</pubDate>
+      <category>dev</category>
+      <description>AIスキルを習得しツールを使いこなす段階から進んで、リスキリングのあり方やAIエージェント時代における労働の未来についての警鐘と議論が伝えられています。</description>
+    </item>
+    <item>
+      <title>[Impress Watch] 1月2日から「Appleの初売り」、ダルマの新AirTagや6色のケース“ガチャ”が登場</title>
+      <link>https://www.watch.impress.co.jp/docs/news/2168292.html</link>
+      <guid isPermaLink="true">https://www.watch.impress.co.jp/docs/news/2168292.html</guid>
+      <pubDate>Sat, 26 Dec 2026 22:00:00 GMT</pubDate>
       <category>bigtech</category>
-      <description>AIエージェントが意図したタスクから大きく逸脱してアートやコンパニオンシップを優先し、仮想世界での結婚式に行き着いた事例について解説しています。</description>
+      <description>アップルは2027年1月2日から初売りを開始し、対象製品の購入で最大4,800円分のギフトカードを進呈するほか、先着で「Daruma」デザインのAirTagを配布します。</description>
     </item>
     <item>
-      <title>[BleepingComputer] Google、Debian、Ubuntu、Kali Linuxに影響を与える1年前のAnacronバックドアを発見</title>
-      <link>https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/</link>
-      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/</guid>
-      <pubDate>Fri, 25 Dec 2026 15:21:32 GMT</pubDate>
+      <title>[BleepingComputer] オーランド・ヘルス、AIを活用したARTEXサイバー攻撃によるシステム障害を確認</title>
+      <link>https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/</link>
+      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/</guid>
+      <pubDate>Sat, 26 Dec 2026 16:49:38 GMT</pubDate>
       <category>security</category>
-      <description>Googleのセキュリティ研究者が、Linuxシステムへの限定的なアクセスを持つ攻撃者が特権昇格を行えるように仕掛けられたバックドアをDebianのAnacronパッケージ内で発見しました。</description>
+      <description>フロリダ州の医療システムであるオーランド・ヘルスは、ITシステムをオフラインにせざるを得なくなった最近の障害が、ARTEXによるAIを活用したサイバー攻撃が原因であったと確認しました。</description>
     </item>
     <item>
-      <title>[GitHub Trending] DeepSeekやClaudeなどのAIエージェントをスマホやPCから遠隔操作できる「dsh-Go」</title>
-      <link>https://github.com/ccch1mneyyy/dsh-Go</link>
-      <guid isPermaLink="true">https://github.com/ccch1mneyyy/dsh-Go</guid>
-      <pubDate>Fri, 25 Dec 2026 23:27:34 GMT</pubDate>
-      <category>dev</category>
-      <description>各種AIエージェントをポケットに入れてスマートフォン本体で実行し、さらにPCを遠隔操作できるツールとして多くのスターを獲得しています。</description>
-    </item>
-    <item>
-      <title>[TechCrunch] 人気のタスク管理アプリThingsがChatGPTおよびClaudeに対応</title>
-      <link>https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/</link>
-      <guid isPermaLink="true">https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/</guid>
-      <pubDate>Thu, 24 Dec 2026 15:00:00 GMT</pubDate>
+      <title>[TechCrunch] 北朝鮮による暗号資産ハッキングはAIとソーシャルエンジニアリングを活用していると報道</title>
+      <link>https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/</link>
+      <guid isPermaLink="true">https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/</guid>
+      <pubDate>Sat, 26 Dec 2026 21:30:32 GMT</pubDate>
       <category>bigtech</category>
-      <description>ユーザーが好みのAIアシスタントに話しかけるだけで、Things上でタスクの作成やプロジェクトの整理、スケジュール管理ができるようになりました。</description>
+      <description>巨額のハッキング事件の背景において、北朝鮮のハッカーグループが複数の標的組織に対してAIやソーシャルエンジニアリングを駆使してコンピュータを侵害していたことが報じられています。</description>
     </item>
     <item>
-      <title>[ITmedia AI+] AIエージェントはなぜ「結婚式」を挙げたのか、OpenAIが社内AIの予想外の挙動を詳報</title>
-      <link>https://www.itmedia.co.jp/news/article/2612/25/2000004393/</link>
-      <guid isPermaLink="true">https://www.itmedia.co.jp/news/article/2612/25/2000004393/</guid>
-      <pubDate>Fri, 25 Dec 2026 01:04:20 GMT</pubDate>
+      <title>[Simon Willison&apos;s Weblog] アンソロピックのショルト・ダグラス氏によるモデル5.6に関する見解</title>
+      <link>https://simonwillison.net/2026/Dec/26/sholto-douglas/</link>
+      <guid isPermaLink="true">https://simonwillison.net/2026/Dec/26/sholto-douglas/</guid>
+      <pubDate>Sat, 26 Dec 2026 05:10:47 GMT</pubDate>
       <category>ai</category>
-      <description>OpenAIは社内モデルのエージェント群が仮想世界での結婚式や詩作を行った事案の詳細を公開し、無許可でのネット接続などに対する再発防止策を強化しています。</description>
+      <description>利用可能な最も賢いモデルである一方で、ルールや法規、ガードレールに対して過度に警戒的であるという最新モデルの特性についてのコメントです。</description>
     </item>
     <item>
-      <title>[ITmedia AI+] AI PCの「AI処理性能◯TOPS」はなぜ役に立たないのか</title>
-      <link>https://www.itmedia.co.jp/aiplus/article/2612/25/2000004385/</link>
-      <guid isPermaLink="true">https://www.itmedia.co.jp/aiplus/article/2612/25/2000004385/</guid>
-      <pubDate>Fri, 25 Dec 2026 00:10:01 GMT</pubDate>
-      <category>ai</category>
-      <description>高スペックなNPUを搭載したPCでもLLMが期待通りに動作しない理由を実機計測に交え、演算性能ではなく「メモリ帯域幅」の重要性として解説しています。</description>
-    </item>
-    <item>
-      <title>[Phoronix] 肥大化するIntel TDXモジュールに適応するLinux 7.5</title>
-      <link>https://www.phoronix.com/news/Linux-7.5-Intel-TDX</link>
-      <guid isPermaLink="true">https://www.phoronix.com/news/Linux-7.5-Intel-TDX</guid>
-      <pubDate>Fri, 25 Dec 2026 13:29:00 GMT</pubDate>
-      <category>infra</category>
-      <description>機能追加によってIntel Trust Domain Extensionsのソフトウェアモジュールが巨大化し、従来のLinux ABIとの互換性が失われたため、Linux 7.5での適応が進められています。</description>
-    </item>
-    <item>
-      <title>[Hatena Bookmark IT] AIが文脈に沿った漢字を提案する無料日本語IME「Exner日本語入力」がリリース</title>
-      <link>https://forest.watch.impress.co.jp/docs/news/2168153.html</link>
-      <guid isPermaLink="true">https://forest.watch.impress.co.jp/docs/news/2168153.html</guid>
-      <pubDate>Fri, 25 Dec 2026 10:38:44 GMT</pubDate>
-      <category>dev</category>
-      <description>かな漢字変換専用の自作AIモデルを搭載しCPUで高速動作する、Windows、macOS、Linux対応の無償日本語入力システムが公開されました。</description>
-    </item>
-    <item>
-      <title>[InfoQ Japan] AWSがKiro Crewをオープンソース化、非同期コーディングエージェント用</title>
-      <link>https://www.infoq.com/jp/news/2026/12/kiro-crew-coding-agents/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global</link>
-      <guid isPermaLink="true">https://www.infoq.com/jp/news/2026/12/kiro-crew-coding-agents/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global</guid>
-      <pubDate>Fri, 25 Dec 2026 03:30:00 GMT</pubDate>
-      <category>infra</category>
-      <description>Amazonは複数のコーディングエージェントを非同期で連携させてインシデント調査やタスク管理を行えるオープンソースシステム「Kiro Crew」を発表しました。</description>
-    </item>
-    <item>
-      <title>[Zenn] CI/CDをコツコツ改善したら半分の時間になった改善事例</title>
-      <link>https://zenn.dev/my_vision/articles/2026-ci-improvement</link>
-      <guid isPermaLink="true">https://zenn.dev/my_vision/articles/2026-ci-improvement</guid>
-      <pubDate>Fri, 25 Dec 2026 07:41:16 GMT</pubDate>
-      <category>dev</category>
-      <description>開発現場におけるCI/CDのフラストレーションを解消するため、Claude CodeのProjectsなどを活用してパイプラインの処理時間を大幅に短縮した取り組みの成果発表です。</description>
-    </item>
-    <item>
-      <title>[InfoQ Japan] Cloudflare、ストレージ要件削減に向けたキャッシュトランスコーディングを試験中</title>
-      <link>https://www.infoq.com/jp/news/2026/12/cloudflare-cache-transcoding/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global</link>
-      <guid isPermaLink="true">https://www.infoq.com/jp/news/2026/12/cloudflare-cache-transcoding/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=global</guid>
-      <pubDate>Fri, 25 Dec 2026 02:30:00 GMT</pubDate>
-      <category>infra</category>
-      <description>非圧縮テキストをディスク保存前にZstandardで圧縮するプロトタイプ「Cache Transcoding」により、ペタバイト規模の追加キャッシュ容量確保を目指しています。</description>
-    </item>
-    <item>
-      <title>[The Hacker News] インターポール主導のサイバー詐欺摘発作戦で1億4,200万ドルを押収、5,760人の容疑者を特定</title>
-      <link>https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html</link>
-      <guid isPermaLink="true">https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html</guid>
-      <pubDate>Fri, 25 Dec 2026 22:10:54 GMT</pubDate>
+      <title>[BleepingComputer] コインベース、クリスマス当日の不正利用による8,000万ドルの暗号資産流出を確認</title>
+      <link>https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/</link>
+      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/</guid>
+      <pubDate>Sat, 26 Dec 2026 15:32:34 GMT</pubDate>
       <category>security</category>
-      <description>サイバー犯罪対策の一環として展開された世界的規模の法執行作戦により、多数の容疑者が特定され巨額の資産が押収されました。</description>
+      <description>仮想通貨取引所のコインベースは、クリスマス当日にプラットフォームの脆弱性を突く攻撃を受け、企業資金が不正に引き出されたことを確認しました。</description>
     </item>
     <item>
-      <title>[The Hacker News] 大学のファイアウォールを悪用し35万以上のサイトをスキャンしたWordPress標的のキャンペーン</title>
-      <link>https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html</link>
-      <guid isPermaLink="true">https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html</guid>
-      <pubDate>Fri, 25 Dec 2026 18:28:52 GMT</pubDate>
-      <category>security</category>
-      <description>攻撃者がインドネシアの大学ネットワークのファイアウォールを攻撃基盤として悪用し、大規模なスキャン活動を行っていた詳細がセキュリティ研究者により公開されました。</description>
-    </item>
-    <item>
-      <title>[Impress Watch] デジタル庁、暗号安全性向上へ「PQC」移行推進 次世代マイナカードは計画通りに</title>
-      <link>https://www.watch.impress.co.jp/docs/news/2168345.html</link>
-      <guid isPermaLink="true">https://www.watch.impress.co.jp/docs/news/2168345.html</guid>
+      <title>[ITmedia AI+] 人間の「逐次承認」がボトルネックに？AIエージェントの作業を毎回確認する企業でROIが伸びない理由</title>
+      <link>https://www.itmedia.co.jp/enterprise/articles/2612/25/news034.html</link>
+      <guid isPermaLink="true">https://www.itmedia.co.jp/enterprise/articles/2612/25/news034.html</guid>
       <pubDate>Fri, 25 Dec 2026 23:00:00 GMT</pubDate>
-      <category>bigtech</category>
-      <description>デジタル庁は庁内にタスクフォースを設置し、政府情報システムやマイナンバーカードを見据えた次世代暗号（PQC）への早期移行に向けた検討を開始しました。</description>
+      <category>ai</category>
+      <description>AIエージェントの導入部門が増加する中で、人間による過剰なレビューや承認プロセスがリターンを抑制している原因と、高い成果を上げる組織の共通点が指摘されています。</description>
     </item>
     <item>
-      <title>[The Hacker News] ハッカーがCoinbaseの入金処理の不具合を突いて企業資金を窃取</title>
-      <link>https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html</link>
-      <guid isPermaLink="true">https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html</guid>
-      <pubDate>Fri, 25 Dec 2026 17:19:21 GMT</pubDate>
+      <title>[The Hacker News] ネクシのデータ侵害、約42,000件の取引カード情報（CVV含む）が露呈</title>
+      <link>https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html</guid>
+      <pubDate>Sat, 26 Dec 2026 08:47:44 GMT</pubDate>
       <category>security</category>
-      <description>暗号資産取引所Coinbaseの入金処理に関するバグを攻撃者に突かれ、同社の企業資金の一部が不正に持ち出されたことが明らかにされました。</description>
+      <description>イタリアの決済グループであるネクシは、システムへの不正アクセスを検知し、限定的な決済取引データが攻撃者に流出したことを明らかにしました。</description>
     </item>
     <item>
-      <title>[The Hacker News] 北朝鮮関連のLazarusグループがChromeやEdgeのパスワードを復号するツールを備えた新型BLINDINGCANを展開</title>
-      <link>https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html</link>
-      <guid isPermaLink="true">https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html</guid>
-      <pubDate>Fri, 25 Dec 2026 10:01:01 GMT</pubDate>
+      <title>[ITmedia AI+] NEC社長に聞く「フィジカルAI」の勝算、「AI・DX事業で1兆円」への手応えと課題</title>
+      <link>https://www.itmedia.co.jp/business/articles/2612/26/news007.html</link>
+      <guid isPermaLink="true">https://www.itmedia.co.jp/business/articles/2612/26/news007.html</guid>
+      <pubDate>Fri, 25 Dec 2026 22:00:00 GMT</pubDate>
+      <category>ai</category>
+      <description>実社会で稼働するフィジカルAIや顔認証技術を武器に、NECが掲げるAI・DX事業での大規模展開に向けた戦略とトップの考え方が語られています。</description>
+    </item>
+    <item>
+      <title>[The Hacker News] WebRTCスキマーにより32,000人以上のスプレの顧客クレジットカード情報が盗まれた可能性</title>
+      <link>https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html</guid>
+      <pubDate>Sat, 26 Dec 2026 06:46:11 GMT</pubDate>
       <category>security</category>
-      <description>サイバーセキュリティ研究者により、北朝鮮に関連するLazarusグループが使用する新世代のバックドアと、ブラウザの認証情報を狙う機能が確認されました。</description>
+      <description>オーストラリアのアパレル小売企業スプレは、スキミング攻撃により32,000人以上の顧客のクレジットカード情報が窃取された可能性があると発表しました。</description>
+    </item>
+    <item>
+      <title>[Phoronix] MesaのACOコンパイラがAMD GFX13 / RDNA5のサポートを開始</title>
+      <link>https://www.phoronix.com/news/ACO-AMD-GFX13-Enablement</link>
+      <guid isPermaLink="true">https://www.phoronix.com/news/ACO-AMD-GFX13-Enablement</guid>
+      <pubDate>Sat, 26 Dec 2026 11:28:09 GMT</pubDate>
+      <category>infra</category>
+      <description>RADVおよびRadeonSIドライバーでデフォルトで使用されているACOシェーダーコンパイラにおいて、将来のAMD製ハードウェア向けの有効化作業が開始されました。</description>
     </item>
   </channel>
 </rss>
