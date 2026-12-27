@@ -39,19 +39,29 @@ self.addEventListener("activate", (event) => {
 // Network-first strategy: always get latest edition online, fall back to cache offline (e.g. subway)
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
-  const url = new URL(event.request.url);
+  let url;
+  try {
+    url = new URL(event.request.url);
+  } catch {
+    return;
+  }
+  if (url.protocol !== "http:" && url.protocol !== "https:") return;
   if (url.origin !== self.location.origin) return;
 
+  const isLiveJson = url.pathname.endsWith("/archive.json") || url.pathname.endsWith("/status.json");
+
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, isLiveJson ? { cache: "no-store" } : undefined)
       .then((response) => {
-        if (response && response.status === 200) {
+        if (response && response.ok && response.status === 200) {
           const clone = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
         return response;
       })
-      .catch(() => caches.match(event.request).then((cached) => cached || caches.match("./index.html")))
+      .catch(() =>
+        caches.match(event.request).then((cached) => cached || (isLiveJson ? Response.error() : caches.match("./index.html")))
+      )
   );
 });
 `;

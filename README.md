@@ -144,23 +144,36 @@ Set `WEBHOOK_URL` to one or more comma-separated URLs:
 
 ```text
 daily-it-news/
-├── .github/workflows/          # Scheduled daily (07:45 JST) & weekly (Sun 08:30 JST) pipelines
+├── .github/workflows/          # daily-digest.yml, weekly-digest.yml (precheck short-circuit), ci.yml
 ├── config/feeds.yaml           # 31 RSS feeds, GitHub radars, watchlist, mute_keywords & quotas
 ├── readme/                     # Localized documentation (Japanese & Simplified Chinese)
 ├── src/
 │   ├── main.js                 # Daily & weekly orchestrator
-│   ├── fetcher.js              # Concurrent RSS fetcher, BOM cleanup, mute filter, dedup, enrichment
+│   ├── config.js               # Unified YAML config loader & SSRF/duplicate validator
+│   ├── doctor.js               # Config, placeholder-secret, .env & SMTP diagnostics (--offline)
+│   ├── fetcher.js              # Concurrent RSS fetcher, SSRF guard, XML/entity cleanup, CJK dedup
 │   ├── trending.js             # GitHub Trending & MCP/Skills topic radar
 │   ├── health.js               # Feed uptime/latency telemetry & delivery idempotency lock
-│   ├── summarizer.js           # Gemini daily/weekly curation with strict ID grounding & fallback
+│   ├── summarizer.js           # Gemini Interactions API + OpenAI failover + hard editorial cap
 │   ├── mailer.js               # Universal SMTP mailer with provider auto-detection & retry
+│   ├── notifier.js             # Multi-platform IM webhook & Telegram notifier
 │   ├── i18n.js                 # 5-language localization (ja / zh / zh-TW / en / ko)
 │   ├── pwa.js                  # PWA manifest, Service Worker & SVG icon generator
 │   ├── renderer.js             # Rendering facade
-│   └── render/                 # Modular templates (daily, archive, weekly, email, storage, utils)
-├── tests/digest.test.js        # Node native test suite
+│   └── render/
+│       ├── assets.js           # Static asset emitter
+│       ├── static/             # Real source CSS & JS (app.css, daily.js, archive.js, weekly.js)
+│       ├── daily-web.js        # Daily edition template
+│       ├── archive-web.js      # Archive search & feed telemetry template
+│       ├── weekly-web.js       # Weekly web & inline email templates
+│       ├── email.js            # Daily inline email (preheader, watchlist bar), text & RSS 2.0
+│       ├── storage.js          # Search index, archive metadata, analytics & status.json
+│       └── utils.js            # Shared icons, theme tokens, FOUC-free head helper
+├── tests/                      # Node native test suite (digest.test.js, v5.test.js)
 ├── data/                       # Auto-maintained seen URLs, feed health & delivery state
-└── docs/                       # Published static site (GitHub Pages + PWA + feed.xml + status.json)
+├── docs/                       # Published static site (GitHub Pages + PWA + assets/ + status.json)
+├── DESIGN.md                   # Claude Warm Editorial design tokens & guidelines
+└── GEMINI.md                   # Project-level engineering & verification rules
 ```
 
 ---

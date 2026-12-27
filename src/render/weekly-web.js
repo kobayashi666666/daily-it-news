@@ -100,9 +100,9 @@ export function renderWeeklyWebHtml({ weekSlug, weekly, locale, analytics = null
 
   const metricsBarHtml = analytics
     ? `<div class="weekly-metrics-bar">
-        <span><span class="weekly-metric-value">${analytics.totalItems || 0}</span>${escapeHtml(ui.weeklySummaryItems)}</span>
-        <span><span class="weekly-metric-value">${(analytics.categoryBreakdown || []).length}</span>${escapeHtml(ui.weeklySummaryCategories)}</span>
-        <span><span class="weekly-metric-value">${(analytics.topKeywords || []).length}</span>${escapeHtml(ui.weeklySummaryKeywords)}</span>
+        <span><span class="weekly-metric-value">${analytics.totalItems || 0}</span> ${escapeHtml(ui.weeklySummaryItems)}</span>
+        <span><span class="weekly-metric-value">${(analytics.categoryBreakdown || []).length}</span> ${escapeHtml(ui.weeklySummaryCategories)}</span>
+        <span><span class="weekly-metric-value">${(analytics.topKeywords || []).length}</span> ${escapeHtml(ui.weeklySummaryKeywords)}</span>
       </div>`
     : "";
 
@@ -177,9 +177,18 @@ export function renderWeeklyWebHtml({ weekSlug, weekly, locale, analytics = null
 
 export function renderWeeklyEmailHtml({ weekSlug, weekly, locale, weeklyWebUrl, analytics = null }) {
   const ui = locale.ui;
+  const preheaderText = escapeHtml((weekly.weeklyIntro || ui.weeklyHeroTitle).slice(0, 140));
   return `<!DOCTYPE html>
 <html lang="${escapeHtml(locale.htmlLang)}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="supported-color-schemes" content="light dark" />
+  <title>${escapeHtml(ui.weeklyHeroTitle)} (${escapeHtml(weekSlug)})</title>
+</head>
 <body style="margin:0;padding:0;background:#f5f2eb;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;">
+  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;opacity:0;font-size:1px;line-height:1px;color:#f5f2eb;">${preheaderText}&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;</div>
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f5f2eb;padding:24px 12px;">
     <tr><td align="center">
       <table role="presentation" width="660" cellspacing="0" cellpadding="0" style="max-width:660px;width:100%;background:#fdfcfa;border-radius:14px;overflow:hidden;border:1px solid #e6e1d6;">

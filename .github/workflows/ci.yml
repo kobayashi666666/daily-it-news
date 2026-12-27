@@ -34,4 +34,4 @@ jobs:
       - name: Validate YAML & config schema
         run: |
           node -e "import('fs').then(async fs => { const yaml = (await import('js-yaml')).default; for (const f of ['config/feeds.yaml', '.github/workflows/daily-digest.yml', '.github/workflows/weekly-digest.yml', '.github/workflows/ci.yml']) { yaml.load(fs.readFileSync(f, 'utf8')); console.log('YAML OK:', f); } })"
-          node src/doctor.js
+          node src/doctor.js --offline

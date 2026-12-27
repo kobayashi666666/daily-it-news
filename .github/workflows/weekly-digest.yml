@@ -45,19 +45,48 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Fast idempotency precheck
+        id: precheck
+        if: github.event_name == 'schedule' || inputs.respect_idempotency == true
+        env:
+          DIGEST_TIMEZONE: ${{ secrets.DIGEST_TIMEZONE || vars.DIGEST_TIMEZONE || 'Asia/Tokyo' }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const tz = process.env.DIGEST_TIMEZONE || "Asia/Tokyo";
+            const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).map(p=>[p.type,p.value]));
+            const d = new Date(Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day)));
+            const dayNum = d.getUTCDay() || 7;
+            d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+            const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+            const weekNo = Math.ceil(((d - yearStart) / 86400000 + 1) / 7);
+            const key = "weekly:" + d.getUTCFullYear() + "-W" + String(weekNo).padStart(2, "0");
+            let delivered = false;
+            try {
+              const state = JSON.parse(fs.readFileSync("data/delivery_state.json","utf8"));
+              delivered = Boolean(state && state[key]);
+            } catch {}
+            console.log("[precheck] key=" + key + ", alreadyDelivered=" + delivered);
+            if (delivered) fs.appendFileSync(process.env.GITHUB_OUTPUT, "skip=true\n");
+          '
+
       - name: Setup Node.js
+        if: steps.precheck.outputs.skip != 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: "npm"
 
       - name: Install dependencies
+        if: steps.precheck.outputs.skip != 'true'
         run: npm ci || npm install
 
       - name: Run unit tests
+        if: steps.precheck.outputs.skip != 'true'
         run: npm test
 
       - name: Synthesize Weekly Trend Recap & send email
+        if: steps.precheck.outputs.skip != 'true'
         env:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           RESPECT_IDEMPOTENCY: ${{ inputs.respect_idempotency }}
@@ -91,6 +120,7 @@ jobs:
           fi
 
       - name: Commit & push weekly archive
+        if: steps.precheck.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

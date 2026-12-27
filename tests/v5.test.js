@@ -12,13 +12,16 @@ import {
   titleSimilarity,
   deduplicateItems,
   loadSeenUrls,
+  isSafePublicUrl,
 } from "../src/fetcher.js";
-import { capAndBalanceDigestItems, summarizeWithGemini } from "../src/summarizer.js";
+import { capAndBalanceDigestItems, summarizeWithGemini, buildDigestSchema } from "../src/summarizer.js";
 import { sendWebhookNotifications } from "../src/notifier.js";
+import { runDiagnostics } from "../src/doctor.js";
 import { updateSearchIndex, loadRecentSearchItems } from "../src/render/storage.js";
 import { serializeConfigForScript } from "../src/render/utils.js";
 import { writeStaticAssets, getArchiveClientJs } from "../src/render/assets.js";
-import { resolveLocale } from "../src/i18n.js";
+import { renderAllOutputs, renderWeeklyOutputs } from "../src/renderer.js";
+import { resolveLocale, formatDateInfo } from "../src/i18n.js";
 
 test("v5.0 config: loads feeds.yaml defaults and flags invalid entries", () => {
   const cfg = loadConfig();
@@ -249,5 +252,119 @@ test("v5.0 assets & storage: deterministic index pruning, safe script JSON seria
     assert.equal(items[0].title, "Fresh");
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("v5.1 hardening: SSRF guard, duplicate feeds, placeholder secrets, schema caps, email preheader & static JS syntax", async () => {
+  // 1. SSRF URL guard
+  assert.equal(isSafePublicUrl("https://aws.amazon.com/blogs/aws/feed/"), true);
+  assert.equal(isSafePublicUrl("https://example.com:8443/rss.xml"), true);
+  for (const unsafeUrl of [
+    "http://localhost:3000/admin",
+    "http://sub.localhost/test",
+    "http://printer.local/feed",
+    "http://127.0.0.1/secret",
+    "http://10.0.0.5/internal",
+    "http://172.16.1.1/api",
+    "http://192.168.1.1/router",
+    "http://169.254.169.254/latest/meta-data/",
+    "http://0.0.0.0:8080/",
+    "http://[::1]/",
+    "http://[::ffff:127.0.0.1]/",
+    "http://[::ffff:7f00:1]/",
+    "javascript:alert(1)",
+  ]) {
+    assert.equal(isSafePublicUrl(unsafeUrl), false, `expected blocked: ${unsafeUrl}`);
+  }
+
+  // 2. Duplicate feed name/URL and unsafe URL detection
+  const dupCheck = validateConfig({
+    settings: { target_total_items: 20, max_total_items: 22 },
+    categories: [{ id: "cloud" }],
+    feeds: [
+      { name: "AWS Blog", url: "https://aws.amazon.com/feed/", category: "cloud" },
+      { name: "AWS Blog", url: "https://aws.amazon.com/feed?utm_source=rss", category: "cloud" },
+      { name: "Internal", url: "http://169.254.169.254/latest/meta-data/", category: "cloud" },
+    ],
+  });
+  assert.equal(dupCheck.valid, false);
+  assert.ok(dupCheck.warnings.some((w) => w.includes("Duplicate feed names")));
+  assert.ok(dupCheck.warnings.some((w) => w.includes("Duplicate feed URLs")));
+
+  // 3. Doctor placeholder secret detection
+  const diagPlaceholder = await runDiagnostics({
+    env: { GEMINI_API_KEY: "your_gemini_api_key_here", SMTP_USER: "yourname@example.com" },
+    verifySmtpNetwork: false,
+  });
+  assert.equal(diagPlaceholder.ok, false);
+  const hygiene = diagPlaceholder.checks.find((c) => c.name === "Secret Hygiene");
+  assert.equal(hygiene?.status, "fail");
+  assert.ok(hygiene.detail.includes("GEMINI_API_KEY"));
+  assert.ok(hygiene.detail.includes("SMTP_USER"));
+
+  // 4. Schema native minItems/maxItems enforcement
+  const locale = resolveLocale("ja");
+  const schema = buildDigestSchema(locale, 18);
+  assert.equal(schema.properties.highlights.minItems, 3);
+  assert.equal(schema.properties.highlights.maxItems, 5);
+  assert.equal(schema.properties.items.maxItems, 18);
+
+  // 5. Email preheader, color-scheme meta & watchlist strip
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "daily-it-v51-email-"));
+  try {
+    const dateInfo = formatDateInfo(locale, "Asia/Tokyo", new Date("2026-12-27T00:00:00Z"));
+    const out = renderAllOutputs({
+      docsDir: tmpDir,
+      dateInfo,
+      config: {
+        settings: { search_index_retention_days: 180 },
+        categories: [{ id: "cloud", name_ja: "Cloud", short_ja: "Cloud", accent: "#0891b2", bg_soft: "#ecfeff" }],
+      },
+      digest: {
+        mode: "ai",
+        modelUsed: "gemini-3.5-flash-lite",
+        editorialIntro: "本日の主要ニュース総括プレヘッダー",
+        highlights: [],
+        items: [
+          {
+            id: "i1",
+            category: "cloud",
+            title: "AWS新発表",
+            originalTitle: "AWS New Announcement",
+            summary: "詳細概要",
+            url: "https://aws.amazon.com/new",
+            source: "AWS News Blog",
+            region: "Global",
+            publishedAt: "2026-12-27T00:00:00.000Z",
+            watchlistMatches: ["AWS", "Kubernetes"],
+          },
+        ],
+      },
+      fetchStats: { succeededFeeds: 1, totalFeeds: 1 },
+      locale,
+      siteBaseUrl: "https://example.github.io/daily-it-news",
+    });
+    assert.ok(out.emailHtml.includes('name="color-scheme" content="light dark"'));
+    assert.ok(out.emailHtml.includes("本日の主要ニュース総括プレヘッダー"));
+    assert.ok(out.emailHtml.includes("Kubernetes"));
+
+    const weeklyOut = renderWeeklyOutputs({
+      docsDir: tmpDir,
+      weekSlug: "2026-W52",
+      dateInfo,
+      weekly: { weeklyIntro: "今週の総括プレヘッダー", trends: [], topPicks: [] },
+      locale,
+      siteBaseUrl: "https://example.github.io/daily-it-news",
+    });
+    assert.ok(weeklyOut.emailHtml.includes('name="color-scheme" content="light dark"'));
+    assert.ok(weeklyOut.emailHtml.includes("今週の総括プレヘッダー"));
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+
+  // 6. Real source static JS files compile cleanly
+  for (const fileName of ["daily.js", "archive.js", "weekly.js"]) {
+    const src = fs.readFileSync(path.join("src", "render", "static", fileName), "utf8");
+    assert.doesNotThrow(() => new Function(src), `src/render/static/${fileName} syntax error`);
   }
 });

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
-import { sanitizeHttpUrl } from "./fetcher.js";
+import { isSafePublicUrl, normalizeUrl } from "./fetcher.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_CONFIG_PATH = path.resolve(__dirname, "..", "config", "feeds.yaml");
@@ -61,14 +61,37 @@ export function validateConfig(config) {
     errors.push("No feeds configured.");
   } else {
     const invalidFeeds = feeds.filter(
-      (f) => !f?.name || !sanitizeHttpUrl(f?.url) || !f?.category
+      (f) => !f?.name || !isSafePublicUrl(f?.url) || !f?.category
     );
     if (invalidFeeds.length) {
       errors.push(
-        `${invalidFeeds.length} invalid feed entries: ${invalidFeeds
+        `${invalidFeeds.length} invalid or unsafe feed entries: ${invalidFeeds
           .map((f) => f?.name || "(unnamed)")
           .join(", ")}`
       );
+    }
+
+    const seenNames = new Set();
+    const dupNames = [];
+    const seenUrls = new Set();
+    const dupUrls = [];
+    for (const f of feeds) {
+      const name = String(f?.name || "").trim();
+      if (name) {
+        if (seenNames.has(name)) dupNames.push(name);
+        seenNames.add(name);
+      }
+      const normUrl = normalizeUrl(f?.url || "");
+      if (normUrl) {
+        if (seenUrls.has(normUrl)) dupUrls.push(normUrl);
+        seenUrls.add(normUrl);
+      }
+    }
+    if (dupNames.length) {
+      warnings.push(`Duplicate feed names: ${dupNames.join(", ")}`);
+    }
+    if (dupUrls.length) {
+      warnings.push(`Duplicate feed URLs: ${dupUrls.join(", ")}`);
     }
 
     if (validCatIds.size > 0) {

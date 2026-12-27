@@ -15,6 +15,22 @@ export function renderEmailHtml({
   const ui = locale.ui;
   const readingMins = estimateReadingMinutes(digest);
 
+  // Summarize unique Watchlist keywords matched in today's curated items
+  const matchedKeywords = Array.from(
+    new Set(digest.items.flatMap((i) => i.watchlistMatches || []))
+  );
+  const matchedCount = digest.items.filter((i) => (i.watchlistMatches || []).length > 0).length;
+  const watchlistBar = matchedKeywords.length
+    ? `<tr>
+        <td style="padding:12px 28px;background:#fef3c7;border-bottom:1px solid #fde68a;font-size:12.5px;color:#92400e;line-height:1.6;">
+          <strong>${escapeHtml(ui.watchlistBadge)} (${matchedCount} ${escapeHtml(ui.itemsUnit)}):</strong>
+          ${matchedKeywords.slice(0, 8).map((kw) => escapeHtml(kw)).join(" &middot; ")}
+        </td>
+      </tr>`
+    : "";
+
+  const preheaderText = escapeHtml((digest.editorialIntro || ui.heroTitle).slice(0, 140));
+
   const healthAlertBlock = healthAlerts.length
     ? `<tr>
         <td style="padding:14px 28px;background:#fffbeb;border-top:1px solid #fde68a;font-size:12px;color:#92400e;line-height:1.6;">
@@ -124,9 +140,12 @@ export function renderEmailHtml({
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="supported-color-schemes" content="light dark" />
   <title>${escapeHtml(ui.brandName)} ${escapeHtml(dateInfo.dateSlug)}</title>
 </head>
 <body style="margin:0;padding:0;background-color:#f5f2eb;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN','Noto Sans JP','Segoe UI',sans-serif;">
+  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;opacity:0;font-size:1px;line-height:1px;color:#f5f2eb;">${preheaderText}&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;</div>
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f5f2eb;padding:24px 12px;">
     <tr>
       <td align="center">
@@ -148,6 +167,7 @@ export function renderEmailHtml({
               ${ctaBlock}
             </td>
           </tr>
+          ${watchlistBar}
           ${highlightsRows}
           ${categoryRows}
           ${healthAlertBlock}

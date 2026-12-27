@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import nodemailer from "nodemailer";
@@ -6,6 +7,45 @@ import { DEFAULT_CONFIG_PATH, loadConfig, validateConfig } from "./config.js";
 import { resolveLlmProviders } from "./summarizer.js";
 import { hasEmailCredentials, resolveSmtpConfig } from "./mailer.js";
 import { detectWebhookPlatform } from "./notifier.js";
+
+const PLACEHOLDER_KEYS = [
+  "GEMINI_API_KEY",
+  "LLM_API_KEY",
+  "OPENAI_API_KEY",
+  "SMTP_USER",
+  "SMTP_PASS",
+  "GMAIL_USER",
+  "GMAIL_APP_PASSWORD",
+  "WEBHOOK_URL",
+];
+
+function findPlaceholderEnvKeys(env) {
+  const hits = [];
+  for (const key of PLACEHOLDER_KEYS) {
+    const val = String(env[key] || "").trim().toLowerCase();
+    if (!val) continue;
+    const isPlaceholder =
+      val.includes("your_gemini_api_key") ||
+      val.includes("your_app_password") ||
+      val.includes("yourname@example.com") ||
+      val.includes("sk-xxxxxxxx") ||
+      val.includes("xxxx xxxx") ||
+      /hook\/x{4,}$/.test(val);
+    if (isPlaceholder) {
+      hits.push(key);
+    }
+  }
+  return hits;
+}
+
+function isEnvTrackedByGit() {
+  try {
+    execFileSync("git", ["ls-files", "--error-unmatch", ".env"], { stdio: "ignore" });
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Run self-diagnostics on feeds.yaml, LLM provider config, SMTP config/handshake, and webhooks.
@@ -112,13 +152,27 @@ export async function runDiagnostics({
     pass("IM Notifiers", "None configured (optional).");
   }
 
+  // 6. Secret hygiene (placeholder detection & .env tracking guard)
+  const placeholders = findPlaceholderEnvKeys(env);
+  if (placeholders.length) {
+    fail(
+      "Secret Hygiene",
+      `Placeholder values detected in: ${placeholders.join(", ")}. Replace them with real credentials or leave them unset.`
+    );
+  } else if (isEnvTrackedByGit()) {
+    fail("Secret Hygiene", ".env is tracked by Git! Remove it immediately via `git rm --cached .env`.");
+  } else {
+    pass("Secret Hygiene", "No placeholder secrets detected and .env is not tracked by Git.");
+  }
+
   const hasFailures = checks.some((c) => c.status === "fail");
   return { ok: !hasFailures, checks };
 }
 
 // Run as CLI only when executed directly
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  runDiagnostics().then((res) => {
+  const isOffline = process.argv.includes("--offline");
+  runDiagnostics({ verifySmtpNetwork: !isOffline }).then((res) => {
     console.log("\n=== Daily IT News Configuration Doctor ===\n");
     for (const c of res.checks) {
       const icon = c.status === "ok" ? "[OK]  " : c.status === "warn" ? "[WARN]" : "[FAIL]";

@@ -164,6 +164,7 @@ export function renderDailyWebHtml({ dateInfo, digest, grouped, fetchStats, loca
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(ui.brandName)} — ${escapeHtml(dateInfo.dateLabel)}</title>
   <meta name="theme-color" content="#191816" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />

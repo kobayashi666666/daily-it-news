@@ -3,6 +3,7 @@ import path from "node:path";
 import Parser from "rss-parser";
 
 const FETCH_TIMEOUT_MS = 12_000;
+const MAX_XML_BYTES = 2_000_000;
 const USER_AGENT =
   "DailyITNewsDigest/5.0 (+https://github.com/kobayashi666666/daily-it-news)";
 
@@ -78,6 +79,63 @@ export function sanitizeHttpUrl(rawUrl) {
     return u.toString();
   } catch {
     return "";
+  }
+}
+
+function isPrivateOrReservedIpv4(host) {
+  const m = host.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (!m) return false;
+  const octets = m.slice(1).map(Number);
+  if (octets.some((o) => o < 0 || o > 255)) return true;
+  const [a, b] = octets;
+  if (a === 0 || a === 10 || a === 127) return true;
+  if (a === 100 && b >= 64 && b <= 127) return true; // CGNAT 100.64.0.0/10
+  if (a === 169 && b === 254) return true; // Link-local & cloud metadata
+  if (a === 172 && b >= 16 && b <= 31) return true;
+  if (a === 192 && b === 168) return true;
+  return false;
+}
+
+/**
+ * Check that a URL is a valid public http(s) URL and does not target loopback,
+ * private networks, link-local metadata endpoints, or local hostnames (SSRF guard).
+ */
+export function isSafePublicUrl(rawUrl) {
+  const safe = sanitizeHttpUrl(rawUrl);
+  if (!safe) return false;
+  try {
+    const u = new URL(safe);
+    const rawHost = u.hostname.toLowerCase().replace(/^\[|\]$/g, "");
+    if (!rawHost) return false;
+    if (
+      rawHost === "localhost" ||
+      rawHost.endsWith(".localhost") ||
+      rawHost.endsWith(".local") ||
+      rawHost.endsWith(".internal")
+    ) {
+      return false;
+    }
+    if (isPrivateOrReservedIpv4(rawHost)) return false;
+    // IPv6 loopback, unspecified, ULA (fc00::/7), link-local (fe80::/10), and IPv4-mapped private ranges
+    if (rawHost.includes(":")) {
+      if (rawHost === "::1" || rawHost === "::") return false;
+      if (rawHost.startsWith("fc") || rawHost.startsWith("fd") || rawHost.startsWith("fe80")) {
+        return false;
+      }
+      const mapped = rawHost.match(/^::ffff:(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})$/);
+      if (mapped && isPrivateOrReservedIpv4(mapped[1])) return false;
+      // Hex IPv4-mapped form e.g. ::ffff:7f00:1 or ::ffff:a9fe:a9fe
+      const hexMapped = rawHost.match(/^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/);
+      if (hexMapped) {
+        const hi = parseInt(hexMapped[1], 16);
+        const lo = parseInt(hexMapped[2], 16);
+        const v4 = `${(hi >> 8) & 255}.${hi & 255}.${(lo >> 8) & 255}.${lo & 255}`;
+        if (isPrivateOrReservedIpv4(v4)) return false;
+      }
+    }
+    return true;
+  } catch {
+    return false;
   }
 }
 
@@ -211,7 +269,24 @@ async function mapWithConcurrency(list, concurrency, worker) {
  * Fetch raw XML with timeout, retry on transient 429/5xx/network errors,
  * and strip UTF-8 BOM / leading garbage before the first XML tag.
  */
+function parseRetryAfterMs(headerValue, fallbackMs) {
+  const raw = String(headerValue || "").trim();
+  if (!raw) return fallbackMs;
+  const secs = Number(raw);
+  if (Number.isFinite(secs) && secs >= 0) {
+    return Math.min(3000, Math.max(500, Math.round(secs * 1000)));
+  }
+  return fallbackMs;
+}
+
+/**
+ * Fetch raw XML with SSRF check, timeout, 2MB cap, retry on transient 429/5xx/network errors
+ * (honoring short Retry-After on 429), and strip UTF-8 BOM / illegal control chars.
+ */
 async function fetchXmlWithRetry(url, retries = 1) {
+  if (!isSafePublicUrl(url)) {
+    throw new Error(`Blocked unsafe or non-public URL: ${url}`);
+  }
   let lastErr;
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
@@ -228,12 +303,20 @@ async function fetchXmlWithRetry(url, retries = 1) {
         const err = new Error(`HTTP ${res.status}`);
         if (retryable && attempt < retries) {
           lastErr = err;
-          await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
+          const waitMs =
+            res.status === 429
+              ? parseRetryAfterMs(res.headers.get("retry-after"), 1200 * (attempt + 1))
+              : 800 * (attempt + 1);
+          await new Promise((r) => setTimeout(r, waitMs));
           continue;
         }
         throw err;
       }
-      const raw = await res.text();
+      const contentLength = Number(res.headers.get("content-length") || 0);
+      if (contentLength > MAX_XML_BYTES) {
+        throw new Error(`Feed XML exceeds ${MAX_XML_BYTES} bytes (${contentLength})`);
+      }
+      const raw = (await res.text()).slice(0, MAX_XML_BYTES);
       // Strip illegal XML 1.0 control characters, UTF-8 BOM, and stray leading garbage before '<'
       const sanitized = raw.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "");
       const firstTag = sanitized.indexOf("<");
@@ -253,6 +336,9 @@ async function fetchXmlWithRetry(url, retries = 1) {
 async function fetchSingleFeed(feedConfig, cutoffMs, maxItems) {
   const startedAt = Date.now();
   try {
+    if (!isSafePublicUrl(feedConfig.url)) {
+      throw new Error(`Blocked unsafe feed URL: ${feedConfig.url}`);
+    }
     const xml = await fetchXmlWithRetry(feedConfig.url, 1);
     const parsed = await parser.parseString(xml);
     const items = [];
@@ -364,7 +450,9 @@ export function matchesMuteKeywords(text, muteKeywords = []) {
  * while keeping total runtime fast (4s timeout, bounded concurrency).
  */
 export async function enrichSparseSnippets(items, maxToEnrich = 10) {
-  const targets = items.filter((item) => (item.snippet || "").length < 80).slice(0, maxToEnrich);
+  const targets = items
+    .filter((item) => (item.snippet || "").length < 80 && isSafePublicUrl(item.url))
+    .slice(0, maxToEnrich);
   if (!targets.length) return 0;
 
   let enrichedCount = 0;

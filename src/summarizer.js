@@ -67,8 +67,9 @@ function withTimeout(promise, ms, label) {
   });
 }
 
-function buildDigestSchema(locale) {
+export function buildDigestSchema(locale, maxTotal = 22) {
   const lang = locale.languageNameNative;
+  const safeMaxTotal = Math.max(1, Number(maxTotal) || 22);
   return {
     type: "object",
     properties: {
@@ -78,6 +79,8 @@ function buildDigestSchema(locale) {
       },
       highlights: {
         type: "array",
+        minItems: 3,
+        maxItems: 5,
         description: `Top 3-5 most impactful stories today (must reference valid candidate IDs). All text must be in ${lang}.`,
         items: {
           type: "object",
@@ -97,7 +100,8 @@ function buildDigestSchema(locale) {
       },
       items: {
         type: "array",
-        description: `Curated news list grouped across the 6 categories (around 15-24 items).`,
+        maxItems: safeMaxTotal,
+        description: `Curated news list grouped across the 6 categories (up to ${safeMaxTotal} items).`,
         items: {
           type: "object",
           properties: {
@@ -355,43 +359,70 @@ function buildFallbackDigest(candidates, categories, locale, reason, settings = 
   };
 }
 
+function isTransientGeminiError(err) {
+  const msg = String(err?.message || "").toLowerCase();
+  return (
+    msg.includes("429") ||
+    msg.includes("503") ||
+    msg.includes("500") ||
+    msg.includes("timed out") ||
+    msg.includes("resource_exhausted") ||
+    msg.includes("unavailable")
+  );
+}
+
 async function callGeminiJson({ apiKey, preferredModel, systemInstruction, userPrompt, schema }) {
   const modelsToTry =
     preferredModel === FALLBACK_MODEL ? [preferredModel] : [preferredModel, FALLBACK_MODEL];
+  const ai = new GoogleGenAI({ apiKey });
   let lastError = null;
 
   for (const currentModel of modelsToTry) {
-    try {
-      console.log(`[summarizer] Calling Gemini API (model=${currentModel})...`);
-      const t0 = Date.now();
-      const ai = new GoogleGenAI({ apiKey });
-      const interaction = await withTimeout(
-        ai.interactions.create({
-          model: currentModel,
-          system_instruction: systemInstruction,
-          input: userPrompt,
-          store: false,
-          response_format: {
-            type: "text",
-            mime_type: "application/json",
-            schema,
-          },
-        }),
-        API_TIMEOUT_MS,
-        `Gemini API (${currentModel})`
-      );
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        console.log(
+          `[summarizer] Calling Gemini API (model=${currentModel}, attempt=${attempt})...`
+        );
+        const t0 = Date.now();
+        const interaction = await withTimeout(
+          ai.interactions.create({
+            model: currentModel,
+            system_instruction: systemInstruction,
+            input: userPrompt,
+            store: false,
+            generation_config: {
+              thinking_level: "minimal",
+              max_output_tokens: 4096,
+            },
+            response_format: {
+              type: "text",
+              mime_type: "application/json",
+              schema,
+            },
+          }),
+          API_TIMEOUT_MS,
+          `Gemini API (${currentModel})`
+        );
 
-      console.log(
-        `[summarizer] Gemini responded in ${((Date.now() - t0) / 1000).toFixed(1)}s (model=${currentModel})`
-      );
+        console.log(
+          `[summarizer] Gemini responded in ${((Date.now() - t0) / 1000).toFixed(1)}s (model=${currentModel})`
+        );
 
-      if (!interaction.output_text) {
-        throw new Error("Gemini returned empty output_text");
+        if (!interaction.output_text) {
+          throw new Error("Gemini returned empty output_text");
+        }
+        return { parsed: JSON.parse(interaction.output_text), modelUsed: currentModel };
+      } catch (err) {
+        lastError = err;
+        console.warn(
+          `[summarizer] Attempt ${attempt}/2 with ${currentModel} failed: ${err.message}`
+        );
+        if (attempt === 1 && isTransientGeminiError(err)) {
+          await new Promise((r) => setTimeout(r, 1500));
+          continue;
+        }
+        break;
       }
-      return { parsed: JSON.parse(interaction.output_text), modelUsed: currentModel };
-    } catch (err) {
-      lastError = err;
-      console.warn(`[summarizer] Attempt with ${currentModel} failed: ${err.message}`);
     }
   }
 
@@ -568,7 +599,7 @@ export async function summarizeWithGemini(candidates, config, locale) {
       providers,
       systemInstruction,
       userPrompt,
-      schema: buildDigestSchema(locale),
+      schema: buildDigestSchema(locale, maxTotal),
     });
 
     const seenIds = new Set();
@@ -633,6 +664,15 @@ export async function summarizeWithGemini(candidates, config, locale) {
       highlightIds,
       maxTotal
     );
+
+    if (locale.code !== "en") {
+      const asciiOnlyTitles = cappedItems.filter(
+        (i) => !/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(i.title || "")
+      ).length;
+      console.log(
+        `[summarizer] Quality: items=${cappedItems.length}, highlights=${verifiedHighlights.length}, asciiOnlyTitles=${asciiOnlyTitles}`
+      );
+    }
 
     return {
       mode: "ai",
