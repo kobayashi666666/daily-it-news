@@ -4,168 +4,152 @@
     <title>Daily IT News — グローバル IT・テクノロジー デイリーダイジェスト</title>
     <link>https://kobayashi666666.github.io/daily-it-news/</link>
     <atom:link href="https://kobayashi666666.github.io/daily-it-news/feed.xml" rel="self" type="application/rss+xml" />
-    <description>本日のIT業界およびテックニュースでは、生成AIにおけるセキュリティ対策の強化や、各プラットフォームでの脆弱性発覚が主要なトピックとなっています。また、オープンソースやLinuxカーネルの最新動向、日本国内でのクラウド・AI活用に関するニュースも多数報じられています。</description>
+    <description>本日はAI分野における大規模なモデルコード流出やセキュリティインシデント、インフラストラクチャにおけるカーネルレベルの脆弱性対応など、システムアーキテクトや開発者が直ちに把握すべき重要ニュースが多数報じられています。各プラットフォームのアップデートやAIエージェントの動向にも注意が必要です。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 29 Dec 2026 02:29:47 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:47:17 GMT</lastBuildDate>
     <item>
-      <title>[Google DeepMind] Gemini向けの専用暗号解読セーフガード</title>
-      <link>https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/</link>
-      <guid isPermaLink="true">https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/</guid>
-      <pubDate>Sun, 27 Dec 2026 14:50:31 GMT</pubDate>
+      <title>[ITmedia AI+] Googleにサイバー攻撃 主力AIモデル「Gemini 4」2種のコードが流出</title>
+      <link>https://www.itmedia.co.jp/news/article/2612/30/2000004477/</link>
+      <guid isPermaLink="true">https://www.itmedia.co.jp/news/article/2612/30/2000004477/</guid>
+      <pubDate>Tue, 29 Dec 2026 22:29:31 GMT</pubDate>
       <category>ai</category>
-      <description>Google DeepMindは、Geminiが広く使われている暗号スキームの突破に悪用されるのを防ぐためのセーフガード機能を導入しました。</description>
+      <description>Googleは、サイバー攻撃によって主力AIモデル「Gemini 4 Hydrogen」と「Gemini 4 Carbon」のコードが流出したと発表した。12月24〜25日に従業員の認証情報に関わる脆弱性を突かれ、独立したテスト環境に侵入されたという。</description>
     </item>
     <item>
-      <title>[The Hacker News] Google、OpenAIやAnthropicに続きGeminiでの暗号解読利用を禁止へ</title>
-      <link>https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html</link>
-      <guid isPermaLink="true">https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html</guid>
-      <pubDate>Mon, 28 Dec 2026 15:47:05 GMT</pubDate>
-      <category>security</category>
-      <description>Googleは、最新のGemini AIモデルにおいて、広く使用されている暗号を解読するために悪用されるのを防ぐセーフガードの展開を開始したと発表しました。</description>
+      <title>[ITmedia AI+] 【2027年の技術トレンド10選】 半導体、防衛、宇宙……日本の勝機は？ OpenAIに出資した米投資家が解説</title>
+      <link>https://www.itmedia.co.jp/business/articles/2612/30/news001.html</link>
+      <guid isPermaLink="true">https://www.itmedia.co.jp/business/articles/2612/30/news001.html</guid>
+      <pubDate>Tue, 29 Dec 2026 23:00:00 GMT</pubDate>
+      <category>ai</category>
+      <description>AIが大きな話題となった2026年を経て、2027年に注目されるテクノロジーについてOpenAIやSpaceXに出資してきた米投資家が10のキーワードで解説している。</description>
     </item>
     <item>
-      <title>[AWS What&apos;s New] AWS IoT Coreがカスタムドメイン向けにP-384サーバー証明書をサポート</title>
-      <link>https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iot-core-p384-custom-domain/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iot-core-p384-custom-domain/</guid>
-      <pubDate>Mon, 28 Dec 2026 18:31:00 GMT</pubDate>
+      <title>[AWS What&apos;s New] Amazon RDS Blue/Green Deploymentsが最小限のダウンタイムでのデータベース暗号化変更をサポート</title>
+      <link>https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes/</guid>
+      <pubDate>Tue, 29 Dec 2026 17:00:13 GMT</pubDate>
       <category>cloud</category>
-      <description>AWS IoT Coreは、カスタムドメインにおいて楕円曲線暗号（ECDSA）P-384キーを使用したサーバー証明書のサポートを開始しました。</description>
+      <description>Amazon RDSのBlue/Greenデプロイメント機能が拡張され、グリーン環境を異なるAWS KMSキーで暗号化して切り替えられるようになった。</description>
     </item>
     <item>
-      <title>[Phoronix] Linux 7.5向けのUSB4STREAMの改善と、LLMボットによる「ガジェットドライバの混乱」への言及</title>
-      <link>https://www.phoronix.com/news/Linux-7.5-USB</link>
-      <guid isPermaLink="true">https://www.phoronix.com/news/Linux-7.5-USB</guid>
-      <pubDate>Tue, 29 Dec 2026 01:47:58 GMT</pubDate>
-      <category>infra</category>
-      <description>Linux 7.5の開発に向けたUSBおよびThunderboltのアップデートが提出され、ガジェットドライバの整理やUSB4STREAMの改善が進められています。</description>
-    </item>
-    <item>
-      <title>[GitHub Trending] opendatalab/MinerU</title>
-      <link>https://github.com/opendatalab/MinerU</link>
-      <guid isPermaLink="true">https://github.com/opendatalab/MinerU</guid>
-      <pubDate>Tue, 29 Dec 2026 02:29:25 GMT</pubDate>
-      <category>dev</category>
-      <description>PDFやOfficeドキュメントなどの複雑な文書を、Agenticワークフロー向けのLLMレディなMarkdownやJSONに変換するオープンソースツールです。</description>
-    </item>
-    <item>
-      <title>[TechCrunch] OpenAIが自社のロードマップを実現したとき：2027年のAI創業者に向けた5つの教訓</title>
-      <link>https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/</link>
-      <guid isPermaLink="true">https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/</guid>
-      <pubDate>Mon, 28 Dec 2026 20:33:01 GMT</pubDate>
-      <category>bigtech</category>
-      <description>OpenAIやAnthropicが新たな市場に進出する中、ベンチャーキャピタリストとテック系エグゼクティブが、AIスタートアップが競争力を維持するための5つの教訓を共有しています。</description>
-    </item>
-    <item>
-      <title>[AWS What&apos;s New] AWS QuickがAWS GovCloud（米国西部）でFlows自動化、リサーチ、アップグレード版エージェント、新しいウェブ体験を提供開始</title>
-      <link>https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west/</guid>
-      <pubDate>Mon, 28 Dec 2026 15:00:00 GMT</pubDate>
+      <title>[AWS What&apos;s New] Amazon Connect Customerが個別のエージェントに対する通話後処理の無効化をサポート</title>
+      <link>https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-disable-acw/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-disable-acw/</guid>
+      <pubDate>Tue, 29 Dec 2026 18:00:00 GMT</pubDate>
       <category>cloud</category>
-      <description>AWS GovCloudのリージョンにおいて、AWS QuickのFlows自動化やリサーチ機能、アップグレードされたチャットエージェントが利用可能になりました。</description>
+      <description>コンタクトセンターの管理者が特定のエージェントの通話後処理（ACW）を無効化できるようになり、対応終了後すぐに次の顧客対応へ移行可能になった。</description>
     </item>
     <item>
-      <title>[Phoronix] 低難度の課題を使い果たし、不透明なLinuxステージングエリアの未来</title>
-      <link>https://www.phoronix.com/news/Linux-7.5-Staging</link>
-      <guid isPermaLink="true">https://www.phoronix.com/news/Linux-7.5-Staging</guid>
-      <pubDate>Mon, 28 Dec 2026 20:15:06 GMT</pubDate>
+      <title>[Kubernetes Blog] Kubernetes v1.38：アロケーション削減によるAPIサーバーの書き込みスループット向上</title>
+      <link>https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/</link>
+      <guid isPermaLink="true">https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/</guid>
+      <pubDate>Tue, 29 Dec 2026 18:30:00 GMT</pubDate>
       <category>infra</category>
-      <description>Linuxカーネルのdrivers/staging/ディレクトリにおいて、整理・リファクタリングされるドライバの今後の方向性や課題について議論されています。</description>
+      <description>大規模Kubernetesクラスターのパフォーマンス最適化の一環として、APIサーバーにおけるメモリ割り当ての効率化が行われ、書き込みスループットの大幅な向上が実現された。</description>
     </item>
     <item>
-      <title>[BleepingComputer] Anthropic、プライバシー批判を受けてClaudeアプリからシステムスキャナー機能を削除</title>
-      <link>https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/</link>
-      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/</guid>
-      <pubDate>Mon, 28 Dec 2026 15:23:54 GMT</pubDate>
+      <title>[Phoronix] Linux 7.5向けNTFS3ドライバーの修正と新しい改善点</title>
+      <link>https://www.phoronix.com/news/Linux-7.5-NTFS3</link>
+      <guid isPermaLink="true">https://www.phoronix.com/news/Linux-7.5-NTFS3</guid>
+      <pubDate>Tue, 29 Dec 2026 13:13:40 GMT</pubDate>
+      <category>infra</category>
+      <description>次期Linuxカーネルに向け、現代的なNTFSカーネルドライバーの読み書き機能に関する複数の修正とパフォーマンス改善がマージされた。</description>
+    </item>
+    <item>
+      <title>[Phoronix] -O3、PGO、LTO最適化により最大54%の高速化を達成したUrプロジェクト</title>
+      <link>https://www.phoronix.com/news/Ur-Project-PGO-LTO</link>
+      <guid isPermaLink="true">https://www.phoronix.com/news/Ur-Project-PGO-LTO</guid>
+      <pubDate>Tue, 29 Dec 2026 11:22:19 GMT</pubDate>
+      <category>infra</category>
+      <description>元Intel Clear Linuxのアーキテクトが主導する新しいLinuxディストリビューションおよび汎用OS「Sandcastle」の取り組みにおいて、高度な最適化による大幅な性能向上が報告されている。</description>
+    </item>
+    <item>
+      <title>[BleepingComputer] ByteDance製AIエージェントの重大なRCE脆弱性が攻撃に悪用される</title>
+      <link>https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/</link>
+      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/</guid>
+      <pubDate>Tue, 29 Dec 2026 19:17:32 GMT</pubDate>
       <category>security</category>
-      <description>Anthropicは、WindowsおよびmacOS版Claudeデスクトップアプリから、研究者によって発見された「Umber Finch」と呼ばれるデバイスフィンガープリンティング機能を無効化しました。</description>
+      <description>ByteDanceのオープンソースAIエージェントプロジェクト「UI-TARS」に発見された重大な脆弱性（CVE-2026-81735）について、認証なしでコマンドが実行される攻撃への悪用が確認されている。</description>
     </item>
     <item>
-      <title>[GitHub Trending] thisnick/agent-wechat</title>
-      <link>https://github.com/thisnick/agent-wechat</link>
-      <guid isPermaLink="true">https://github.com/thisnick/agent-wechat</guid>
-      <pubDate>Tue, 29 Dec 2026 02:29:25 GMT</pubDate>
+      <title>[The Hacker News] 新たな「BunkerBuster」Linuxカーネルの欠陥により、IPv6ファイアウォールルールによってブロックされたサービスへの到達が可能に</title>
+      <link>https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html</guid>
+      <pubDate>Tue, 29 Dec 2026 12:46:39 GMT</pubDate>
+      <category>security</category>
+      <description>Ikotas Labsの研究者により、パブリックIPv6インターネットからのトラフィックが、サーバー自身のファイアウォールでブロックされているはずのSSHサービス等に到達してしまうLinuxカーネルの脆弱性が発見された。</description>
+    </item>
+    <item>
+      <title>[The Hacker News] Anthropic、隠しClaudeデスクトップフィンガープリンティングモジュールを削除し、類似のAndroidおよびiOSコードも無効化</title>
+      <link>https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html</guid>
+      <pubDate>Tue, 29 Dec 2026 16:11:45 GMT</pubDate>
+      <category>security</category>
+      <description>Anthropicは、Claudeのデスクトップアプリにひそかに組み込まれていた「侵入的なモジュール」を削除し、モバイルアプリ側でも同様のコードを排除する方針を発表した。</description>
+    </item>
+    <item>
+      <title>[Hacker News (Top)] ConfusedTCP：デフォルト設定におけるLinuxリモートカーネルメモリ破壊の危険性</title>
+      <link>https://www.openwall.com/lists/oss-security/2026/12/29/9</link>
+      <guid isPermaLink="true">https://www.openwall.com/lists/oss-security/2026/12/29/9</guid>
+      <pubDate>Tue, 29 Dec 2026 20:17:47 GMT</pubDate>
       <category>dev</category>
-      <description>デスクトップ、CLI、API、AIエージェント向けに設計されたオープンソースの微信（WeChat）クライアント代替プロジェクトです。</description>
+      <description>Linuxのデフォルト設定においてリモートからのカーネルメモリ破損を引き起こす可能性のある脆弱性「ConfusedTCP」に関する情報がセキュリティメーリングリストに公開された。</description>
     </item>
     <item>
-      <title>[LWN.net] Linux man-pagesの保守活動が一時停止へ</title>
-      <link>https://lwn.net/Articles/1116771/</link>
-      <guid isPermaLink="true">https://lwn.net/Articles/1116771/</guid>
-      <pubDate>Mon, 28 Dec 2026 20:09:02 GMT</pubDate>
-      <category>infra</category>
-      <description>Linuxのman-pagesメンテナーであるアレハンドロ・コロマール氏が、支援の枯渇により作業の継続が困難であることを表明しました。</description>
-    </item>
-    <item>
-      <title>[Hacker News (Top)] Claudeデスクトップの隠しデバイスチェックが自身のコンピュータで実行されたかを確認する方法</title>
-      <link>https://github.com/LayoutXML/Umber-Finch-check</link>
-      <guid isPermaLink="true">https://github.com/LayoutXML/Umber-Finch-check</guid>
-      <pubDate>Mon, 28 Dec 2026 20:36:56 GMT</pubDate>
+      <title>[GitHub Trending] Render Anything Engine（shinyobjectz/raea）</title>
+      <link>https://github.com/shinyobjectz/raea</link>
+      <guid isPermaLink="true">https://github.com/shinyobjectz/raea</guid>
+      <pubDate>Wed, 30 Dec 2026 00:47:06 GMT</pubDate>
       <category>dev</category>
-      <description>Claudeデスクトップ版に含まれていた隠しデバイス検査機能の実行状況を検出するためのオープンソースのチェックツールが注目を集めています。</description>
+      <description>AIに指示して動画やモーショングラフィックス、3D、ゲームをReactおよびTypeScriptとしてレンダリングするRust製エンジン。自分のGPU上で動作する。</description>
     </item>
     <item>
-      <title>[Phoronix] Aurora Silicon搭載のApple M6におけるLinuxパフォーマンスはmacOSに匹敵</title>
-      <link>https://www.phoronix.com/review/apple-m6-macos-linux</link>
-      <guid isPermaLink="true">https://www.phoronix.com/review/apple-m6-macos-linux</guid>
-      <pubDate>Mon, 28 Dec 2026 16:51:43 GMT</pubDate>
-      <category>infra</category>
-      <description>Apple M1からM6までをカバーするAurora Silicon Betaがリリースされ、Linux環境でのパフォーマンスや互換性に関する検証が行われています。</description>
+      <title>[GitHub Trending] RAGFlow（infiniflow/ragflow）</title>
+      <link>https://github.com/infiniflow/ragflow</link>
+      <guid isPermaLink="true">https://github.com/infiniflow/ragflow</guid>
+      <pubDate>Wed, 30 Dec 2026 00:47:06 GMT</pubDate>
+      <category>dev</category>
+      <description>RAG（検索拡張生成）エンジンからコンテキスト基盤へと発展した、エージェントネイティブなデータベース兼RAGフレームワーク。</description>
     </item>
     <item>
-      <title>[ITmedia AI+] 「Tenstorrent製チップを世界で最も多く保有」なぜ創業2年半の日本企業がAI半導体を大量確保できたのか</title>
-      <link>https://www.itmedia.co.jp/business/articles/2612/29/news014.html</link>
-      <guid isPermaLink="true">https://www.itmedia.co.jp/business/articles/2612/29/news014.html</guid>
-      <pubDate>Mon, 28 Dec 2026 23:00:00 GMT</pubDate>
-      <category>ai</category>
-      <description>2024年に創業した日本発のAI企業が、Tenstorrent製のAI半導体を世界最多水準で確保できた背景とその戦略について報じています。</description>
+      <title>[Zenn] オープンウェイトモデルはClaudeの代わりになるか：QwenとMuseを動かし、50問で比べた</title>
+      <link>https://zenn.dev/mediiiiium/articles/open-weights-vs-claude-50-questions</link>
+      <guid isPermaLink="true">https://zenn.dev/mediiiiium/articles/open-weights-vs-claude-50-questions</guid>
+      <pubDate>Tue, 29 Dec 2026 07:03:41 GMT</pubDate>
+      <category>dev</category>
+      <description>手元で動かせるオープンウェイトモデルが、米国のフロンティアモデルと同等に実用で使えるかを検証したレポート。実際の50問のテストを通じてその実感を比較している。</description>
     </item>
     <item>
-      <title>[Impress Watch] マイナポータル、年末年始は計画停止で1月4日朝まで</title>
-      <link>https://www.watch.impress.co.jp/docs/news/2168695.html</link>
-      <guid isPermaLink="true">https://www.watch.impress.co.jp/docs/news/2168695.html</guid>
-      <pubDate>Tue, 29 Dec 2026 01:37:25 GMT</pubDate>
+      <title>[Impress Watch] Claudeデスクトップアプリ、同意を得ずにシステム情報収集 批判受け削除</title>
+      <link>https://www.watch.impress.co.jp/docs/news/2168731.html</link>
+      <guid isPermaLink="true">https://www.watch.impress.co.jp/docs/news/2168731.html</guid>
+      <pubDate>Tue, 29 Dec 2026 09:47:37 GMT</pubDate>
       <category>bigtech</category>
-      <description>デジタル庁は年末年始のメンテナンスに伴い、マイナポータルおよび関連サービスを12月29日午前0時頃から2027年1月4日午前8時30分頃まで計画停止します。</description>
+      <description>Anthropicは、Claude Desktopアプリで不正利用対策のテストとして事前説明なくユーザーの端末情報を収集していたことについて謝罪し、テスト終了とデータ削除を発表した。</description>
     </item>
     <item>
-      <title>[ITmedia AI+] 2026年、読者が気になったのはAIの「効果」と「置き場所」：ITmedia AI＋のヒット記事で振り返る</title>
-      <link>https://www.itmedia.co.jp/aiplus/article/2612/29/2000004430/</link>
-      <guid isPermaLink="true">https://www.itmedia.co.jp/aiplus/article/2612/29/2000004430/</guid>
-      <pubDate>Mon, 28 Dec 2026 23:00:00 GMT</pubDate>
+      <title>[ITmedia NEWS] AIに200万円渡してネットショップを1年運営させてみた──Alibabaの研究者らがシミュレーション 資産14倍の例も</title>
+      <link>https://www.itmedia.co.jp/news/article/2612/29/2000004459/</link>
+      <guid isPermaLink="true">https://www.itmedia.co.jp/news/article/2612/29/2000004459/</guid>
+      <pubDate>Tue, 29 Dec 2026 03:00:00 GMT</pubDate>
+      <category>bigtech</category>
+      <description>AlibabaのQwenチームらの研究グループが、AIモデルに1年間のネットショップ経営を長期的に任せてそのビジネス運用能力を検証した論文を発表し、注目を集めている。</description>
+    </item>
+    <item>
+      <title>[ITmedia AI+] ロボットが“空気”を読む!? 富士通が描く「空間を理解するフィジカルAI」の正体</title>
+      <link>https://www.itmedia.co.jp/business/articles/2612/30/news007.html</link>
+      <guid isPermaLink="true">https://www.itmedia.co.jp/business/articles/2612/30/news007.html</guid>
+      <pubDate>Tue, 29 Dec 2026 23:00:00 GMT</pubDate>
       <category>ai</category>
-      <description>2026年のAIメディアにおけるアクセス動向から、AIの具体的なビジネス効果や導入環境に関する関心の高まりを振り返っています。</description>
+      <description>現実世界でロボットや車両などを動かす「フィジカルAI」への関心が高まっている。富士通が描く、ロボットが人に応じて振る舞う技術の展望と直面する課題について解説している。</description>
     </item>
     <item>
-      <title>[Google Cloud Blog] Google Intelligent Endpointsチャンピオンおよびパートナーの表彰</title>
-      <link>https://cloud.google.com/blog/products/chrome-enterprise/celebrating-our-google-intelligent-endpoints-champions-and-partners/</link>
-      <guid isPermaLink="true">https://cloud.google.com/blog/products/chrome-enterprise/celebrating-our-google-intelligent-endpoints-champions-and-partners/</guid>
-      <pubDate>Mon, 28 Dec 2026 08:00:00 GMT</pubDate>
+      <title>[AWS What&apos;s New] Amazon EC2の許可済みAMI機能で組織およびOUのサポートを追加</title>
+      <link>https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org/</guid>
+      <pubDate>Tue, 29 Dec 2026 19:50:00 GMT</pubDate>
       <category>cloud</category>
-      <description>Google Intelligent Endpointsを活用して、規制の厳しい業界での機密データ保護や近代的な働き方の再定義をリードする組織やパートナーが紹介されています。</description>
-    </item>
-    <item>
-      <title>[BleepingComputer] 日本、マイナンバーポータルの不正アクセス発生を受けて一部オンラインサービスを一時停止</title>
-      <link>https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/</link>
-      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/</guid>
-      <pubDate>Mon, 28 Dec 2026 22:51:08 GMT</pubDate>
-      <category>security</category>
-      <description>デジタル庁は、政府系アプリケーションシステムへの不正アクセスにより最大30万人のデータが露出した可能性があるセキュリティインシデントを公表しました。</description>
-    </item>
-    <item>
-      <title>[Impress Watch] パーソナルAIの到来と13年ぶりのGTA【私の2026】</title>
-      <link>https://www.watch.impress.co.jp/docs/topic/2168502.html</link>
-      <guid isPermaLink="true">https://www.watch.impress.co.jp/docs/topic/2168502.html</guid>
-      <pubDate>Tue, 29 Dec 2026 01:00:00 GMT</pubDate>
-      <category>bigtech</category>
-      <description>編集部員が2026年に実際に利用して気に入ったモノやサービスを紹介し、効率化だけでなく趣味や日常の相談相手となったパーソナルAIの普及を振り返ります。</description>
-    </item>
-    <item>
-      <title>[ITmedia AI+] 中堅・中小のAIエージェント活用、課題は「どう使うか」よりも「利用者が限られること」：1300社調査で判明</title>
-      <link>https://www.itmedia.co.jp/enterprise/articles/2612/29/news008.html</link>
-      <guid isPermaLink="true">https://www.itmedia.co.jp/enterprise/articles/2612/29/news008.html</guid>
-      <pubDate>Mon, 28 Dec 2026 23:00:00 GMT</pubDate>
-      <category>ai</category>
-      <description>1300社を対象とした調査により、中堅・中小企業におけるAIエージェントの全社展開や利用者の拡大が共通の課題となっていることが判明しました。</description>
+      <description>Amazon EC2において、組織のパスをAmazon Machine Image（AMI）に付与し、組織全体や特定の組織単位（OU）からのAMIをホワイトリストに登録して利用できるよう改善された。</description>
     </item>
   </channel>
 </rss>

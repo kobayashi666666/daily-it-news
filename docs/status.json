@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-29T02:29:47.333Z",
-  "dateSlug": "2026-12-29",
+  "updatedAt": "2026-12-30T00:47:17.125Z",
+  "dateSlug": "2026-12-30",
   "totalFeeds": 31,
   "healthyFeeds": 31,
   "failingFeeds": 0,
@@ -13,8 +13,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 424,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
+      "lastDurationMs": 52,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
       "lastError": null
     },
     {
@@ -25,8 +25,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 2283,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
+      "lastDurationMs": 439,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
       "lastError": null
     },
     {
@@ -37,8 +37,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 154,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
+      "lastDurationMs": 69,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
       "lastError": null
     },
     {
@@ -49,8 +49,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 722,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
+      "lastDurationMs": 636,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
       "lastError": null
     },
     {
@@ -61,20 +61,20 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 1293,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
+      "lastDurationMs": 489,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
       "lastError": null
     },
     {
-      "name": "ITmedia NEWS",
-      "category": "bigtech",
-      "region": "Japan",
+      "name": "LWN.net",
+      "category": "infra",
+      "region": "Global",
       "healthy": true,
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 141,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
+      "lastDurationMs": 277,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
       "lastError": null
     },
     {
@@ -85,8 +85,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 117,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
+      "lastDurationMs": 156,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
       "lastError": null
     },
     {
@@ -97,8 +97,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 549,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
+      "lastDurationMs": 279,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
       "lastError": null
     },
     {
@@ -109,8 +109,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 100,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
+      "lastDurationMs": 86,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
       "lastError": null
     },
     {
@@ -121,8 +121,20 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 608,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
+      "lastDurationMs": 359,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastError": null
+    },
+    {
+      "name": "The Verge AI",
+      "category": "ai",
+      "region": "Global",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 6,
+      "lastDurationMs": 51,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
       "lastError": null
     },
     {
@@ -133,44 +145,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 189,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
-      "lastError": null
-    },
-    {
-      "name": "LWN.net",
-      "category": "infra",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 4,
-      "lastDurationMs": 281,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
-      "lastError": null
-    },
-    {
-      "name": "The Verge AI",
-      "category": "ai",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 4,
-      "lastDurationMs": 232,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
-      "lastError": null
-    },
-    {
-      "name": "Google Cloud Blog",
-      "category": "cloud",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 3,
-      "lastDurationMs": 1313,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
+      "lastDurationMs": 132,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
       "lastError": null
     },
     {
@@ -180,9 +156,45 @@
       "healthy": true,
       "consecutiveFailures": 0,
       "uptimePct": 100,
+      "lastFetchedCount": 5,
+      "lastDurationMs": 182,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastError": null
+    },
+    {
+      "name": "ITmedia NEWS",
+      "category": "bigtech",
+      "region": "Japan",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 4,
+      "lastDurationMs": 108,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastError": null
+    },
+    {
+      "name": "GitHub Blog",
+      "category": "dev",
+      "region": "Global",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
       "lastFetchedCount": 2,
-      "lastDurationMs": 320,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
+      "lastDurationMs": 222,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastError": null
+    },
+    {
+      "name": "Google Cloud Blog",
+      "category": "cloud",
+      "region": "Global",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 2,
+      "lastDurationMs": 1338,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
       "lastError": null
     },
     {
@@ -193,8 +205,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 1,
-      "lastDurationMs": 138,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
+      "lastDurationMs": 72,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
       "lastError": null
     },
     {
@@ -205,44 +217,44 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 1,
-      "lastDurationMs": 323,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
+      "lastDurationMs": 162,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
       "lastError": null
     },
     {
-      "name": "GitHub Blog",
-      "category": "dev",
+      "name": "Krebs on Security",
+      "category": "security",
       "region": "Global",
       "healthy": true,
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 1,
-      "lastDurationMs": 353,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
+      "lastDurationMs": 110,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
       "lastError": null
     },
     {
-      "name": "Google DeepMind",
+      "name": "Kubernetes Blog",
+      "category": "infra",
+      "region": "Global",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 1,
+      "lastDurationMs": 274,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastError": null
+    },
+    {
+      "name": "Simon Willison's Weblog",
       "category": "ai",
       "region": "Global",
       "healthy": true,
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 1,
-      "lastDurationMs": 253,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
-      "lastError": null
-    },
-    {
-      "name": "InfoQ Japan",
-      "category": "infra",
-      "region": "Japan",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 1,
-      "lastDurationMs": 578,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
+      "lastDurationMs": 177,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
       "lastError": null
     },
     {
@@ -253,8 +265,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 344,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
+      "lastDurationMs": 217,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
       "lastError": null
     },
     {
@@ -265,8 +277,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 82,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
+      "lastDurationMs": 95,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
       "lastError": null
     },
     {
@@ -277,8 +289,20 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 191,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
+      "lastDurationMs": 107,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastError": null
+    },
+    {
+      "name": "Google DeepMind",
+      "category": "ai",
+      "region": "Global",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 0,
+      "lastDurationMs": 270,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
       "lastError": null
     },
     {
@@ -289,8 +313,20 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 172,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
+      "lastDurationMs": 170,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastError": null
+    },
+    {
+      "name": "InfoQ Japan",
+      "category": "infra",
+      "region": "Japan",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 0,
+      "lastDurationMs": 78,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
       "lastError": null
     },
     {
@@ -301,32 +337,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 989,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
-      "lastError": null
-    },
-    {
-      "name": "Krebs on Security",
-      "category": "security",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 0,
-      "lastDurationMs": 563,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
-      "lastError": null
-    },
-    {
-      "name": "Kubernetes Blog",
-      "category": "infra",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 0,
-      "lastDurationMs": 591,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
+      "lastDurationMs": 666,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
       "lastError": null
     },
     {
@@ -337,8 +349,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 164,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
+      "lastDurationMs": 159,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
       "lastError": null
     },
     {
@@ -349,8 +361,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 299,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
+      "lastDurationMs": 285,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
       "lastError": null
     },
     {
@@ -361,20 +373,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 606,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
-      "lastError": null
-    },
-    {
-      "name": "Simon Willison's Weblog",
-      "category": "ai",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 0,
-      "lastDurationMs": 217,
-      "lastCheckedAt": "2026-12-29T02:29:30.041Z",
+      "lastDurationMs": 120,
+      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
       "lastError": null
     }
   ]
