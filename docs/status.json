@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T00:47:17.125Z",
-  "dateSlug": "2026-12-30",
+  "updatedAt": "2026-12-31T00:30:17.464Z",
+  "dateSlug": "2026-12-31",
   "totalFeeds": 31,
   "healthyFeeds": 31,
   "failingFeeds": 0,
@@ -13,8 +13,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 52,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 113,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
@@ -25,8 +25,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 439,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 586,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
@@ -37,20 +37,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 69,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
-      "lastError": null
-    },
-    {
-      "name": "Impress Watch",
-      "category": "bigtech",
-      "region": "Japan",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 6,
-      "lastDurationMs": 636,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 217,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
@@ -61,20 +49,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 489,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
-      "lastError": null
-    },
-    {
-      "name": "LWN.net",
-      "category": "infra",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 6,
-      "lastDurationMs": 277,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 528,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
@@ -85,8 +61,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 156,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 77,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
@@ -97,8 +73,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 279,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 503,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
@@ -109,8 +85,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 86,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 188,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
@@ -121,8 +97,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 359,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 289,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
@@ -133,8 +109,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 51,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 56,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
@@ -145,20 +121,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 6,
-      "lastDurationMs": 132,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
-      "lastError": null
-    },
-    {
-      "name": "AWS What's New",
-      "category": "cloud",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 5,
-      "lastDurationMs": 182,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 121,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
@@ -168,9 +132,57 @@
       "healthy": true,
       "consecutiveFailures": 0,
       "uptimePct": 100,
+      "lastFetchedCount": 5,
+      "lastDurationMs": 115,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
+      "lastError": null
+    },
+    {
+      "name": "LWN.net",
+      "category": "infra",
+      "region": "Global",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 5,
+      "lastDurationMs": 284,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
+      "lastError": null
+    },
+    {
+      "name": "AWS What's New",
+      "category": "cloud",
+      "region": "Global",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
       "lastFetchedCount": 4,
-      "lastDurationMs": 108,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 222,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
+      "lastError": null
+    },
+    {
+      "name": "Impress Watch",
+      "category": "bigtech",
+      "region": "Japan",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 4,
+      "lastDurationMs": 648,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
+      "lastError": null
+    },
+    {
+      "name": "Simon Willison's Weblog",
+      "category": "ai",
+      "region": "Global",
+      "healthy": true,
+      "consecutiveFailures": 0,
+      "uptimePct": 100,
+      "lastFetchedCount": 4,
+      "lastDurationMs": 278,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
@@ -181,8 +193,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 2,
-      "lastDurationMs": 222,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 364,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
@@ -193,20 +205,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 2,
-      "lastDurationMs": 1338,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
-      "lastError": null
-    },
-    {
-      "name": "Ars Technica",
-      "category": "bigtech",
-      "region": "Global",
-      "healthy": true,
-      "consecutiveFailures": 0,
-      "uptimePct": 100,
-      "lastFetchedCount": 1,
-      "lastDurationMs": 72,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 1560,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
@@ -217,8 +217,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 1,
-      "lastDurationMs": 162,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 195,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
@@ -229,8 +229,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 1,
-      "lastDurationMs": 110,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 124,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
@@ -241,20 +241,20 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 1,
-      "lastDurationMs": 274,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 203,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
-      "name": "Simon Willison's Weblog",
-      "category": "ai",
+      "name": "Ars Technica",
+      "category": "bigtech",
       "region": "Global",
       "healthy": true,
       "consecutiveFailures": 0,
       "uptimePct": 100,
-      "lastFetchedCount": 1,
-      "lastDurationMs": 177,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastFetchedCount": 0,
+      "lastDurationMs": 184,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
@@ -265,8 +265,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 217,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 236,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
@@ -277,8 +277,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 95,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 83,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
@@ -289,8 +289,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 107,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 125,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
@@ -301,8 +301,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 270,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 274,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
@@ -313,8 +313,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 170,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 253,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
@@ -325,8 +325,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 78,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 253,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
@@ -337,8 +337,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 666,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 926,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
@@ -349,8 +349,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 159,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 191,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
@@ -361,8 +361,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 285,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 174,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     },
     {
@@ -373,8 +373,8 @@
       "consecutiveFailures": 0,
       "uptimePct": 100,
       "lastFetchedCount": 0,
-      "lastDurationMs": 120,
-      "lastCheckedAt": "2026-12-30T00:47:09.680Z",
+      "lastDurationMs": 212,
+      "lastCheckedAt": "2026-12-31T00:30:00.116Z",
       "lastError": null
     }
   ]
