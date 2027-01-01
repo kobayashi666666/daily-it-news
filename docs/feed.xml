@@ -4,184 +4,176 @@
     <title>Daily IT News — グローバル IT・テクノロジー デイリーダイジェスト</title>
     <link>https://kobayashi666666.github.io/daily-it-news/</link>
     <atom:link href="https://kobayashi666666.github.io/daily-it-news/feed.xml" rel="self" type="application/rss+xml" />
-    <description>本日のテック業界では、GoogleのGeminiモデルに関するコード流出インシデントや、Linuxのglibcに潜む長期的な脆弱性の発覚など、セキュリティとインフラストラクチャに関わる重大なニュースが相次いでいます。また、クラウド環境での認証管理の強化やAI推論の高速化手法など、実務に直結する技術動向も注目を集めています。</description>
+    <description>本日のITおよびテクノロジー業界では、AIモデルのセキュリティインシデントやLLMを活用したオープンソース開発の進化、さらにはインフラストラクチャにおける重要なアップデートが注目を集めています。特にサイバーセキュリティ対策やクラウド・コンテナ基盤の最新動向は、エンジニアにとって実務上見逃せないトピックとなっています。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 31 Dec 2026 00:30:17 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 00:46:50 GMT</lastBuildDate>
     <item>
-      <title>[The Verge AI] GoogleのGeminiのコード侵害についてFBIが調査を開始</title>
-      <link>https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi</link>
-      <guid isPermaLink="true">https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi</guid>
-      <pubDate>Wed, 30 Dec 2026 14:28:47 GMT</pubDate>
+      <title>[Simon Willison&apos;s Weblog] WebAssemblyにコンパイルされた本物のLinuxカーネル「unkernel」</title>
+      <link>https://simonwillison.net/2026/Dec/31/unkernel/</link>
+      <guid isPermaLink="true">https://simonwillison.net/2026/Dec/31/unkernel/</guid>
+      <pubDate>Thu, 31 Dec 2026 23:47:39 GMT</pubDate>
       <category>ai</category>
-      <description>Googleで発生したサイバー攻撃により、最近リリースされた2つのGemini AIモデルのコードが窃取された件について、FBIが調査を行っていることが報じられました。独立したクラウドテスト環境への不正侵入が原因とされています。</description>
+      <description>著名なオープンソース開発者であるPooya Parsa氏によって手がけられた「unkernel」は、WebAssembly上で動作するようにコンパイルされた実際のLinuxカーネルです。Wasm環境におけるOSレベルの実行可能性を示す興味深いプロジェクトとなっています。</description>
     </item>
     <item>
-      <title>[Simon Willison&apos;s Weblog] ヘレン・トナーの発言の引用</title>
-      <link>https://simonwillison.net/2026/Dec/30/helen-toner/</link>
-      <guid isPermaLink="true">https://simonwillison.net/2026/Dec/30/helen-toner/</guid>
-      <pubDate>Wed, 30 Dec 2026 12:44:22 GMT</pubDate>
-      <category>ai</category>
-      <description>Googleのモデル重みが実際に盗まれていないのであれば、直ちに明確にすべきであるという議論が展開されています。現在の発表では重みが持ち出された可能性が示唆されており、その影響が懸念されています。</description>
-    </item>
-    <item>
-      <title>[ITmedia AI+] 米Google、「Gemini 4」の2モデルでコード流出、クラウドテスト環境への不正侵入で</title>
-      <link>https://kn.itmedia.co.jp/kn/article/2612/30/2000004478/</link>
-      <guid isPermaLink="true">https://kn.itmedia.co.jp/kn/article/2612/30/2000004478/</guid>
-      <pubDate>Wed, 30 Dec 2026 00:00:20 GMT</pubDate>
-      <category>ai</category>
-      <description>米Googleは、AIモデル「Gemini 4 Hydrogen」と「Gemini 4 Carbon」に関するコードが外部に流出したことを公表しました。クラウドテスト環境への不正侵入が原因であると説明されています。</description>
-    </item>
-    <item>
-      <title>[AWS What&apos;s New] Amazon WorkSpacesがWorkSpaces Personal向けにIAMロールのサポートを開始</title>
-      <link>https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-iam-roles-personal/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-iam-roles-personal/</guid>
-      <pubDate>Tue, 29 Dec 2026 17:10:00 GMT</pubDate>
+      <title>[AWS What&apos;s New] Amazon Connect Customerが0から10までの習熟度レベルをサポート</title>
+      <link>https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-proficiency-0-to-10/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-proficiency-0-to-10/</guid>
+      <pubDate>Thu, 31 Dec 2026 19:46:00 GMT</pubDate>
       <category>cloud</category>
-      <description>Amazon WorkSpaces PersonalがAWS IAMロールをサポートし、ディレクトリ内のWorkSpaceから長期的な認証情報なしでAWSサービスへのアクセスが可能になりました。</description>
+      <description>Amazon Connectのコンタクトセンター向け習熟度ベースのルーティングにおいて、エージェントの習熟度レベル設定がこれまでの1〜5から0〜10へと拡張されました。これにより、よりきめ細やかな顧客とエージェントのマッチングが可能になります。</description>
     </item>
     <item>
-      <title>[Phoronix] スケーラビリティの修正と非4Kページサイズのハンドリングを改善した「Box64 0.4.6」がリリース</title>
-      <link>https://www.phoronix.com/news/Box64-0.4.6-Released</link>
-      <guid isPermaLink="true">https://www.phoronix.com/news/Box64-0.4.6-Released</guid>
-      <pubDate>Thu, 31 Dec 2026 00:05:06 GMT</pubDate>
+      <title>[Kubernetes Blog] Kubernetes v1.38：ノードドレンの進行状況レポート機能</title>
+      <link>https://kubernetes.io/blog/2026/12/31/kubernetes-v1-38-kubectl-drain-node-conditions/</link>
+      <guid isPermaLink="true">https://kubernetes.io/blog/2026/12/31/kubernetes-v1-38-kubectl-drain-node-conditions/</guid>
+      <pubDate>Thu, 31 Dec 2026 18:30:00 GMT</pubDate>
       <category>infra</category>
-      <description>ARM64、RISC-V 64ビット、LoongArchの各Linuxシステムで動作するユーザー空間x86_64エミュレータ「Box64」の年末リリースが行われました。</description>
+      <description>Kubernetes管理者がkubectl drainを実行した際、ノードのドレン進行状況がより詳細に可視化されるようになりました。運用時の視認性が向上し、クラスタ管理の効率化に寄与します。</description>
     </item>
     <item>
-      <title>[Phoronix] KDE Plasma WaylandライブセッションとCOSMICオプションを搭載した「EndeavourOS Triton」がリリース</title>
-      <link>https://www.phoronix.com/news/EndeavourOS-Triton</link>
-      <guid isPermaLink="true">https://www.phoronix.com/news/EndeavourOS-Triton</guid>
-      <pubDate>Wed, 30 Dec 2026 21:08:16 GMT</pubDate>
+      <title>[Phoronix] Intel Arc B580 Battlemage、Linuxでのパフォーマンスが前年比55%向上</title>
+      <link>https://www.phoronix.com/review/intel-arc-battlemage-linux-2026</link>
+      <guid isPermaLink="true">https://www.phoronix.com/review/intel-arc-battlemage-linux-2026</guid>
+      <pubDate>Thu, 31 Dec 2026 15:23:33 GMT</pubDate>
       <category>infra</category>
-      <description>Arch LinuxベースのディストリビューションであるEndeavourOSから、年末に向けた新リリース「Triton」が登場し、様々な改善や新機能が追加されました。</description>
+      <description>Mesa 26.3におけるIntelのJayコンパイラのパフォーマンス改善に伴い、Linux環境でのArc BシリーズGPUのベンチマーク性能が大幅に向上していることが報告されました。</description>
     </item>
     <item>
-      <title>[Phoronix] オープンソースのNouveauおよびNVKドライバ、2026年時点でNVIDIA公式ドライバの約60%のパフォーマンスを達成</title>
-      <link>https://www.phoronix.com/review/nvidia-nouveau-eoy2026</link>
-      <guid isPermaLink="true">https://www.phoronix.com/review/nvidia-nouveau-eoy2026</guid>
-      <pubDate>Wed, 30 Dec 2026 18:45:55 GMT</pubDate>
+      <title>[Phoronix] 脆弱性、バイブコーディング、Arch Linuxのマルウェアが彩る2026年オープンソースニュース回顧</title>
+      <link>https://www.phoronix.com/news/Top-Linux-News-2026</link>
+      <guid isPermaLink="true">https://www.phoronix.com/news/Top-Linux-News-2026</guid>
+      <pubDate>Thu, 31 Dec 2026 14:35:38 GMT</pubDate>
       <category>infra</category>
-      <description>年末恒例のベンチマークの一環として、オープンソースのNouveauグラフィックスドライバスタックと公式NVIDIA Linuxドライバスタックの比較検証結果が公開されました。</description>
+      <description>Phoronixが公開した年間回顧記事では、オープンソース界隈を賑わせたセキュリティの課題やLLMを活用した開発スタイルのトレンドが振り返られています。</description>
     </item>
     <item>
-      <title>[Phoronix] Linux 7.5で15年前のASUS製トランスタブレットのサポートを改善</title>
-      <link>https://www.phoronix.com/news/Linux-7.5-ASUS-TF-Tablets</link>
-      <guid isPermaLink="true">https://www.phoronix.com/news/Linux-7.5-ASUS-TF-Tablets</guid>
-      <pubDate>Wed, 30 Dec 2026 16:19:11 GMT</pubDate>
+      <title>[Phoronix] GoogleのFuchsia上でDebianのユーザー空間を動作させる実験的プロジェクト</title>
+      <link>https://www.phoronix.com/news/Debian-On-Fuchsia</link>
+      <guid isPermaLink="true">https://www.phoronix.com/news/Debian-On-Fuchsia</guid>
+      <pubDate>Thu, 31 Dec 2026 14:27:51 GMT</pubDate>
       <category>infra</category>
-      <description>2011〜2012年頃のAndroid向けASUS製タブレットやハイブリッド端末を使い続けているユーザー向けに、メインラインのLinux 7.5カーネルでサポートの改善が行われます。</description>
+      <description>Google製OSであるFuchsia上でDebian GNU/Linuxのユーザー空間環境を稼働させる試みが進行中で、異種OS環境における互換性の検証が進められています。</description>
     </item>
     <item>
-      <title>[BleepingComputer] 26年前から存在するLinuxのglibcの脆弱性により、ほとんどのディストリビューションでroot権限の奪取が可能に</title>
-      <link>https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/</link>
-      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/</guid>
-      <pubDate>Wed, 30 Dec 2026 12:51:52 GMT</pubDate>
+      <title>[Phoronix] Claude AIの支援により、1980年代後半のSun Microsystemsワークステーション用Linuxが復活</title>
+      <link>https://www.phoronix.com/news/Linux-Sun-3-LLM-Resurrection</link>
+      <guid isPermaLink="true">https://www.phoronix.com/news/Linux-Sun-3-LLM-Resurrection</guid>
+      <pubDate>Thu, 31 Dec 2026 11:59:23 GMT</pubDate>
+      <category>infra</category>
+      <description>保守が途絶え古くなったハードウェア向けのLinuxサポートを、Claude AIを活用することで再び動作させることに成功した事例が紹介されています。</description>
+    </item>
+    <item>
+      <title>[BleepingComputer] Anthropic、GoogleのGeminiコード流出に関連したサイバー攻撃未遂を確認</title>
+      <link>https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/</link>
+      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/</guid>
+      <pubDate>Thu, 31 Dec 2026 16:14:11 GMT</pubDate>
       <category>security</category>
-      <description>GNU C Library（glibc）における長年のローカル特権昇格の不具合により、権限を持たないローカル攻撃者が主要なLinuxディストリビューションのデフォルトインストール環境でroot権限を取得できることが判明しました。</description>
+      <description>GoogleのGeminiモデルに関連するコード盗難インシデントと同時期に、Anthropicも同様のサイバー攻撃の標的となっていたことを確認しました。幸いにも攻撃は未遂に終わっています。</description>
     </item>
     <item>
-      <title>[The Hacker News] Google Chromeの更新を装ってパスワードを盗みブラウザセッションをハイジャックする新しいmacOS用RPG Stealerが登場</title>
-      <link>https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html</link>
-      <guid isPermaLink="true">https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html</guid>
-      <pubDate>Wed, 30 Dec 2026 11:42:48 GMT</pubDate>
+      <title>[The Hacker News] Anthropicも、GoogleのGeminiコード盗難につながったものと同様のサイバー攻撃に直面</title>
+      <link>https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html</guid>
+      <pubDate>Thu, 31 Dec 2026 08:51:31 GMT</pubDate>
       <category>security</category>
-      <description>サイバーセキュリティ研究者が、Google Chromeアップグレーダーを装い、コンピュータから幅広いデータを収集する新しいmacOS向けインフォスティーラー「RPG Stealer」を公表しました。</description>
+      <description>AI大手を狙ったサイバー攻撃の一環として、Anthropicのシステムに対しても不正アクセスの試みが検知され、AIインフラのセキュリティ確保の重要性が改めて浮き彫りになりました。</description>
     </item>
     <item>
-      <title>[Zenn] コスト削減のためにTerraform destroyで検証環境を削除する：AIと組むときの落とし穴と分担</title>
-      <link>https://zenn.dev/harieshokunin/articles/terraform-destroy-staging-teardown</link>
-      <guid isPermaLink="true">https://zenn.dev/harieshokunin/articles/terraform-destroy-staging-teardown</guid>
-      <pubDate>Wed, 30 Dec 2026 18:14:03 GMT</pubDate>
+      <title>[BleepingComputer] Vimの新しい脆弱性、特殊なファイルを開いた際にLinuxやmacOSでコマンド実行の恐れ</title>
+      <link>https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/</link>
+      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/</guid>
+      <pubDate>Thu, 31 Dec 2026 08:15:23 GMT</pubDate>
+      <category>security</category>
+      <description>ターミナルベースのテキストエディタであるVimに脆弱性が発見され、ユーザーが悪意ある特殊なファイルを開いた場合に任意のOSコマンドが実行される危険性があることが判明しました。</description>
+    </item>
+    <item>
+      <title>[GitHub Trending] UEFIプレドライバーNVIDIA GPUアンロッカー「nv-uefi-unlocker」</title>
+      <link>https://github.com/physicsdolphin/nv-uefi-unlocker</link>
+      <guid isPermaLink="true">https://github.com/physicsdolphin/nv-uefi-unlocker</guid>
+      <pubDate>Fri, 01 Jan 2027 00:46:37 GMT</pubDate>
       <category>dev</category>
-      <description>使われなくなったステージング環境をterraform destroyで削除する際、人がコマンドを実行し、Claudeがコマンドの生成と出力結果の読み取りを担当する役割分担で作業を進めた事例が共有されました。</description>
+      <description>Rustで実装された、WindowsやLinux、HackintoshなどのEFIブートシステム向けNVIDIA GPUアンロックツールがGitHubで大きな注目を集めています。</description>
     </item>
     <item>
-      <title>[Hatena Bookmark IT] 無料でGemini NotebookLM風のノート環境を好きなAIモデルでローカルに構築できるオープンソースツール「Open Notebook」</title>
-      <link>https://gigazine.net/news/20261230-open-notebook/</link>
-      <guid isPermaLink="true">https://gigazine.net/news/20261230-open-notebook/</guid>
-      <pubDate>Wed, 30 Dec 2026 14:08:33 GMT</pubDate>
+      <title>[GitHub Trending] エンジニア向け実戦的スキル集「mattpocock/skills」</title>
+      <link>https://github.com/mattpocock/skills</link>
+      <guid isPermaLink="true">https://github.com/mattpocock/skills</guid>
+      <pubDate>Fri, 01 Jan 2027 00:46:37 GMT</pubDate>
       <category>dev</category>
-      <description>GoogleのNotebookLMと同様の機能をローカル環境や自前サーバー上で動作させ、Ollamaなどの好きな大規模言語モデルと組み合わせて利用できるセルフホスト型のツールが紹介されています。</description>
+      <description>実務で活躍するエンジニア向けのノウハウや設定ファイルをまとめたリポジトリが、多くのエンジニアからの支持を集めてトレンド入りしています。</description>
     </item>
     <item>
-      <title>[Hatena Bookmark IT] 学習済みXGBoostの決定木構造を直接編集：Spaceship Titanicでの実験</title>
-      <link>https://upura.hatenablog.com/entry/2026/12/30/114242</link>
-      <guid isPermaLink="true">https://upura.hatenablog.com/entry/2026/12/30/114242</guid>
-      <pubDate>Wed, 30 Dec 2026 07:45:45 GMT</pubDate>
+      <title>[Hacker News (Top)] Opus 5.5による厳格なライセンス検証の挙動について</title>
+      <link>https://news.ycombinator.com/item?id=51139671</link>
+      <guid isPermaLink="true">https://news.ycombinator.com/item?id=51139671</guid>
+      <pubDate>Thu, 31 Dec 2026 22:33:02 GMT</pubDate>
       <category>dev</category>
-      <description>MIT CSAILの研究チームが公開した、勾配降下法による追加学習ではなくLLMが別のニューラルネットワークの重みパラメータをプログラムのように直接読み解いて修正する取り組みについての実験録です。</description>
+      <description>Opus 5.5がライセンス規約の違反を厳格にチェックする挙動を示し、例えば規約で禁止されているコードやデータへの接触を拒否する事例が報告されています。</description>
     </item>
     <item>
-      <title>[ITmedia AI+] 池田泉州銀行が見直した営業データの残し方、「Excel転記」に頼らない仕組みとは</title>
-      <link>https://kn.itmedia.co.jp/kn/article/2612/31/2000004480/</link>
-      <guid isPermaLink="true">https://kn.itmedia.co.jp/kn/article/2612/31/2000004480/</guid>
-      <pubDate>Thu, 31 Dec 2026 00:23:52 GMT</pubDate>
-      <category>ai</category>
-      <description>池田泉州銀行では営業記録の質や量にばらつきがあった課題に対し、SalesforceとAIの連携によって現場の入力負担を抑えながら営業データを蓄積する仕組みへと刷新しました。</description>
+      <title>[Zenn] AIエージェントの記憶基盤の設計と実装（Agent Architecture）</title>
+      <link>https://zenn.dev/y8dectir/articles/c14aa08333c8fe</link>
+      <guid isPermaLink="true">https://zenn.dev/y8dectir/articles/c14aa08333c8fe</guid>
+      <pubDate>Thu, 31 Dec 2026 10:02:05 GMT</pubDate>
+      <category>dev</category>
+      <description>AIエージェントが自律的に知見を参照し、タスクを遂行するための記憶基盤やスキル設計の手法についての技術解説が行われています。</description>
     </item>
     <item>
-      <title>[ITmedia AI+] 生成AIの「モデル」「ハーネス」「アプリ」どう違う？知れば納得、AIシステムの仕組み</title>
-      <link>https://www.itmedia.co.jp/business/articles/2612/31/news004.html</link>
-      <guid isPermaLink="true">https://www.itmedia.co.jp/business/articles/2612/31/news004.html</guid>
-      <pubDate>Wed, 30 Dec 2026 23:00:00 GMT</pubDate>
-      <category>ai</category>
-      <description>生成AIシステムを構成する要素であるモデル、ハーネス、アプリの違いについて分かりやすく解説されています。AIシステムの基本的な仕組みを理解する上で役立つ内容です。</description>
-    </item>
-    <item>
-      <title>[ITmedia AI+] 生成AIはなぜ「人間みたい」に文章を書けるの？AI時代の“超基礎“を教えます</title>
-      <link>https://www.itmedia.co.jp/business/articles/2612/31/news003.html</link>
-      <guid isPermaLink="true">https://www.itmedia.co.jp/business/articles/2612/31/news003.html</guid>
-      <pubDate>Wed, 30 Dec 2026 23:00:00 GMT</pubDate>
-      <category>ai</category>
-      <description>ChatGPTの普及に伴い注目を集める生成AIについて、なぜ人間のようにテキストを出力できるのか、その発展の裏にある技術的な成果と仕組みを解説しています。</description>
-    </item>
-    <item>
-      <title>[CNCF Blog] MatrixHubを用いた高速なvLLMモデルローディング：一度プルして全レプリカに配信</title>
-      <link>https://www.cncf.io/blog/2026/12/30/pull-once-serve-every-replica-faster-vllm-model-loading-with-matrixhub/</link>
-      <guid isPermaLink="true">https://www.cncf.io/blog/2026/12/30/pull-once-serve-every-replica-faster-vllm-model-loading-with-matrixhub/</guid>
-      <pubDate>Wed, 30 Dec 2026 21:45:28 GMT</pubDate>
-      <category>infra</category>
-      <description>vLLMクラスターのスケールアウト時に各ノードがHugging Face Hubから同じモデルをダウンロードする起動時のボトルネックを解消するためのアプローチが紹介されています。</description>
-    </item>
-    <item>
-      <title>[BleepingComputer] NSAがECC、DSA、Diffie-Hellman暗号の脆弱性を確認</title>
-      <link>https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/</link>
-      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/</guid>
-      <pubDate>Wed, 30 Dec 2026 22:47:28 GMT</pubDate>
-      <category>security</category>
-      <description>AIラボによる数学的発見によって、通信の安全性を確保する楕円曲線暗号など、広く使用されているいくつかの暗号アルゴリズムが危険にさらされていると米国政府が警告しています。</description>
-    </item>
-    <item>
-      <title>[BleepingComputer] 実際の顧客予約データを利用したプリンセス・クルーズのフィッシングメール</title>
-      <link>https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/</link>
-      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/</guid>
-      <pubDate>Wed, 30 Dec 2026 16:31:42 GMT</pubDate>
-      <category>security</category>
-      <description>プリンセス・クルーズの顧客をターゲットにしたフィッシングキャンペーンが発生しており、実際の予約情報や企業のメールを利用して受信者にクレジットカード情報を共有させようとしています。</description>
-    </item>
-    <item>
-      <title>[BleepingComputer] 偽のITサポートを装ったハッカーが80分で44GBのデータをクラウドへ転送</title>
-      <link>https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/</link>
-      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/</guid>
-      <pubDate>Wed, 30 Dec 2026 15:26:18 GMT</pubDate>
-      <category>security</category>
-      <description>偽のITサポートキャンペーンにおいてSynkLoaderマルウェアの変種を使用した攻撃者が、わずか80分で単一の組織から43GBを超えるデータを外部へ持ち出しました。</description>
-    </item>
-    <item>
-      <title>[The Hacker News] ハッカーがCitrix NetScalerの重大な脆弱性を悪用し、8秒で94件の不正セッションを取得</title>
-      <link>https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html</link>
-      <guid isPermaLink="true">https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html</guid>
-      <pubDate>Wed, 30 Dec 2026 15:18:58 GMT</pubDate>
-      <category>security</category>
-      <description>SOCRadarの新たな調査によると、既に修正された認証バイパスの脆弱性を利用して、数千台のCitrix NetScalerエンドポイントを狙った大規模な攻撃キャンペーンが確認されました。</description>
-    </item>
-    <item>
-      <title>[TechCrunch] Kalshiは個人投資家にとって不利な仕組みになっているのか？</title>
-      <link>https://techcrunch.com/2026/12/30/is-kalshi-stacked-against-the-little-guy/</link>
-      <guid isPermaLink="true">https://techcrunch.com/2026/12/30/is-kalshi-stacked-against-the-little-guy/</guid>
-      <pubDate>Wed, 30 Dec 2026 18:49:46 GMT</pubDate>
+      <title>[TechCrunch] AIの墓場：市場から姿を消したプロジェクトやスタートアップのリスト</title>
+      <link>https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/</link>
+      <guid isPermaLink="true">https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/</guid>
+      <pubDate>Thu, 31 Dec 2026 18:30:00 GMT</pubDate>
       <category>bigtech</category>
-      <description>Kalshiはすべての人に公平な機会を提供していると主張しているものの、ウォール・ストリート・ジャーナルの調査によって一部のプレイヤーが大きな優位性を持っている可能性が指摘されています。</description>
+      <description>AppleのSiri AIの度重なる遅延からOpenAIの野心的なスーパーアプリ計画の混乱まで、期待に応えられず終了となったAIプロジェクトの軌跡を振り返ります。</description>
+    </item>
+    <item>
+      <title>[Simon Willison&apos;s Weblog] Grok 5およびRiver-1-Baseモデルの登場</title>
+      <link>https://simonwillison.net/2026/Dec/31/grok-5-river-1/</link>
+      <guid isPermaLink="true">https://simonwillison.net/2026/Dec/31/grok-5-river-1/</guid>
+      <pubDate>Thu, 31 Dec 2026 23:33:36 GMT</pubDate>
+      <category>ai</category>
+      <description>年末のタイミングで複数のAIラボから新たなモデルが急遽発表されました。SpaceX Super Intelligenceなどによるモデルの展開が、今後のAI開発競争にどのような影響を与えるか注目されます。</description>
+    </item>
+    <item>
+      <title>[AWS What&apos;s New] 「Kimi K3.2 Flash」がAmazon Bedrockで利用可能に</title>
+      <link>https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/</link>
+      <guid isPermaLink="true">https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/</guid>
+      <pubDate>Wed, 30 Dec 2026 20:33:00 GMT</pubDate>
+      <category>cloud</category>
+      <description>Moonshot AIのKimi K3.2 FlashがAmazon Bedrockで提供開始され、企業のセキュリティとガバナンスを維持しながらオープンウェイトモデルの選択肢がさらに拡充されました。</description>
+    </item>
+    <item>
+      <title>[LWN.net] 「Niri 26.12」がリリース</title>
+      <link>https://lwn.net/Articles/1117144/</link>
+      <guid isPermaLink="true">https://lwn.net/Articles/1117144/</guid>
+      <pubDate>Thu, 31 Dec 2026 14:17:58 GMT</pubDate>
+      <category>infra</category>
+      <description>スクロール可能なタイル型Waylandコンポジタである「niri」の最新バージョン26.12が公開され、ショートカット作成のための新しいキーバインド機能などが追加されました。</description>
+    </item>
+    <item>
+      <title>[BleepingComputer] バージニア州、AIによるサイバー攻撃の激化を受けて非常事態宣言を発令</title>
+      <link>https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/</link>
+      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/</guid>
+      <pubDate>Thu, 31 Dec 2026 20:56:54 GMT</pubDate>
+      <category>security</category>
+      <description>AI技術の悪用によって高度化・激化する州政府機関へのサイバー攻撃に対処するため、バージニア州知事が非常事態宣言を発令しました。</description>
+    </item>
+    <item>
+      <title>[The Hacker News] ZeroTierがゼロデイの疑いがある侵害を公表、ユーザーにネットワークの再作成を要請</title>
+      <link>https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html</guid>
+      <pubDate>Thu, 31 Dec 2026 15:17:26 GMT</pubDate>
+      <category>security</category>
+      <description>レガシーCentralプラットフォームに存在していたゼロデイ脆弱性を悪用した不正アクセスについてZeroTierが詳細を公表し、ユーザーに対してネットワークの再構築を強く呼びかけています。</description>
+    </item>
+    <item>
+      <title>[TechCrunch] AIが専門家をも驚かせる新しい数学的アプローチを発見</title>
+      <link>https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/</link>
+      <guid isPermaLink="true">https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/</guid>
+      <pubDate>Thu, 31 Dec 2026 19:27:58 GMT</pubDate>
+      <category>bigtech</category>
+      <description>AIシステムが自律的な推論を通じて、従来の人間には思いつかなかったような未知の数学的概念やアイデアを生み出し始めていることが話題となっています。</description>
     </item>
   </channel>
 </rss>

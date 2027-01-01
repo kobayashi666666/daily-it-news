@@ -99,5 +99,11 @@
     "messageId": "<f346b2a2-f351-50b1-cd78-fb4178fa1ef2@gmail.com>",
     "webhookSent": false,
     "lang": "ja"
+  },
+  "daily:2027-01-01": {
+    "deliveredAt": "2027-01-01T00:46:52.467Z",
+    "messageId": "<a037fa4b-47aa-061c-014a-875c10ca6d03@gmail.com>",
+    "webhookSent": false,
+    "lang": "ja"
   }
 }
