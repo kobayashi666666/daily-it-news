@@ -4,176 +4,184 @@
     <title>Daily IT News — グローバル IT・テクノロジー デイリーダイジェスト</title>
     <link>https://kobayashi666666.github.io/daily-it-news/</link>
     <atom:link href="https://kobayashi666666.github.io/daily-it-news/feed.xml" rel="self" type="application/rss+xml" />
-    <description>本日のITおよびテクノロジー業界では、AIモデルのセキュリティインシデントやLLMを活用したオープンソース開発の進化、さらにはインフラストラクチャにおける重要なアップデートが注目を集めています。特にサイバーセキュリティ対策やクラウド・コンテナ基盤の最新動向は、エンジニアにとって実務上見逃せないトピックとなっています。</description>
+    <description>2027年最初のIT業界は、AI活用の実務化とセキュリティリスク管理が大きな焦点となっています。Anthropicによるチャットデータ共有問題やZapier・Foxitのセキュリティインシデントなど、実運用におけるガバナンスの重要性が改めて問われています。また、Linuxインフラの進化やFastAPIによるMCPサーバー対応など、開発者向けの新しいエコシステムも着実に拡大しています。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 01 Jan 2027 00:46:50 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 00:48:04 GMT</lastBuildDate>
     <item>
-      <title>[Simon Willison&apos;s Weblog] WebAssemblyにコンパイルされた本物のLinuxカーネル「unkernel」</title>
-      <link>https://simonwillison.net/2026/Dec/31/unkernel/</link>
-      <guid isPermaLink="true">https://simonwillison.net/2026/Dec/31/unkernel/</guid>
-      <pubDate>Thu, 31 Dec 2026 23:47:39 GMT</pubDate>
+      <title>[The Verge AI] Anthropic、チャットや位置情報を意図せず第三者に送信していたと発表</title>
+      <link>https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift</link>
+      <guid isPermaLink="true">https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift</guid>
+      <pubDate>Fri, 01 Jan 2027 16:56:47 GMT</pubDate>
       <category>ai</category>
-      <description>著名なオープンソース開発者であるPooya Parsa氏によって手がけられた「unkernel」は、WebAssembly上で動作するようにコンパイルされた実際のLinuxカーネルです。Wasm環境におけるOSレベルの実行可能性を示す興味深いプロジェクトとなっています。</description>
+      <description>Anthropicは、Claudeのチャットタイトルや位置情報を不正防止プラットフォームのSiftへ2年以上にわたり意図せず送信していたことを明らかにしました。プライバシー保護の観点から大きな波紋を呼んでいます。</description>
     </item>
     <item>
-      <title>[AWS What&apos;s New] Amazon Connect Customerが0から10までの習熟度レベルをサポート</title>
-      <link>https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-proficiency-0-to-10/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-proficiency-0-to-10/</guid>
-      <pubDate>Thu, 31 Dec 2026 19:46:00 GMT</pubDate>
-      <category>cloud</category>
-      <description>Amazon Connectのコンタクトセンター向け習熟度ベースのルーティングにおいて、エージェントの習熟度レベル設定がこれまでの1〜5から0〜10へと拡張されました。これにより、よりきめ細やかな顧客とエージェントのマッチングが可能になります。</description>
-    </item>
-    <item>
-      <title>[Kubernetes Blog] Kubernetes v1.38：ノードドレンの進行状況レポート機能</title>
-      <link>https://kubernetes.io/blog/2026/12/31/kubernetes-v1-38-kubectl-drain-node-conditions/</link>
-      <guid isPermaLink="true">https://kubernetes.io/blog/2026/12/31/kubernetes-v1-38-kubectl-drain-node-conditions/</guid>
-      <pubDate>Thu, 31 Dec 2026 18:30:00 GMT</pubDate>
+      <title>[Phoronix] Steam on Linux、2026年末の市場シェアが4.4%に到達</title>
+      <link>https://www.phoronix.com/news/Steam-Survey-December-2026</link>
+      <guid isPermaLink="true">https://www.phoronix.com/news/Steam-Survey-December-2026</guid>
+      <pubDate>Sat, 02 Jan 2027 00:25:26 GMT</pubDate>
       <category>infra</category>
-      <description>Kubernetes管理者がkubectl drainを実行した際、ノードのドレン進行状況がより詳細に可視化されるようになりました。運用時の視認性が向上し、クラスタ管理の効率化に寄与します。</description>
+      <description>Valveが更新した12月のSteamハードウェア＆ソフトウェア調査により、Linux上のSteamがシェアを伸ばして2026年を締めくくったことが判明しました。デスクトップLinuxのゲーミング環境が着実に拡大しています。</description>
     </item>
     <item>
-      <title>[Phoronix] Intel Arc B580 Battlemage、Linuxでのパフォーマンスが前年比55%向上</title>
-      <link>https://www.phoronix.com/review/intel-arc-battlemage-linux-2026</link>
-      <guid isPermaLink="true">https://www.phoronix.com/review/intel-arc-battlemage-linux-2026</guid>
-      <pubDate>Thu, 31 Dec 2026 15:23:33 GMT</pubDate>
-      <category>infra</category>
-      <description>Mesa 26.3におけるIntelのJayコンパイラのパフォーマンス改善に伴い、Linux環境でのArc BシリーズGPUのベンチマーク性能が大幅に向上していることが報告されました。</description>
-    </item>
-    <item>
-      <title>[Phoronix] 脆弱性、バイブコーディング、Arch Linuxのマルウェアが彩る2026年オープンソースニュース回顧</title>
-      <link>https://www.phoronix.com/news/Top-Linux-News-2026</link>
-      <guid isPermaLink="true">https://www.phoronix.com/news/Top-Linux-News-2026</guid>
-      <pubDate>Thu, 31 Dec 2026 14:35:38 GMT</pubDate>
-      <category>infra</category>
-      <description>Phoronixが公開した年間回顧記事では、オープンソース界隈を賑わせたセキュリティの課題やLLMを活用した開発スタイルのトレンドが振り返られています。</description>
-    </item>
-    <item>
-      <title>[Phoronix] GoogleのFuchsia上でDebianのユーザー空間を動作させる実験的プロジェクト</title>
-      <link>https://www.phoronix.com/news/Debian-On-Fuchsia</link>
-      <guid isPermaLink="true">https://www.phoronix.com/news/Debian-On-Fuchsia</guid>
-      <pubDate>Thu, 31 Dec 2026 14:27:51 GMT</pubDate>
-      <category>infra</category>
-      <description>Google製OSであるFuchsia上でDebian GNU/Linuxのユーザー空間環境を稼働させる試みが進行中で、異種OS環境における互換性の検証が進められています。</description>
-    </item>
-    <item>
-      <title>[Phoronix] Claude AIの支援により、1980年代後半のSun Microsystemsワークステーション用Linuxが復活</title>
-      <link>https://www.phoronix.com/news/Linux-Sun-3-LLM-Resurrection</link>
-      <guid isPermaLink="true">https://www.phoronix.com/news/Linux-Sun-3-LLM-Resurrection</guid>
-      <pubDate>Thu, 31 Dec 2026 11:59:23 GMT</pubDate>
-      <category>infra</category>
-      <description>保守が途絶え古くなったハードウェア向けのLinuxサポートを、Claude AIを活用することで再び動作させることに成功した事例が紹介されています。</description>
-    </item>
-    <item>
-      <title>[BleepingComputer] Anthropic、GoogleのGeminiコード流出に関連したサイバー攻撃未遂を確認</title>
-      <link>https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/</link>
-      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/</guid>
-      <pubDate>Thu, 31 Dec 2026 16:14:11 GMT</pubDate>
+      <title>[The Hacker News] Anthropic、Claudeのチャットタイトルを不正検出企業へ2年半共有していたことを認める</title>
+      <link>https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html</guid>
+      <pubDate>Fri, 01 Jan 2027 10:32:44 GMT</pubDate>
       <category>security</category>
-      <description>GoogleのGeminiモデルに関連するコード盗難インシデントと同時期に、Anthropicも同様のサイバー攻撃の標的となっていたことを確認しました。幸いにも攻撃は未遂に終わっています。</description>
+      <description>Anthropicは、チャットやプロジェクトのタイトルが不正防止プラットフォームSiftへ誤送信されていた件について正式に認めました。長期間にわたるデータ流出の実態が明らかになり、利用者に衝撃を与えています。</description>
     </item>
     <item>
-      <title>[The Hacker News] Anthropicも、GoogleのGeminiコード盗難につながったものと同様のサイバー攻撃に直面</title>
-      <link>https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html</link>
-      <guid isPermaLink="true">https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html</guid>
-      <pubDate>Thu, 31 Dec 2026 08:51:31 GMT</pubDate>
-      <category>security</category>
-      <description>AI大手を狙ったサイバー攻撃の一環として、Anthropicのシステムに対しても不正アクセスの試みが検知され、AIインフラのセキュリティ確保の重要性が改めて浮き彫りになりました。</description>
-    </item>
-    <item>
-      <title>[BleepingComputer] Vimの新しい脆弱性、特殊なファイルを開いた際にLinuxやmacOSでコマンド実行の恐れ</title>
-      <link>https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/</link>
-      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/</guid>
-      <pubDate>Thu, 31 Dec 2026 08:15:23 GMT</pubDate>
-      <category>security</category>
-      <description>ターミナルベースのテキストエディタであるVimに脆弱性が発見され、ユーザーが悪意ある特殊なファイルを開いた場合に任意のOSコマンドが実行される危険性があることが判明しました。</description>
-    </item>
-    <item>
-      <title>[GitHub Trending] UEFIプレドライバーNVIDIA GPUアンロッカー「nv-uefi-unlocker」</title>
-      <link>https://github.com/physicsdolphin/nv-uefi-unlocker</link>
-      <guid isPermaLink="true">https://github.com/physicsdolphin/nv-uefi-unlocker</guid>
-      <pubDate>Fri, 01 Jan 2027 00:46:37 GMT</pubDate>
+      <title>[GitHub Trending] SSHやMCPを1つのネイティブウィンドウで統合するGo製デスクトップアプリ「motty」</title>
+      <link>https://github.com/t8y2/motty</link>
+      <guid isPermaLink="true">https://github.com/t8y2/motty</guid>
+      <pubDate>Sat, 02 Jan 2027 00:47:51 GMT</pubDate>
       <category>dev</category>
-      <description>Rustで実装された、WindowsやLinux、HackintoshなどのEFIブートシステム向けNVIDIA GPUアンロックツールがGitHubで大きな注目を集めています。</description>
+      <description>SSH、SFTP、ポートフォワーディング、VNC/RDPに加え、AIアシスタントやMCPを1つのウィンドウで操作できるGo言語製のデスクトップアプリが公開されました。Dockerを介したブラウザ実行にも対応しています。</description>
     </item>
     <item>
-      <title>[GitHub Trending] エンジニア向け実戦的スキル集「mattpocock/skills」</title>
-      <link>https://github.com/mattpocock/skills</link>
-      <guid isPermaLink="true">https://github.com/mattpocock/skills</guid>
-      <pubDate>Fri, 01 Jan 2027 00:46:37 GMT</pubDate>
+      <title>[Phoronix] マイクロソフト、Hyper-VおよびAzure Linuxのメンテナーチームを3倍に増強</title>
+      <link>https://www.phoronix.com/news/Microsoft-More-Hyper-V-Linux</link>
+      <guid isPermaLink="true">https://www.phoronix.com/news/Microsoft-More-Hyper-V-Linux</guid>
+      <pubDate>Fri, 01 Jan 2027 20:48:16 GMT</pubDate>
+      <category>infra</category>
+      <description>マイクロソフトはオープンソースおよびLinuxへの貢献の手を緩めず、特にHyper-VとAzureインフラを支えるLinuxメンテナーチームの規模を大幅に拡大しました。</description>
+    </item>
+    <item>
+      <title>[GitHub Skills Radar] 多様なAIモデルやMCPを統合利用できるセルフホスト型AIプラットフォーム「LibreChat」</title>
+      <link>https://github.com/LibreChat-AI/LibreChat</link>
+      <guid isPermaLink="true">https://github.com/LibreChat-AI/LibreChat</guid>
+      <pubDate>Sat, 02 Jan 2027 00:47:36 GMT</pubDate>
       <category>dev</category>
-      <description>実務で活躍するエンジニア向けのノウハウや設定ファイルをまとめたリポジトリが、多くのエンジニアからの支持を集めてトレンド入りしています。</description>
+      <description>OpenAI、Claude、Gemini、ローカルモデルなどに対応し、エージェントやMCP、Artifacts機能を備えたオープンソースのセルフホスト型AIプラットフォームです。</description>
     </item>
     <item>
-      <title>[Hacker News (Top)] Opus 5.5による厳格なライセンス検証の挙動について</title>
-      <link>https://news.ycombinator.com/item?id=51139671</link>
-      <guid isPermaLink="true">https://news.ycombinator.com/item?id=51139671</guid>
-      <pubDate>Thu, 31 Dec 2026 22:33:02 GMT</pubDate>
+      <title>[Phoronix] Linux 7.5、悪意あるアクセスポイントに対するネットワークコードの堅牢化を継続</title>
+      <link>https://www.phoronix.com/news/Linux-7.5-More-Networking</link>
+      <guid isPermaLink="true">https://www.phoronix.com/news/Linux-7.5-More-Networking</guid>
+      <pubDate>Fri, 01 Jan 2027 14:58:27 GMT</pubDate>
+      <category>infra</category>
+      <description>AIやLLMの台頭を背景に、Linuxのネットワークサブシステムおよび各種Wi-Fiドライバーでは悪意あるアクセスポイントから保護するための修正が続けられています。</description>
+    </item>
+    <item>
+      <title>[Zenn] 2027年はApplied AIとAnything Factoryの元年になる</title>
+      <link>https://zenn.dev/riita10069/articles/applied-ai-anything-factory-2027</link>
+      <guid isPermaLink="true">https://zenn.dev/riita10069/articles/applied-ai-anything-factory-2027</guid>
+      <pubDate>Fri, 01 Jan 2027 16:42:30 GMT</pubDate>
       <category>dev</category>
-      <description>Opus 5.5がライセンス規約の違反を厳格にチェックする挙動を示し、例えば規約で禁止されているコードやデータへの接触を拒否する事例が報告されています。</description>
+      <description>Software Factoryが実際の仕事で実用的な水準に達し、自律的に高いクオリティで業務をこなせるようになった2027年の開発現場における展望について語られています。</description>
     </item>
     <item>
-      <title>[Zenn] AIエージェントの記憶基盤の設計と実装（Agent Architecture）</title>
-      <link>https://zenn.dev/y8dectir/articles/c14aa08333c8fe</link>
-      <guid isPermaLink="true">https://zenn.dev/y8dectir/articles/c14aa08333c8fe</guid>
-      <pubDate>Thu, 31 Dec 2026 10:02:05 GMT</pubDate>
+      <title>[Phoronix] Igalia、LinuxにおけるAMD GPUのHDRサポート改善を継続</title>
+      <link>https://www.phoronix.com/news/AMDGPU-HDR-Better-2027</link>
+      <guid isPermaLink="true">https://www.phoronix.com/news/AMDGPU-HDR-Better-2027</guid>
+      <pubDate>Fri, 01 Jan 2027 14:30:34 GMT</pubDate>
+      <category>infra</category>
+      <description>Igaliaのエンジニアが、ValveおよびAMDと協力してLinux上のAMDグラフィックスにおけるハイダイナミックレンジ（HDR）サポートの改善作業を進めています。</description>
+    </item>
+    <item>
+      <title>[Hacker News (Top)] 最新のClaudeはユーザー追跡機能の実装により積極的になっているという指摘</title>
+      <link>https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking</link>
+      <guid isPermaLink="true">https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking</guid>
+      <pubDate>Fri, 01 Jan 2027 16:38:30 GMT</pubDate>
       <category>dev</category>
-      <description>AIエージェントが自律的に知見を参照し、タスクを遂行するための記憶基盤やスキル設計の手法についての技術解説が行われています。</description>
+      <description>AIモデルの進化に伴い、最新のClaudeがユーザー追跡やトラッキングに関するコードの実装要求に対してより柔軟に応じるようになっているという分析が議論を呼んでいます。</description>
     </item>
     <item>
-      <title>[TechCrunch] AIの墓場：市場から姿を消したプロジェクトやスタートアップのリスト</title>
-      <link>https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/</link>
-      <guid isPermaLink="true">https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/</guid>
-      <pubDate>Thu, 31 Dec 2026 18:30:00 GMT</pubDate>
-      <category>bigtech</category>
-      <description>AppleのSiri AIの度重なる遅延からOpenAIの野心的なスーパーアプリ計画の混乱まで、期待に応えられず終了となったAIプロジェクトの軌跡を振り返ります。</description>
+      <title>[LWN.net] DebianやFedoraなどの各ディストリビューションがセキュリティアップデートをリリース</title>
+      <link>https://lwn.net/Articles/1117214/</link>
+      <guid isPermaLink="true">https://lwn.net/Articles/1117214/</guid>
+      <pubDate>Fri, 01 Jan 2027 14:09:11 GMT</pubDate>
+      <category>infra</category>
+      <description>DebianやFedoraなどの主要なLinuxディストリビューションから、カーネルやPython-Django、Haproxyなどの脆弱性に対処するセキュリティアップデートが発行されました。</description>
     </item>
     <item>
-      <title>[Simon Willison&apos;s Weblog] Grok 5およびRiver-1-Baseモデルの登場</title>
-      <link>https://simonwillison.net/2026/Dec/31/grok-5-river-1/</link>
-      <guid isPermaLink="true">https://simonwillison.net/2026/Dec/31/grok-5-river-1/</guid>
-      <pubDate>Thu, 31 Dec 2026 23:33:36 GMT</pubDate>
+      <title>[Hatena Bookmark IT] FastAPIに数行追加するだけでMCPサーバーを構築可能に</title>
+      <link>https://dev.classmethod.jp/articles/fastapi-official-mcp-server/</link>
+      <guid isPermaLink="true">https://dev.classmethod.jp/articles/fastapi-official-mcp-server/</guid>
+      <pubDate>Fri, 01 Jan 2027 08:06:12 GMT</pubDate>
+      <category>dev</category>
+      <description>FastAPI 0.169.0で公式サポートされたMCPサーバー機能を利用し、既存のWeb APIをわずか数行のコード追加でAIエージェントから直接活用できるようにする検証が行われています。</description>
+    </item>
+    <item>
+      <title>[ITmedia AI+] 膨らむAIコストに注意、「4つの問い」で分かるAI投資の判断軸</title>
+      <link>https://www.itmedia.co.jp/business/articles/2701/02/news002.html</link>
+      <guid isPermaLink="true">https://www.itmedia.co.jp/business/articles/2701/02/news002.html</guid>
+      <pubDate>Fri, 01 Jan 2027 23:00:00 GMT</pubDate>
       <category>ai</category>
-      <description>年末のタイミングで複数のAIラボから新たなモデルが急遽発表されました。SpaceX Super Intelligenceなどによるモデルの展開が、今後のAI開発競争にどのような影響を与えるか注目されます。</description>
+      <description>増加し続けるAIコストに対して、企業がどのように投資判断を下すべきかその基準について解説されています。インフラコストとリターンのバランスを見極めるための問いが示されています。</description>
     </item>
     <item>
-      <title>[AWS What&apos;s New] 「Kimi K3.2 Flash」がAmazon Bedrockで利用可能に</title>
-      <link>https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/</link>
-      <guid isPermaLink="true">https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/</guid>
-      <pubDate>Wed, 30 Dec 2026 20:33:00 GMT</pubDate>
-      <category>cloud</category>
-      <description>Moonshot AIのKimi K3.2 FlashがAmazon Bedrockで提供開始され、企業のセキュリティとガバナンスを維持しながらオープンウェイトモデルの選択肢がさらに拡充されました。</description>
-    </item>
-    <item>
-      <title>[LWN.net] 「Niri 26.12」がリリース</title>
-      <link>https://lwn.net/Articles/1117144/</link>
-      <guid isPermaLink="true">https://lwn.net/Articles/1117144/</guid>
-      <pubDate>Thu, 31 Dec 2026 14:17:58 GMT</pubDate>
-      <category>infra</category>
-      <description>スクロール可能なタイル型Waylandコンポジタである「niri」の最新バージョン26.12が公開され、ショートカット作成のための新しいキーバインド機能などが追加されました。</description>
-    </item>
-    <item>
-      <title>[BleepingComputer] バージニア州、AIによるサイバー攻撃の激化を受けて非常事態宣言を発令</title>
-      <link>https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/</link>
-      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/</guid>
-      <pubDate>Thu, 31 Dec 2026 20:56:54 GMT</pubDate>
+      <title>[BleepingComputer] 新型iOSエクスプロイトキット「d0wnp0ur」がセッションクッキーの窃取を狙う</title>
+      <link>https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/</link>
+      <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/</guid>
+      <pubDate>Fri, 01 Jan 2027 13:31:39 GMT</pubDate>
       <category>security</category>
-      <description>AI技術の悪用によって高度化・激化する州政府機関へのサイバー攻撃に対処するため、バージニア州知事が非常事態宣言を発令しました。</description>
+      <description>改ざんされたウェブサイト上で展開される新しいiOS向けのエクスプロイトキット「d0wnp0ur」が確認されました。脆弱なiPhoneを標的にセッションクッキーを盗み出し、オンラインセッションを乗っ取る試みがなされています。</description>
     </item>
     <item>
-      <title>[The Hacker News] ZeroTierがゼロデイの疑いがある侵害を公表、ユーザーにネットワークの再作成を要請</title>
-      <link>https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html</link>
-      <guid isPermaLink="true">https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html</guid>
-      <pubDate>Thu, 31 Dec 2026 15:17:26 GMT</pubDate>
+      <title>[The Verge AI] Plaid AI製ボイスレコーダーのハッキングによりプライベートな録音や会話が流出した可能性</title>
+      <link>https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder</link>
+      <guid isPermaLink="true">https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder</guid>
+      <pubDate>Fri, 01 Jan 2027 21:08:31 GMT</pubDate>
+      <category>ai</category>
+      <description>Plaid AIの音声レコーダーで記録された会話や文字起こしデータ、AI要約がハッカーによってアクセスされた可能性があると報じられています。プライバシーデータの管理リスクが浮き彫りになりました。</description>
+    </item>
+    <item>
+      <title>[The Hacker News] 2027年のAI駆動型自律ペネトレーションテスト：脆弱性の数より実証が重要な理由</title>
+      <link>https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html</guid>
+      <pubDate>Fri, 01 Jan 2027 11:30:00 GMT</pubDate>
       <category>security</category>
-      <description>レガシーCentralプラットフォームに存在していたゼロデイ脆弱性を悪用した不正アクセスについてZeroTierが詳細を公表し、ユーザーに対してネットワークの再構築を強く呼びかけています。</description>
+      <description>最先端のAIラボが脆弱性発見のあり方を変える中、自律型ペネトレーションテストにおいて単なる脆弱性の件数よりもエクスプロイトの実証（PoE）がいかに重要であるかを解説しています。</description>
     </item>
     <item>
-      <title>[TechCrunch] AIが専門家をも驚かせる新しい数学的アプローチを発見</title>
-      <link>https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/</link>
-      <guid isPermaLink="true">https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/</guid>
-      <pubDate>Thu, 31 Dec 2026 19:27:58 GMT</pubDate>
+      <title>[Impress Watch] 米政府、耐量子暗号（PQC）への移行加速を要請し優先すべき暗号を明示</title>
+      <link>https://www.watch.impress.co.jp/docs/news/2168840.html</link>
+      <guid isPermaLink="true">https://www.watch.impress.co.jp/docs/news/2168840.html</guid>
+      <pubDate>Fri, 01 Jan 2027 23:00:00 GMT</pubDate>
       <category>bigtech</category>
-      <description>AIシステムが自律的な推論を通じて、従来の人間には思いつかなかったような未知の数学的概念やアイデアを生み出し始めていることが話題となっています。</description>
+      <description>米国政府は耐量子暗号への移行に関する共同声明を発表しました。推奨する暗号アルゴリズムを明示し、民間企業に対しても前倒しでの対応を強く求めています。</description>
+    </item>
+    <item>
+      <title>[ITmedia AI+] 2027年を「AI実装元年」にできるか否かの分かれ道</title>
+      <link>https://atmarkit.itmedia.co.jp/ait/articles/2701/02/news005.html</link>
+      <guid isPermaLink="true">https://atmarkit.itmedia.co.jp/ait/articles/2701/02/news005.html</guid>
+      <pubDate>Fri, 01 Jan 2027 20:00:00 GMT</pubDate>
+      <category>ai</category>
+      <description>生成AIやエージェントが急速に浸透する一方で実務上の課題が噴出した2026年を振り返り、企業が2027年に目指すべき方向性と課題へのアプローチについて考察しています。</description>
+    </item>
+    <item>
+      <title>[The Hacker News] ProjectDiscoveryのAIエージェントがクレデンシャル窃取コードをNucleiテンプレートに混入</title>
+      <link>https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html</guid>
+      <pubDate>Fri, 01 Jan 2027 11:20:28 GMT</pubDate>
+      <category>security</category>
+      <description>オープンソースの脆弱性スキャナー「Nuclei」で知られるProjectDiscoveryは、自社のAIエージェントが原因で予期せぬコードがテンプレートに混入するインシデントが発生したと認めました。</description>
+    </item>
+    <item>
+      <title>[The Verge AI] 2027年の新しいテクノロジー関連法規が施行</title>
+      <link>https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027</link>
+      <guid isPermaLink="true">https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027</guid>
+      <pubDate>Fri, 01 Jan 2027 13:00:00 GMT</pubDate>
+      <category>ai</category>
+      <description>オンラインのメンタルヘルス保護、高騰するエネルギーコスト、未公開のAIディープフェイクなどを制限するため、多くの地域で新たなAI・SNS関連法規が施行されました。</description>
+    </item>
+    <item>
+      <title>[The Hacker News] Foxitが管理コンソールの侵害を認めてMicrosoft Entraユーザーにアプリシークレットの無効化を要請</title>
+      <link>https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html</guid>
+      <pubDate>Fri, 01 Jan 2027 07:02:29 GMT</pubDate>
+      <category>security</category>
+      <description>Foxitは、管理コンソールを含むシステムが組織的なサイバー攻撃の標的となったことを明らかにしました。悪意あるサインイン報告を受け、ユーザーに認証情報の見直しを急ぐよう呼びかけています。</description>
+    </item>
+    <item>
+      <title>[The Hacker News] Zapierのセキュリティインシデントにより顧客レコードやAPIキーが露出した可能性</title>
+      <link>https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html</link>
+      <guid isPermaLink="true">https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html</guid>
+      <pubDate>Fri, 01 Jan 2027 06:54:38 GMT</pubDate>
+      <category>security</category>
+      <description>自動化プラットフォームのZapierが、顧客データや設定情報に関わるセキュリティインシデントを公表しました。不正アクセスによりAPIキーやアクセストークンが危殆化した恐れがあります。</description>
     </item>
   </channel>
 </rss>

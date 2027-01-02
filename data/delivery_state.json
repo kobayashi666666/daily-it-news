@@ -105,5 +105,11 @@
     "messageId": "<a037fa4b-47aa-061c-014a-875c10ca6d03@gmail.com>",
     "webhookSent": false,
     "lang": "ja"
+  },
+  "daily:2027-01-02": {
+    "deliveredAt": "2027-01-02T00:48:06.440Z",
+    "messageId": "<9bdc5461-974a-990d-e512-095de2d700bc@gmail.com>",
+    "webhookSent": false,
+    "lang": "ja"
   }
 }
